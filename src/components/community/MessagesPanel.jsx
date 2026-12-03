@@ -56,13 +56,13 @@ function ConversationView({ myProfile, otherProfile, onBack }) {
   }, [messages]);
 
   const sendMutation = useMutation({
-    mutationFn: (draft) => base44.entities.DirectMessage.create({
+    mutationFn: (/** @type {string} */ draft) => base44.entities.DirectMessage.create({
       conversation_key: key,
       sender_profile_id: myProfile.id,
       sender_display_name: myProfile.display_name,
       content: draft.trim(),
     }),
-    onSuccess: (_, draft) => {
+    onSuccess: (_, /** @type {string} */ draft) => {
       setText(current => current === draft ? '' : current);
       queryClient.invalidateQueries({ queryKey: ['directMessages', key] });
       queryClient.invalidateQueries({ queryKey: ['dmConversations'] });

@@ -83,7 +83,7 @@ async function flush() {
 // events aren't dropped. Fire-and-forget — the page may unload mid-flush.
 if (typeof window !== 'undefined') {
   window.addEventListener(CONSENT_EVENT, event => {
-    if (event.detail !== 'granted') {
+    if (/** @type {CustomEvent} */ (event).detail !== 'granted') {
       queue = [];
       clearTimeout(flushTimer);
       flushTimer = null;

@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react';
  * Accessible progressive-disclosure panel for secondary homepage sections.
  * Stays closed until requested so survivors can scan the page without fatigue.
  */
-export default function HomeDisclosurePanel({ id, title, description, badge, open, onToggle, children }) {
+export default function HomeDisclosurePanel({ id, title, description, badge = null, open, onToggle, children }) {
   const triggerId = `home-disclosure-trigger-${id}`;
   const panelId = `home-disclosure-panel-${id}`;
 

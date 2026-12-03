@@ -66,11 +66,11 @@ export default function Coach() {
       // Filter params go straight into the query string, so they must be flat
       // (`q: { agent_name }` serialised to "[object Object]" and returned nothing,
       // leaving the history empty and conversations "disappearing" on reload).
-      const convs = await base44.agents.listConversations({
+      const convs = await base44.agents.listConversations(/** @type {any} */ ({
         agent_name: 'return_to_work_coach',
         sort: '-updated_date',
         limit: 50,
-      });
+      }));
       return convs || [];
     },
     // Agent conversations are per-user — never fire this for anonymous

@@ -9,7 +9,7 @@ const Toaster = ({
 
   return (
     (<Sonner
-      theme={theme}
+      theme={/** @type {'system' | 'light' | 'dark'} */ (theme)}
       className="toaster group"
       toastOptions={{
         classNames: {

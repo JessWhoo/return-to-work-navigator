@@ -249,7 +249,7 @@ export default function PeerConnectionsTab() {
   const isLoading = peersLoading || profileLoading;
 
   const createMutation = useMutation({
-    mutationFn: (data) => base44.entities.PeerConnection.create(data),
+    mutationFn: (/** @type {any} */ data) => base44.entities.PeerConnection.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['peerConnections'] });
       setEditing(false);
@@ -258,7 +258,7 @@ export default function PeerConnectionsTab() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: (data) => base44.entities.PeerConnection.update(myProfile.id, data),
+    mutationFn: (/** @type {any} */ data) => base44.entities.PeerConnection.update(myProfile.id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['peerConnections'] });
       setEditing(false);
@@ -267,16 +267,14 @@ export default function PeerConnectionsTab() {
   });
 
   const connectMutation = useMutation({
-    mutationFn: async (peer) => {
-      // Add peer's id to my sent list, and add my profile id to their received list
-      const mySentList = [...(myProfile.connection_requests_sent || []), peer.id];
-      const theirReceivedList = [...(peer.connection_requests_received || []), myProfile.id];
-      await Promise.all([
-        base44.entities.PeerConnection.update(myProfile.id, { connection_requests_sent: mySentList }),
-        base44.entities.PeerConnection.update(peer.id, { connection_requests_received: theirReceivedList }),
-      ]);
+    mutationFn: async (/** @type {any} */ peer) => {
+      const mySentList = [...new Set([...(myProfile.connection_requests_sent || []), peer.id])];
+      await base44.entities.PeerConnection.update(myProfile.id, { connection_requests_sent: mySentList });
+      // Updating another member's record is blocked by RLS for non-admins; best-effort only.
+      const theirReceivedList = [...new Set([...(peer.connection_requests_received || []), myProfile.id])];
+      await base44.entities.PeerConnection.update(peer.id, { connection_requests_received: theirReceivedList }).catch(() => null);
     },
-    onSuccess: (_, peer) => {
+    onSuccess: (_, /** @type {any} */ peer) => {
       queryClient.invalidateQueries({ queryKey: ['peerConnections'] });
       toast.success(`Connection request sent to ${peer.display_name}! They'll see your interest anonymously.`);
     }

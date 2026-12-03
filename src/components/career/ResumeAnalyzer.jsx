@@ -4,8 +4,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Upload, FileText, CheckCircle2, Loader2, AlertTriangle, TrendingUp, Lightbulb, XCircle, ClipboardList } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { toast } from 'sonner';
+import { useAuth } from '@/lib/AuthContext';
+import { isUnauthorizedError } from '@/lib/sessionGuard';
 
 export default function ResumeAnalyzer({ sharedResumeUrl, sharedResumeFile, onResumeUploaded }) {
+  const { isAuthenticated } = useAuth();
   const [resumeFile, setResumeFile] = useState(sharedResumeFile || null);
   const [resumeUrl, setResumeUrl] = useState(sharedResumeUrl || '');
   const [uploading, setUploading] = useState(false);
@@ -18,24 +22,41 @@ export default function ResumeAnalyzer({ sharedResumeUrl, sharedResumeFile, onRe
     if (!file) return;
     setResumeFile(file);
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
-    setResumeUrl(file_url);
-    setUploading(false);
-    if (onResumeUploaded) onResumeUploaded(file_url, file);
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      setResumeUrl(file_url);
+      if (onResumeUploaded) onResumeUploaded(file_url, file);
+    } catch (err) {
+      setResumeFile(null);
+      toast.error('Could not upload resume: ' + (err?.message || 'please try again'));
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleAnalyze = async () => {
     if (!resumeUrl || !jobDescription.trim()) return;
+    if (!isAuthenticated) {
+      toast.error('Please sign in to analyze your resume.');
+      return;
+    }
     setAnalyzing(true);
     setAnalysis(null);
-
-    const result = (await base44.functions.invoke('aiGateway', {
-      operation: 'resume_analysis',
-      data: { jobDescription, resumeUrl },
-    })).data.result;
-
-    setAnalysis(result);
-    setAnalyzing(false);
+    try {
+      const result = (await base44.functions.invoke('aiGateway', {
+        operation: 'resume_analysis',
+        data: { jobDescription, resumeUrl },
+      })).data.result;
+      setAnalysis(result);
+    } catch (err) {
+      if (isUnauthorizedError(err) || err?.response?.status === 401) {
+        toast.error('Please sign in to analyze your resume.');
+      } else {
+        toast.error('Could not analyze resume: ' + (err?.message || 'please try again'));
+      }
+    } finally {
+      setAnalyzing(false);
+    }
   };
 
   const scoreBg = (score) => {

@@ -85,7 +85,7 @@ export default function UpcomingEvents({ progress, onAskCoach }) {
     }
 
     // Sort by date
-    return events.sort((a, b) => new Date(a.date) - new Date(b.date));
+    return events.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
   };
 
   const upcomingEvents = getUpcomingEvents();

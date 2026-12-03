@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
+import { useAuth } from '@/lib/AuthContext';
 
 // Local calendar date — a UTC date rolls over early in the evening for anyone
 // behind UTC, which would save the affirmation under the wrong day.
@@ -14,13 +15,16 @@ const today = format(new Date(), 'yyyy-MM-dd');
 
 export default function DailyAffirmation({ progress }) {
   const queryClient = useQueryClient();
+  const { isAuthenticated, isLoadingAuth } = useAuth();
   const [showSaved, setShowSaved] = useState(false);
   const [generating, setGenerating] = useState(false);
+  const autoAttemptedRef = useRef(false);
 
   // Fetch today's affirmation and saved ones
   const { data: affirmations = [], isLoading: isLoadingAffirmations } = useQuery({
     queryKey: ['dailyAffirmations'],
     queryFn: () => base44.entities.DailyAffirmation.list('-created_date', 50),
+    enabled: !isLoadingAuth && !!isAuthenticated,
     staleTime: 5 * 60_000,
   });
 
@@ -28,16 +32,17 @@ export default function DailyAffirmation({ progress }) {
   const savedAffirmations = affirmations.filter(a => a.is_saved);
 
   const createMutation = useMutation({
-    mutationFn: (data) => base44.entities.DailyAffirmation.create(data),
+    mutationFn: (/** @type {any} */ data) => base44.entities.DailyAffirmation.create(data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['dailyAffirmations'] }),
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, updates }) => base44.entities.DailyAffirmation.update(id, updates),
+    mutationFn: (/** @type {{ id: string, updates: any }} */ { id, updates }) => base44.entities.DailyAffirmation.update(id, updates),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['dailyAffirmations'] }),
   });
 
   const generateAffirmation = async (force = false) => {
+    if (!isAuthenticated) return;
     if (todayAffirmation && !force) return;
     setGenerating(true);
     try {
@@ -45,26 +50,31 @@ export default function DailyAffirmation({ progress }) {
       const stageLabel = stage.replace('_', ' ');
       const text = (await base44.functions.invoke('aiGateway', { operation: 'daily_affirmation', data: { stageLabel } })).data.result;
 
-      try {
-        await createMutation.mutateAsync({ text: text.trim(), date: today, is_saved: false, is_shared: false });
-      } catch {
-        // user may not have permission to create affirmations (e.g. guest)
+      if (text) {
+        try {
+          await createMutation.mutateAsync({ text: text.trim(), date: today, is_saved: false, is_shared: false });
+        } catch {
+          // user may not have permission to create affirmations
+        }
       }
 
       base44.analytics.track({
         eventName: 'daily_affirmation_generated',
         properties: { journey_stage: stage, forced_refresh: force },
       });
+    } catch {
+      if (force) toast.error('Could not generate a new affirmation right now.');
     } finally {
       setGenerating(false);
     }
   };
 
   useEffect(() => {
-    if (!isLoadingAffirmations && !todayAffirmation && !generating) {
+    if (!isLoadingAuth && isAuthenticated && !isLoadingAffirmations && !todayAffirmation && !generating && !autoAttemptedRef.current) {
+      autoAttemptedRef.current = true;
       generateAffirmation();
     }
-  }, [isLoadingAffirmations, todayAffirmation, generating]);
+  }, [isLoadingAuth, isAuthenticated, isLoadingAffirmations, todayAffirmation, generating]);
 
   const handleToggleSave = async () => {
     if (!todayAffirmation) return;

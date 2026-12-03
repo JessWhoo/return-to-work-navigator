@@ -87,9 +87,7 @@ export default function DraftEditor({ draft, onClose, onSave }) {
   const getAISuggestionsMutation = useMutation({
     mutationFn: async () => {
       if (!isAuthenticated) {
-        const err = new Error('Sign in to get AI suggestions');
-        err.response = { status: 401 };
-        throw err;
+        throw Object.assign(new Error('Sign in to get AI suggestions'), { response: { status: 401 } });
       }
       const response = (await base44.functions.invoke('aiGateway', {
         operation: 'improve_draft',
@@ -122,7 +120,7 @@ export default function DraftEditor({ draft, onClose, onSave }) {
       setAiSuggestions(suggestions);
       toast.success('AI suggestions generated!');
     },
-    onError: (error) => {
+    onError: (/** @type {any} */ error) => {
       if (isUnauthorizedError(error) || error?.response?.status === 401) {
         setNeedsSignIn(true);
       } else {

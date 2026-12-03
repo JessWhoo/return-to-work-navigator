@@ -12,6 +12,7 @@ import {
 import ResumeAnalyzer from '@/components/career/ResumeAnalyzer';
 import BrandChoice from '@/components/brand/BrandChoice';
 import { Link } from 'react-router-dom';
+import { toast } from 'sonner';
 
 const MOCK_JOBS = [
   { id: 1, title: 'HR Coordinator', company: 'HealthFirst', location: 'Remote', salary: '$55k–$70k', match: 94, tags: ['Part-Time', 'Flexible', 'Healthcare'] },
@@ -54,11 +55,17 @@ export default function ApplyIQ() {
     if (!file) return;
     setResumeFile(file);
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
-    setResumeUrl(file_url);
-    setSharedResumeUrl(file_url);
-    setSharedResumeFile(file);
-    setUploading(false);
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      setResumeUrl(file_url);
+      setSharedResumeUrl(file_url);
+      setSharedResumeFile(file);
+    } catch (err) {
+      setResumeFile(null);
+      toast.error('Could not upload resume: ' + (err?.message || 'please try again'));
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleFindJobs = async () => {

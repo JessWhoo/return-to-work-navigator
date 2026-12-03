@@ -7,9 +7,11 @@ import { Star, MessageSquare, ThumbsUp } from 'lucide-react';
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { toast } from 'sonner';
+import { useAuth } from '@/lib/AuthContext';
 
 export default function ResourceReviewDialog({ resourceId, resourceName, trigger }) {
   const queryClient = useQueryClient();
+  const { user, isAuthenticated } = useAuth();
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState(0);
   const [hoveredRating, setHoveredRating] = useState(0);
@@ -18,16 +20,20 @@ export default function ResourceReviewDialog({ resourceId, resourceName, trigger
   const [wouldRecommend, setWouldRecommend] = useState(true);
 
   const { data: existingReview } = useQuery({
-    queryKey: ['userReview', resourceId],
+    queryKey: ['userReview', resourceId, user?.id],
     queryFn: async () => {
-      const reviews = await base44.entities.ResourceReview.filter({ resource_id: resourceId });
+      const reviews = await base44.entities.ResourceReview.filter({
+        resource_id: resourceId,
+        created_by_id: user.id,
+      });
       return reviews[0] || null;
     },
-    enabled: open
+    enabled: open && !!user?.id
   });
 
   const submitReviewMutation = useMutation({
-    mutationFn: async (reviewData) => {
+    mutationFn: async (/** @type {any} */ reviewData) => {
+      if (!isAuthenticated) throw new Error('Please sign in to submit a review.');
       if (existingReview) {
         return await base44.entities.ResourceReview.update(existingReview.id, reviewData);
       }

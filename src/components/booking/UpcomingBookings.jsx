@@ -41,7 +41,7 @@ export default function UpcomingBookings({ enabled = true }) {
         { status: { $nin: ['cancelled', 'completed'] } },
         { sort: '-requested_date', limit: 50, ...(pageParam ? { cursor: pageParam } : {}) }
       )
-      .catch(() => ({ items: [], has_more: false })),
+      .catch(() => ({ items: [], has_more: false, next_cursor: undefined })),
     getNextPageParam: (lastPage) => (lastPage.has_more ? lastPage.next_cursor : undefined),
     staleTime: 30_000,
   });

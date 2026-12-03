@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { Dialog, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Star, MessageSquare, ThumbsUp, ThumbsDown } from 'lucide-react';
 import { toast } from 'sonner';
+import { useAuth } from '@/lib/AuthContext';
 
 const helpfulOptions = [
   'managing fatigue',
@@ -23,6 +24,7 @@ const helpfulOptions = [
 
 export default function EnhancedResourceReviewDialog({ resourceId, resourceName }) {
   const queryClient = useQueryClient();
+  const { user, isAuthenticated } = useAuth();
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState(0);
   const [reviewText, setReviewText] = useState('');
@@ -32,21 +34,23 @@ export default function EnhancedResourceReviewDialog({ resourceId, resourceName 
   // Fetch existing review if any
   // Totals come from the server; only the five reviews shown are loaded.
   const { data: reviewData } = useQuery({
-    queryKey: ['resource-review', resourceId],
+    queryKey: ['resource-review', resourceId, user?.id || null],
     queryFn: async () => {
       const Review = base44.entities.ResourceReview;
       const [stats, recommendCount, shown, mine] = await Promise.all([
         Review.aggregate({ query: { resource_id: resourceId }, avg: ['rating'] }),
         Review.count({ resource_id: resourceId, would_recommend: true }),
         Review.filter({ resource_id: resourceId }, { sort: 'created_date', limit: 5 }),
-        Review.filter({ resource_id: resourceId, created_by: 'current_user' }, { limit: 1 }),
+        user?.id
+          ? Review.filter({ resource_id: resourceId, created_by_id: user.id }, { limit: 1 })
+          : Promise.resolve({ items: [] }),
       ]);
       return {
         count: stats.rows[0]?.count || 0,
         average: stats.rows[0]?.avg_rating || 0,
         recommendCount,
         shown: shown.items,
-        mine: mine.items[0],
+        mine: mine.items[0] || null,
       };
     },
     enabled: open,
@@ -55,6 +59,15 @@ export default function EnhancedResourceReviewDialog({ resourceId, resourceName 
 
   const myReview = reviewData?.mine;
   const reviewCount = reviewData?.count || 0;
+
+  useEffect(() => {
+    if (open && myReview) {
+      setRating(myReview.rating || 0);
+      setReviewText(myReview.review_text || '');
+      setHelpfulFor(myReview.helpful_for || []);
+      setWouldRecommend(myReview.would_recommend ?? true);
+    }
+  }, [open, myReview]);
 
   const submitReviewMutation = useMutation({
     mutationFn: async (/** @type {any} */ reviewData) => {
@@ -76,6 +89,10 @@ export default function EnhancedResourceReviewDialog({ resourceId, resourceName 
   });
 
   const handleSubmit = () => {
+    if (!isAuthenticated) {
+      toast.error('Please sign in to submit a review.');
+      return;
+    }
     if (rating === 0) {
       toast.error('Please select a rating');
       return;

@@ -28,7 +28,11 @@ function QuestionItem({ post, currentUser }) {
         content: replyText.trim(),
         author_name: replyName.trim() || 'Community Member',
       });
-      await base44.entities.ForumPost.update(post.id, { reply_count: (post.reply_count || 0) + 1 });
+      try {
+        await base44.entities.ForumPost.update(post.id, { reply_count: (post.reply_count || 0) + 1 });
+      } catch {
+        // Only the original author or an admin can update the parent post count.
+      }
       return reply;
     },
     onSuccess: () => {
