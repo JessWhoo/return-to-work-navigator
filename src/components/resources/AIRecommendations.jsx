@@ -30,10 +30,13 @@ export default function AIRecommendations({
     if (newTag) updatedTags[resourceId] = newTag;
     else delete updatedTags[resourceId];
 
-    await base44.entities.UserProgress.update(progress.id, { resource_tags: updatedTags });
-    base44.analytics.track({ eventName: 'resource_tagged', properties: { resource_id: resourceId, tag: newTag || 'removed' } });
-    queryClient.invalidateQueries({ queryKey: ['userProgress'] });
-    setPendingTags(prev => { const n = { ...prev }; delete n[resourceId]; return n; });
+    try {
+      await base44.entities.UserProgress.update(progress.id, { resource_tags: updatedTags });
+      base44.analytics.track({ eventName: 'resource_tagged', properties: { resource_id: resourceId, tag: newTag || 'removed' } });
+      queryClient.invalidateQueries({ queryKey: ['userProgress'] });
+    } finally {
+      setPendingTags(prev => { const n = { ...prev }; delete n[resourceId]; return n; });
+    }
   };
 
   const getTag = (resourceId) => progress?.resource_tags?.[resourceId] || null;
@@ -117,7 +120,7 @@ export default function AIRecommendations({
                       <div className="flex items-start gap-2"><TrendingUp className="h-4 w-4 text-brand-primary mt-0.5 shrink-0" /><div><p className="text-xs font-semibold text-brand-text mb-1">Why this is recommended:</p><p className="text-xs text-brand-text">{resource.reason}</p></div></div>
                       <div className="flex flex-wrap items-center justify-between gap-2 mt-2 pt-2 border-t border-brand-border">
                         <span className="text-xs text-brand-muted-foreground">Relevance Score</span>
-                        <div className="flex items-center gap-1">{[...Array(10)].map((_, i) => <div key={i} className={`h-2 w-2 rounded-full ${i < Math.round(resource.relevance_score ?? 0) ? 'bg-brand-primary' : 'bg-brand-border'}`} />)}<span className="text-xs font-bold text-brand-primary ml-1">{(resource.relevance_score ?? 0).toFixed(1)}/10</span></div>
+                        <div className="flex items-center gap-1">{[...Array(10)].map((_, i) => <div key={i} className={`h-2 w-2 rounded-full ${i < Math.round(Number(resource.relevance_score) || 0) ? 'bg-brand-primary' : 'bg-brand-border'}`} />)}<span className="text-xs font-bold text-brand-primary ml-1">{(Number(resource.relevance_score) || 0).toFixed(1)}/10</span></div>
                       </div>
                     </div>
                     {userRating > 0 && <div className="flex items-center gap-1 mb-3"><span className="text-xs text-brand-muted-foreground">Your rating:</span>{[1, 2, 3, 4, 5].map(star => <Star key={star} className={`h-3 w-3 ${star <= userRating ? 'text-brand-primary fill-brand-primary' : 'text-brand-border'}`} />)}</div>}

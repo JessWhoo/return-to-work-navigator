@@ -152,15 +152,21 @@ export default function AIPersonalizedEngine({
   };
 
   const findResourceByName = (resourceName, categoryName) => {
-    const category = resources.find(cat => 
+    if (!resourceName || !categoryName) return null;
+    const category = resources.find(cat =>
       cat.category.toLowerCase() === categoryName.toLowerCase()
     );
     if (!category) return null;
-    
-    return category.items.find(res => 
+
+    const index = category.items.findIndex(res =>
       res.name.toLowerCase().includes(resourceName.toLowerCase()) ||
       resourceName.toLowerCase().includes(res.name.toLowerCase())
     );
+    if (index === -1) return null;
+
+    // Carry the library id ("{category}-{index}") so Save/bookmark actions
+    // receive the same id the rest of the page stores.
+    return { ...category.items[index], id: `${category.category}-${index}` };
   };
 
   const priorityConfig = {
@@ -224,7 +230,7 @@ export default function AIPersonalizedEngine({
                 <CardContent className="pt-6">
                   <div className="space-y-4">
                     <div>
-                      <div className="flex items-center gap-2 flex-wrap mb-2"><Badge className={`${config.color} border`}><Icon className="h-3 w-3 mr-1" />{rec.priority.toUpperCase()} PRIORITY</Badge><Badge variant="outline">{rec.resource_category}</Badge></div>
+                      <div className="flex items-center gap-2 flex-wrap mb-2"><Badge className={`${config.color} border`}><Icon className="h-3 w-3 mr-1" />{(rec.priority || 'medium').toUpperCase()} PRIORITY</Badge><Badge variant="outline">{rec.resource_category}</Badge></div>
                       <h4 className="text-xl font-bold text-brand-text">{rec.resource_name}</h4>
                     </div>
                     <div className="bg-brand-muted border-l-4 border-brand-accent p-3 rounded-brand"><p className="text-sm font-semibold text-brand-text mb-1">Addresses Your Challenge:</p><p className="text-sm text-brand-text">{rec.addresses_challenge}</p></div>
@@ -233,7 +239,7 @@ export default function AIPersonalizedEngine({
                     <div className="bg-brand-muted border-l-4 border-brand-primary p-3 rounded-brand"><p className="text-sm font-semibold text-brand-text mb-1">Expected Benefit:</p><p className="text-sm text-brand-text">{rec.expected_benefit}</p></div>
                     {rec.community_validation && <div className="bg-brand-muted border-l-4 border-brand-secondary p-3 rounded-brand"><p className="text-sm font-semibold text-brand-text mb-1">Community Feedback:</p><p className="text-sm text-brand-text">{rec.community_validation}</p></div>}
                     <div className="flex flex-wrap gap-2 pt-2">
-                      {resource ? <><Button variant="outline" size="sm" onClick={() => onBookmark(resource)}>{isBookmarked(resource) ? <><BookmarkCheck className="h-4 w-4 mr-2" />Saved</> : <><Bookmark className="h-4 w-4 mr-2" />Save</>}</Button><Button variant="outline" size="sm" asChild><a href={resource.url} target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4 mr-2" />Open Resource</a></Button></> : <p className="text-sm text-brand-muted-foreground italic">Resource not found in library</p>}
+                      {resource ? <><Button variant="outline" size="sm" onClick={() => onBookmark(resource.id)}>{isBookmarked(resource.id) ? <><BookmarkCheck className="h-4 w-4 mr-2" />Saved</> : <><Bookmark className="h-4 w-4 mr-2" />Save</>}</Button><Button variant="outline" size="sm" asChild><a href={resource.url} target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4 mr-2" />Open Resource</a></Button></> : <p className="text-sm text-brand-muted-foreground italic">Resource not found in library</p>}
                     </div>
                   </div>
                 </CardContent>
