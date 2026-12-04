@@ -9,8 +9,12 @@ export default function ResourceSummary({ resource }) {
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [error, setError] = useState(null);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
 
   const handleGenerate = async () => {
+    setError(null);
+    setNeedsSignIn(false);
     setLoading(true);
     try {
       const resourceText = `Resource Name: ${resource.name}
@@ -29,6 +33,16 @@ Topics: ${(resource.topics || []).join(', ')}`;
           resource_category: resource.type,
         },
       });
+    } catch (err) {
+      // The AI gateway is auth-gated: anonymous visitors get a 401 and the
+      // request would otherwise fail silently, leaving the button doing nothing.
+      const status = err?.response?.status ?? err?.status;
+      if (status === 401) {
+        setNeedsSignIn(true);
+        setError('Please sign in to generate an AI summary.');
+      } else {
+        setError(err?.response?.data?.error || 'Could not generate a summary right now. Please try again.');
+      }
     } finally {
       setLoading(false);
     }
@@ -69,10 +83,26 @@ Topics: ${(resource.topics || []).join(', ')}`;
   return (
     <div className="mt-2">
       {!summary ? (
-        <Button variant="outline" size="sm" onClick={handleGenerate} disabled={loading}>
-          {loading ? <Loader2 className="h-3 w-3 mr-1.5 animate-spin" /> : <Sparkles className="h-3 w-3 mr-1.5" />}
-          {loading ? 'Generating summary…' : 'AI Summary'}
-        </Button>
+        <div className="space-y-1.5">
+          <Button variant="outline" size="sm" onClick={handleGenerate} disabled={loading}>
+            {loading ? <Loader2 className="h-3 w-3 mr-1.5 animate-spin" /> : <Sparkles className="h-3 w-3 mr-1.5" />}
+            {loading ? 'Generating summary…' : 'AI Summary'}
+          </Button>
+          {error && (
+            <p className="text-xs text-destructive">
+              {error}
+              {needsSignIn && (
+                <button
+                  type="button"
+                  onClick={() => base44.auth.redirectToLogin(window.location.pathname || '/Resources')}
+                  className="ml-1 underline font-semibold"
+                >
+                  Sign in
+                </button>
+              )}
+            </p>
+          )}
+        </div>
       ) : (
         <div className="nv-card nv-card--muted p-3 space-y-2">
           <div className="flex items-center justify-between gap-2 flex-wrap">
