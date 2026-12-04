@@ -98,6 +98,15 @@ export const resources = [
         type: 'WEBSITE',
         topics: ['return to work', 'resources', 'guidance'],
         stages: ['planning', 'first_week', 'ongoing']
+      },
+      {
+        name: 'Cancer Care Parcel - I Have Cancer',
+        org: 'Cancer Care Parcel',
+        description: 'Treatment guides, printable checklists, hospital-bag and recovery tools, downloadable books, expert webinars, and moderated peer communities for anyone affected by cancer',
+        url: 'https://cancercareparcel.com/i-have-cancer/',
+        type: 'WEBSITE',
+        topics: ['treatment information', 'practical tools', 'caregiver support', 'community'],
+        stages: ['planning', 'first_week', 'ongoing', 'completed']
       }
     ]
   },
