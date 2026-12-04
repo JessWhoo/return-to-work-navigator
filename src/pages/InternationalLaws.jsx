@@ -10,15 +10,45 @@ const countries = [
     abbr: 'UK',
     flag: '🇬🇧',
     rating: 'strong',
-    summary: 'Cancer is a disability from diagnosis, with mandatory adjustments and statutory sick pay.',
+    summary: 'Cancer is automatically a protected disability from diagnosis, with mandatory reasonable adjustments, day-one Statutory Sick Pay, and flexible working rights.',
     highlights: [
-      { label: 'Equality Act 2010', detail: 'Cancer counts as a disability from diagnosis; reasonable adjustments are mandatory.' },
-      { label: 'Statutory Sick Pay', detail: '£109.40 a week for up to 28 weeks; many employers pay more.' },
-      { label: 'Fit Notes', detail: 'A GP can recommend phased return, reduced hours, or amended duties.' },
-      { label: 'Employment Tribunals', detail: 'Discrimination claims within 3 months of the act complained of.' },
+      {
+        label: 'Equality Act 2010 (England, Scotland & Wales)',
+        detail: 'Cancer is automatically classed as a disability from diagnosis and for life — covering recruitment, terms, promotion, and dismissal without needing to prove day-to-day impairment. Employers must make reasonable adjustments (such as phased return, lighter duties, time off for appointments, or remote work) and cannot discriminate or harass.',
+      },
+      {
+        label: 'Disability Discrimination Act 1995 (Northern Ireland)',
+        detail: 'Provides equivalent automatic disability protection from diagnosis and the duty to make reasonable adjustments for workers in Northern Ireland.',
+      },
+      {
+        label: 'Statutory Sick Pay (SSP)',
+        detail: 'Paid from the first full day of sickness absence for up to 28 weeks at £123.25/week (2026–27) or 80% of average weekly earnings if lower, with no lower earnings limit. Many employers also offer enhanced contractual sick pay.',
+      },
+      {
+        label: 'Flexible Working Rights',
+        detail: 'Day-one statutory right to request flexible working (hours, times, or location) — up to two requests per 12 months, and employers must consult and respond reasonably within 2 months.',
+      },
+      {
+        label: 'Fit Notes & Phased Return',
+        detail: 'A GP, hospital doctor, nurse, occupational therapist, or pharmacist can issue a Fit Note recommending a phased return, amended duties, altered hours, or workplace adaptations.',
+      },
+      {
+        label: 'Access to Work Scheme',
+        detail: 'UK government grant programme that can help fund specialist equipment, workplace adaptations, travel-to-work support, or a support worker when returning to or staying in work.',
+      },
+      {
+        label: 'Carers & Employment Tribunals',
+        detail: 'Carers of someone with cancer are protected from associative discrimination and have statutory unpaid carer’s leave. Discrimination claims generally require starting ACAS Early Conciliation (or LRA in Northern Ireland) within 3 months less 1 day.',
+      },
     ],
-    keyPoints: 'No need to prove impairment, adjustments are required, and sick pay runs up to 28 weeks.',
-    resources: [{ name: 'Equality Advisory Service', url: 'https://www.equalityadvisoryservice.com' }, { name: 'Macmillan Work Support', url: 'https://www.macmillan.org.uk/cancer-information-and-support/impacts-of-cancer/work-and-cancer' }]
+    keyPoints: 'Automatic lifelong disability protection from diagnosis (Equality Act 2010 in GB; DDA 1995 in NI), mandatory reasonable adjustments, day-one Statutory Sick Pay (£123.25/week up to 28 weeks), day-one flexible working requests, and Access to Work funding.',
+    resources: [
+      { name: 'Macmillan Work & Cancer Rights', url: 'https://www.macmillan.org.uk/cancer-information-and-support/impacts-of-cancer/work-and-cancer/cancer-and-employment-rights' },
+      { name: 'ACAS (Workplace Advice)', url: 'https://www.acas.org.uk' },
+      { name: 'GOV.UK Access to Work', url: 'https://www.gov.uk/access-to-work' },
+      { name: 'Equality Advisory Service', url: 'https://www.equalityadvisoryservice.com' },
+      { name: 'Labour Relations Agency (NI)', url: 'https://www.lra.org.uk' },
+    ],
   },
   {
     country: 'Canada',
