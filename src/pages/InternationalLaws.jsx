@@ -55,30 +55,80 @@ const countries = [
     abbr: 'CA',
     flag: '🇨🇦',
     rating: 'strong',
-    summary: 'Human rights codes in every province, plus 26 weeks of EI sickness benefits.',
+    summary: 'Cancer is a protected disability nationwide, backed by a duty to accommodate, 26–27 weeks of job-protected leave, and up to 26 weeks of EI sickness benefits.',
     highlights: [
-      { label: 'Human Rights Codes', detail: 'Cancer is a recognized disability requiring accommodation in every province.' },
-      { label: 'EI Sickness Benefits', detail: 'Up to 26 weeks at 55% of insurable earnings.' },
-      { label: 'Duty to Accommodate', detail: 'Required unless it causes undue hardship — modified duties, hours, schedules.' },
-      { label: 'Provincial Variations', detail: 'Ontario, BC and Quebec add protections; Quebec runs its own disability plan.' },
+      {
+        label: 'Human Rights Codes (Federal & Provincial)',
+        detail: 'Both the Canadian Human Rights Act (federally regulated workplaces) and every provincial and territorial human rights code recognize cancer as a disability, prohibiting discrimination in hiring, employment terms, promotion, and dismissal.',
+      },
+      {
+        label: 'Duty to Accommodate',
+        detail: 'Employers are legally required to accommodate cancer-related limitations — such as phased return, modified duties, reduced hours, or remote work — up to the point of undue hardship. You generally only need to share functional limitations, not your specific diagnosis.',
+      },
+      {
+        label: 'EI Sickness Benefits',
+        detail: 'Employment Insurance pays 55% of insurable earnings up to $729/week (2026 maximum) for up to 26 weeks when you cannot work for medical reasons.',
+      },
+      {
+        label: 'Job-Protected Medical Leave',
+        detail: 'Every Canadian province provides 26 or 27 weeks of job-protected leave for serious illness. Federally regulated workers under the Canada Labour Code also receive up to 10 paid medical leave days per year plus up to 27 weeks of unpaid medical leave.',
+      },
+      {
+        label: 'CPP/QPP Disability & Group Plans',
+        detail: 'Canada Pension Plan (CPP) Disability — or the Québec Pension Plan (QPP) in Quebec — provides ongoing support for severe and prolonged disability, alongside any employer Short-Term or Long-Term Disability (STD/LTD) coverage.',
+      },
+      {
+        label: 'Caregiver Benefits',
+        detail: 'Loved ones caring for a critically ill adult can access the EI Family Caregiver Benefit (up to 15 weeks) or the Compassionate Care Benefit (up to 26 weeks), paired with provincial job-protected caregiver leave.',
+      },
     ],
-    keyPoints: 'An accommodation duty in every province and 26 weeks of EI sickness benefits.',
-    resources: [{ name: 'Canadian Human Rights Commission', url: 'https://www.chrc-ccdp.gc.ca' }, { name: 'Service Canada EI', url: 'https://www.canada.ca/en/services/benefits/ei/ei-sickness.html' }]
+    keyPoints: 'Duty to accommodate to undue hardship in every jurisdiction, 26–27 weeks of job-protected medical leave, up to 26 weeks of EI sickness benefits ($729/week max in 2026), and CPP/QPP disability support.',
+    resources: [
+      { name: 'Canadian Human Rights Commission', url: 'https://www.chrc-ccdp.gc.ca' },
+      { name: 'Service Canada EI Sickness', url: 'https://www.canada.ca/en/services/benefits/ei/ei-sickness.html' },
+      { name: 'Canadian Cancer Society: Job-Protected Leave', url: 'https://cancer.ca/en/get-involved/advocacy/what-we-are-doing/job-protected-leave' },
+      { name: 'Cancer and Work Canada', url: 'https://cancerandwork.ca' },
+    ],
   },
   {
     country: 'Australia',
     abbr: 'AU',
     flag: '🇦🇺',
     rating: 'strong',
-    summary: 'Disability Discrimination Act plus 10 days of paid personal leave a year.',
+    summary: 'Cancer is a protected disability under federal law, with reasonable adjustments, accruing paid personal leave, flexible work rights, and JobAccess funding.',
     highlights: [
-      { label: 'Disability Discrimination Act', detail: 'Covers hiring, terms and dismissal; reasonable adjustments required.' },
-      { label: 'Fair Work Act', detail: "10 days paid personal/carer's leave a year, plus unpaid leave options." },
-      { label: 'Unfair Dismissal', detail: 'Dismissal over cancer or related absence can be challenged at the Fair Work Commission.' },
-      { label: 'Workers Comp', detail: 'Work-related cancer may bring income replacement and medical costs.' },
+      {
+        label: 'Disability Discrimination Act 1992 (Cth)',
+        detail: 'Protects people with current or past cancer across recruitment, employment terms, promotion, and dismissal. Employers must make reasonable adjustments unless doing so would cause unjustifiable hardship, with parallel protections under state and territory laws.',
+      },
+      {
+        label: "Fair Work Act: Personal & Carer's Leave",
+        detail: "Full-time employees receive 10 days of paid personal/carer's leave per year (pro-rata for part-time), accruing year-to-year with no cap, plus 2 days of unpaid carer's leave per occasion once paid leave is exhausted.",
+      },
+      {
+        label: 'Right to Request Flexible Working',
+        detail: 'Employees with a disability (including cancer) who have 12 months of continuous service can formally request changes to hours, schedules, or work location. Employers must consult, reply in writing within 21 days, and can only refuse on reasonable business grounds — disputes can go to the Fair Work Commission.',
+      },
+      {
+        label: 'Temporary Absence & Adverse Action Protections',
+        detail: 'The Fair Work Act bars dismissal for a temporary absence due to illness or injury (up to 3 months of unpaid absence in a 12-month period, plus any paid sick leave) and prohibits adverse action because of disability. Unfair dismissal and general protections claims generally carry a strict 21-day deadline.',
+      },
+      {
+        label: 'JobAccess & Employment Assistance Fund (EAF)',
+        detail: 'Free Australian Government service offering expert workplace adjustment advice and EAF grants to fund workplace modifications, specialist equipment, and support services.',
+      },
+      {
+        label: 'Income Support, Superannuation & Workers Comp',
+        detail: 'When paid leave runs out, Centrelink payments or Income Protection / TPD cover inside your superannuation fund may help; work-related cancer may qualify for state or territory workers’ compensation.',
+      },
     ],
-    keyPoints: 'Cancer is a disability, 10 paid personal days a year, and unfair dismissal protection.',
-    resources: [{ name: 'Australian Human Rights Commission', url: 'https://humanrights.gov.au' }, { name: 'Fair Work Ombudsman', url: 'https://www.fairwork.gov.au' }]
+    keyPoints: 'Federal and state disability discrimination protection, reasonable adjustments, 10 accruing paid personal days/year, right to request flexible work, 3-month temporary absence protection, and JobAccess EAF funding.',
+    resources: [
+      { name: 'Australian Human Rights Commission', url: 'https://humanrights.gov.au' },
+      { name: 'Fair Work Ombudsman', url: 'https://www.fairwork.gov.au' },
+      { name: 'JobAccess (Workplace Adjustments)', url: 'https://www.jobaccess.gov.au' },
+      { name: 'Cancer Council Australia', url: 'https://www.cancer.org.au' },
+    ],
   },
   {
     country: 'Germany',
