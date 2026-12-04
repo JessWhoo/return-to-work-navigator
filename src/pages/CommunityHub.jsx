@@ -5,8 +5,7 @@ import { FileText, Bookmark, MessageCircle, ArrowRight, Sparkles, Users } from '
 import ProgressReportTab from '../components/community/ProgressReportTab';
 import SharedResourcesTab from '../components/community/SharedResourcesTab';
 import PeerConnectionsTab from '../components/community/PeerConnectionsTab';
-import LinkedInShareCard from '../components/community/LinkedInShareCard';
-import LinkedInIcon from '../components/community/LinkedInIcon';
+import LinkedInShareDialog from '../components/community/LinkedInShareDialog';
 import useSEO from '@/hooks/useSEO';
 import PageHeader from '@/components/brand/PageHeader';
 
@@ -41,6 +40,7 @@ export default function CommunityHub() {
         eyebrow="Community"
         title="Cancer Survivor Return-to-Work Community Hub"
         subtitle="You're not alone on this journey. Connect with peers, share your story, and find strength together."
+        actions={<LinkedInShareDialog label="Share on LinkedIn" />}
       />
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -67,10 +67,6 @@ export default function CommunityHub() {
             <Users className="h-4 w-4" />
             <span>Peers</span>
           </TabsTrigger>
-          <TabsTrigger value="linkedin" className="nv-tab">
-            <LinkedInIcon className="h-4 w-4" />
-            <span>LinkedIn</span>
-          </TabsTrigger>
           <TabsTrigger value="report" className="nv-tab">
             <FileText className="h-4 w-4" />
             <span>Progress</span>
@@ -82,7 +78,6 @@ export default function CommunityHub() {
         </TabsList>
 
         <TabsContent value="peers"><PeerConnectionsTab /></TabsContent>
-        <TabsContent value="linkedin" className="mt-4"><LinkedInShareCard /></TabsContent>
         <TabsContent value="report"><ProgressReportTab /></TabsContent>
         <TabsContent value="resources"><SharedResourcesTab /></TabsContent>
       </Tabs>
