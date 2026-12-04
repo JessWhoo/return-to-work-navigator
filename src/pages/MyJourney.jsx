@@ -6,6 +6,7 @@ import ProgressDashboard from './ProgressDashboard';
 import Checklist from './Checklist';
 import useSEO from '@/hooks/useSEO';
 import DownloadReturnSummaryButton from '@/components/summary/DownloadReturnSummaryButton';
+import LinkedInShareDialog from '@/components/community/LinkedInShareDialog';
 import PageHeader from '@/components/brand/PageHeader';
 
 export default function MyJourney() {
@@ -21,7 +22,12 @@ export default function MyJourney() {
         eyebrow="Your return journey"
         title="My Return-to-Work Journey & Progress Hub"
         subtitle="Your progress analytics, preparation checklist, and personal profile all in one place."
-        actions={<DownloadReturnSummaryButton />}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <LinkedInShareDialog />
+            <DownloadReturnSummaryButton />
+          </div>
+        }
       />
 
       <Tabs defaultValue="dashboard" className="space-y-6">

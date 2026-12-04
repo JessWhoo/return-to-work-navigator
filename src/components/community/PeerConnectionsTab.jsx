@@ -5,10 +5,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Users, UserPlus, CheckCircle, Edit3, Heart, Briefcase, ArrowRight, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Users, UserPlus, CheckCircle, Edit3, Heart, Briefcase, ArrowRight, Sparkles, ExternalLink } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/lib/AuthContext';
 import BottomSheetSelect from '@/components/ui/bottom-sheet-select';
+import LinkedInIcon from '@/components/community/LinkedInIcon';
+import { normalizeLinkedInUrl } from '@/lib/linkedinShare';
 
 const INDUSTRIES = [
   'Healthcare', 'Education', 'Technology', 'Finance',
@@ -41,9 +44,21 @@ function ProfileForm({ existing, onSave, onCancel }) {
     industry: existing?.industry || '',
     return_stage: existing?.return_stage || '',
     bio: existing?.bio || '',
+    linkedin_url: existing?.linkedin_url || '',
     looking_for: existing?.looking_for || [],
     is_active: existing?.is_active ?? true,
   });
+  const [linkedinError, setLinkedinError] = useState('');
+
+  const handleSubmit = () => {
+    const normalized = normalizeLinkedInUrl(form.linkedin_url);
+    if (normalized === null) {
+      setLinkedinError('Please enter a valid linkedin.com profile URL (for example, https://www.linkedin.com/in/your-name) or leave it blank.');
+      return;
+    }
+    setLinkedinError('');
+    onSave({ ...form, linkedin_url: normalized });
+  };
 
   const toggle = (field, value) => {
     setForm(prev => ({
@@ -137,9 +152,31 @@ function ProfileForm({ existing, onSave, onCancel }) {
           />
         </div>
 
+        <div>
+          <label htmlFor="peer-linkedin-url" className="text-brand-text text-sm font-medium flex items-center gap-1.5 mb-1">
+            <LinkedInIcon className="h-4 w-4 text-brand-primary" />
+            LinkedIn Profile URL (optional)
+          </label>
+          <Input
+            id="peer-linkedin-url"
+            type="url"
+            value={form.linkedin_url}
+            onChange={e => {
+              setLinkedinError('');
+              setForm(prev => ({ ...prev, linkedin_url: e.target.value }));
+            }}
+            placeholder="https://www.linkedin.com/in/your-profile"
+            className="nv-input"
+          />
+          <p className="text-xs text-brand-muted-foreground mt-1">
+            Leave blank to stay completely anonymous. If added, signed-in peers will see a button to connect with you on LinkedIn.
+          </p>
+          {linkedinError && <p className="text-xs text-destructive mt-1" role="alert">{linkedinError}</p>}
+        </div>
+
         <div className="flex flex-col gap-3 border-t border-brand-border pt-4 sm:flex-row">
           <Button
-            onClick={() => onSave(form)}
+            onClick={handleSubmit}
             disabled={!form.display_name.trim() || !form.industry || !form.return_stage}
             className="flex-1 !whitespace-normal"
           >
@@ -159,6 +196,7 @@ function ProfileForm({ existing, onSave, onCancel }) {
 
 function PeerCard({ peer, isSelf, onConnect, alreadyConnected }) {
   const stageLabel = STAGES.find(s => s.value === peer.return_stage)?.label || peer.return_stage;
+  const safeLinkedIn = normalizeLinkedInUrl(peer.linkedin_url);
 
   return (
     <Card className="">
@@ -194,18 +232,29 @@ function PeerCard({ peer, isSelf, onConnect, alreadyConnected }) {
         )}
 
         {!isSelf && (
-          <Button
-            size="sm"
-            disabled={alreadyConnected}
-            onClick={() => onConnect(peer)}
-            className="w-full !whitespace-normal"
-          >
-            {alreadyConnected ? (
-              <><CheckCircle className="h-4 w-4" /> Request Sent</>
-            ) : (
-              <><Heart className="h-4 w-4" /> Request Connection</>
+          <div className="flex flex-col gap-2">
+            <Button
+              size="sm"
+              disabled={alreadyConnected}
+              onClick={() => onConnect(peer)}
+              className="w-full !whitespace-normal"
+            >
+              {alreadyConnected ? (
+                <><CheckCircle className="h-4 w-4" /> Request Sent</>
+              ) : (
+                <><Heart className="h-4 w-4" /> Request Connection</>
+              )}
+            </Button>
+            {safeLinkedIn && (
+              <Button asChild size="sm" variant="outline" className="w-full !whitespace-normal">
+                <a href={safeLinkedIn} target="_blank" rel="noopener noreferrer">
+                  <LinkedInIcon className="h-4 w-4" />
+                  Connect on LinkedIn
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </Button>
             )}
-          </Button>
+          </div>
         )}
       </CardContent>
     </Card>
@@ -218,6 +267,7 @@ export default function PeerConnectionsTab() {
   const [editing, setEditing] = useState(false);
   const [filterIndustry, setFilterIndustry] = useState('all');
   const [filterStage, setFilterStage] = useState('all');
+  const [onlyLinkedIn, setOnlyLinkedIn] = useState(false);
 
   const { data: currentUser } = useQuery({
     queryKey: ['currentUser'],
@@ -292,6 +342,27 @@ export default function PeerConnectionsTab() {
     return myProfile?.connection_requests_sent?.includes(peer.id) || false;
   };
 
+  const visiblePeers = onlyLinkedIn
+    ? filteredPeers.filter((p) => !!normalizeLinkedInUrl(p.linkedin_url))
+    : filteredPeers;
+
+  if (!isLoadingAuth && !isAuthenticated) {
+    return (
+      <Card className="mt-4">
+        <CardContent className="space-y-3 py-12 text-center">
+          <Users className="mx-auto h-12 w-12 text-brand-muted-foreground opacity-40" />
+          <p className="text-lg font-bold text-brand-text">Connect with fellow survivors</p>
+          <p className="mx-auto max-w-md text-sm text-brand-muted-foreground">
+            Peer profiles are private to signed-in members. Sign in to connect anonymously or optionally share your LinkedIn profile.
+          </p>
+          <Button asChild>
+            <Link to="/login">Sign in to join</Link>
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-16">
@@ -349,6 +420,12 @@ export default function PeerConnectionsTab() {
               </Button>
             </div>
             {myProfile.bio && <p className="text-brand-muted-foreground text-sm">{myProfile.bio}</p>}
+            {normalizeLinkedInUrl(myProfile.linkedin_url) && (
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-primary">
+                <LinkedInIcon className="h-3.5 w-3.5" />
+                LinkedIn profile shared with peers
+              </p>
+            )}
             {myProfile.connection_requests_received?.length > 0 && (
               <div className="bg-brand-secondary/20 border border-brand-secondary rounded-lg px-4 py-2 flex items-center gap-2">
                 <Heart className="h-4 w-4 text-brand-primary" />
@@ -397,22 +474,31 @@ export default function PeerConnectionsTab() {
               ...STAGES.map(s => ({ value: s.value, label: s.label })),
             ]}
           />
+          <button
+            type="button"
+            aria-pressed={onlyLinkedIn}
+            onClick={() => setOnlyLinkedIn((v) => !v)}
+            className={`nv-btn nv-btn--sm !whitespace-normal ${onlyLinkedIn ? '' : 'nv-btn--outline'}`}
+          >
+            <LinkedInIcon className="h-4 w-4" />
+            On LinkedIn
+          </button>
           <span className="text-brand-muted-foreground text-sm self-center">
-            {filteredPeers.length} peer{filteredPeers.length !== 1 ? 's' : ''} found
+            {visiblePeers.length} peer{visiblePeers.length !== 1 ? 's' : ''} found
           </span>
         </div>
       )}
 
       {/* Peer Grid */}
-      {filteredPeers.length === 0 && !isLoading && (
+      {visiblePeers.length === 0 && !isLoading && (
         <div className="text-center py-10 text-brand-muted-foreground">
           <Users className="h-12 w-12 mx-auto mb-3 opacity-40" />
-          <p>No peers found yet. Be the first to join!</p>
+          <p>{onlyLinkedIn ? 'No peers have shared a LinkedIn profile for these filters yet.' : 'No peers found yet. Be the first to join!'}</p>
         </div>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {filteredPeers.map(peer => (
+        {visiblePeers.map(peer => (
           <PeerCard
             key={peer.id}
             peer={peer}

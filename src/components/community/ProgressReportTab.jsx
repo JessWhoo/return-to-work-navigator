@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { FileText, Copy, CheckCircle, TrendingUp, Zap, Shield } from 'lucide-react';
 import { toast } from 'sonner';
 import { useUserProgress } from '@/hooks/useUserProgress';
+import LinkedInShareDialog from '@/components/community/LinkedInShareDialog';
 
 const SECTIONS = [
   { key: 'journey_stage', label: 'Journey Stage', icon: TrendingUp },
@@ -95,9 +96,12 @@ export default function ProgressReportTab() {
           <CardHeader>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <CardTitle className="text-brand-text text-lg">Your Progress Report</CardTitle>
-              <Button size="sm" variant="outline" onClick={copyReport}>
-                <Copy className="h-4 w-4" /> Copy
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <Button size="sm" variant="outline" onClick={copyReport}>
+                  <Copy className="h-4 w-4" /> Copy
+                </Button>
+                <LinkedInShareDialog initialText={generatedReport} size="sm" />
+              </div>
             </div>
           </CardHeader>
           <CardContent>

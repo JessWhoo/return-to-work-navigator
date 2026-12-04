@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { FileText, Bookmark, MessageCircle, ArrowRight, Sparkles } from 'lucide-react';
+import { FileText, Bookmark, MessageCircle, ArrowRight, Sparkles, Users } from 'lucide-react';
 import ProgressReportTab from '../components/community/ProgressReportTab';
 import SharedResourcesTab from '../components/community/SharedResourcesTab';
+import PeerConnectionsTab from '../components/community/PeerConnectionsTab';
+import LinkedInShareCard from '../components/community/LinkedInShareCard';
+import LinkedInIcon from '../components/community/LinkedInIcon';
 import useSEO from '@/hooks/useSEO';
 import PageHeader from '@/components/brand/PageHeader';
 
@@ -58,18 +61,28 @@ export default function CommunityHub() {
         ))}
       </div>
 
-      <Tabs defaultValue="report">
+      <Tabs defaultValue="peers">
         <TabsList aria-label="Community tools" className="nv-tabs h-auto">
+          <TabsTrigger value="peers" className="nv-tab">
+            <Users className="h-4 w-4" />
+            <span>Peers</span>
+          </TabsTrigger>
+          <TabsTrigger value="linkedin" className="nv-tab">
+            <LinkedInIcon className="h-4 w-4" />
+            <span>LinkedIn</span>
+          </TabsTrigger>
           <TabsTrigger value="report" className="nv-tab">
             <FileText className="h-4 w-4" />
-            <span >Progress</span>
+            <span>Progress</span>
           </TabsTrigger>
           <TabsTrigger value="resources" className="nv-tab">
             <Bookmark className="h-4 w-4" />
-            <span >Resources</span>
+            <span>Resources</span>
           </TabsTrigger>
         </TabsList>
 
+        <TabsContent value="peers"><PeerConnectionsTab /></TabsContent>
+        <TabsContent value="linkedin" className="mt-4"><LinkedInShareCard /></TabsContent>
         <TabsContent value="report"><ProgressReportTab /></TabsContent>
         <TabsContent value="resources"><SharedResourcesTab /></TabsContent>
       </Tabs>

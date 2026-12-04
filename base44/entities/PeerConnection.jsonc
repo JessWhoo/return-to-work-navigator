@@ -51,6 +51,10 @@
       "type": "string",
       "description": "Short anonymous bio or message to potential connections"
     },
+    "linkedin_url": {
+      "type": "string",
+      "description": "Optional LinkedIn profile URL for peers who choose to connect on LinkedIn"
+    },
     "looking_for": {
       "type": "array",
       "items": {
