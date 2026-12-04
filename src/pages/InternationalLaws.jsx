@@ -135,60 +135,160 @@ const countries = [
     abbr: 'DE',
     flag: '🇩🇪',
     rating: 'strongest',
-    summary: 'Up to 78 weeks of income replacement, plus strong dismissal and reintegration rights.',
+    summary: 'Up to 78 weeks of income replacement, strong severe-disability dismissal protection (GdB 50+), mandatory BEM reintegration, and phased return via the Hamburger Modell.',
     highlights: [
-      { label: 'Equal Treatment Act', detail: 'Cancer counts when it limits function; accommodations required (AGG).' },
-      { label: 'Statutory Sick Pay', detail: 'Full salary for 6 weeks, then 70% for up to 78 weeks.' },
-      { label: 'Severe Disability Status', detail: 'GdB 50+ brings extra leave, dismissal protection and part-time rights.' },
-      { label: 'Phased Return (BEM)', detail: 'Employers with 10+ staff must offer reintegration planning after 42 days off.' },
+      {
+        label: 'Continued Pay & Krankengeld',
+        detail: 'Employers pay 100% of salary for the first 6 weeks (Entgeltfortzahlung). Statutory health insurance then pays Krankengeld at 70% of gross pay (up to 90% of net pay, capped at the statutory ceiling) for up to 78 weeks within a 3-year period for the same illness.',
+      },
+      {
+        label: 'Severe Disability Status (Schwerbehinderung, GdB 50+)',
+        detail: 'Most cancer diagnoses qualify for temporary or permanent GdB 50+ status (often for a 5-year healing probation period), bringing 5 extra days of paid annual leave, stronger protection against dismissal (requiring Integrationsamt approval), exemption from overtime on request, and tax relief.',
+      },
+      {
+        label: 'General Equal Treatment Act (AGG)',
+        detail: 'Prohibits workplace discrimination based on disability or chronic illness across hiring, pay, promotion, and dismissal, and requires reasonable workplace adjustments.',
+      },
+      {
+        label: 'Phased Return (Hamburger Modell)',
+        detail: 'Lets you gradually rebuild working hours (for example, starting at 2–4 hours/day) on a doctor-approved plan while continuing to receive Krankengeld or transitional benefit until you return to full duties.',
+      },
+      {
+        label: 'Mandatory Reintegration (BEM)',
+        detail: 'Employers must offer a formal Operational Integration Management (Betriebliches Eingliederungsmanagement) process whenever an employee is off sick for more than 6 weeks (42 days) within 12 months, to plan adjustments and prevent dismissal.',
+      },
+      {
+        label: 'Rehabilitation & Reduced Earning Pension',
+        detail: 'German Pension Insurance (Deutsche Rentenversicherung) funds medical and vocational oncology rehabilitation (Onkologische Reha) and provides an Erwerbsminderungsrente if work capacity remains permanently reduced.',
+      },
     ],
-    keyPoints: '78 weeks of income replacement and reintegration planning after 42 days of leave.',
-    resources: [{ name: 'Bundesagentur für Arbeit', url: 'https://www.arbeitsagentur.de' }, { name: 'REHADAT', url: 'https://www.rehadat.de' }]
+    keyPoints: '6 weeks at 100% salary followed by up to 78 weeks of Krankengeld, GdB 50+ dismissal protection and 5 extra vacation days, doctor-led Hamburger Modell phased return, and mandatory BEM reintegration after 42 days off.',
+    resources: [
+      { name: 'Bundesagentur für Arbeit', url: 'https://www.arbeitsagentur.de' },
+      { name: 'REHADAT (Workplace Adjustments)', url: 'https://www.rehadat.de' },
+      { name: 'Deutsche Krebshilfe', url: 'https://www.krebshilfe.de' },
+      { name: 'Deutsche Rentenversicherung', url: 'https://www.deutsche-rentenversicherung.de' },
+    ],
   },
   {
     country: 'France',
     abbr: 'FR',
     flag: '🇫🇷',
     rating: 'strong',
-    summary: 'Long-term illness status, up to 3 years of sick pay, and a mandatory return visit.',
+    summary: '100% medical cover under ALD status, up to 3 years of sickness allowances, therapeutic part-time return, RQTH workplace support, and mandatory occupational health review.',
     highlights: [
-      { label: 'Labour Code & Disability', detail: 'Functional limitations count as disability; adjustments required.' },
-      { label: 'Sick Pay', detail: 'Daily allowances up to 3 years for long-term illness, at about 50–66% of wages.' },
-      { label: 'ALD Status', detail: 'Cancer is on the ALD list: 100% medical costs covered and extended leave.' },
-      { label: 'Reintegration Visit', detail: 'An occupational medicine review is required after 30+ days off.' },
+      {
+        label: 'ALD (Affection de Longue Durée) Status',
+        detail: 'Cancer qualifies for ALD status, providing 100% reimbursement of covered medical treatments, extended sickness benefits, and protected time off for treatment-related appointments.',
+      },
+      {
+        label: 'Daily Sickness Allowances (IJSS) & Employer Top-Up',
+        detail: 'Assurance Maladie pays daily allowances (around 50% of basic daily earnings, capped) for up to 3 years for ALD conditions; many employers and collective agreements top this up to 90–100% of salary during the initial months.',
+      },
+      {
+        label: 'Therapeutic Part-Time Return (Mi-Temps Thérapeutique)',
+        detail: 'Prescribed by your doctor so you can return on reduced hours while Assurance Maladie tops up lost wages with partial daily allowances to ease your transition back to full work.',
+      },
+      {
+        label: 'Occupational Health Visits (Visite de Reprise & Pré-Reprise)',
+        detail: 'An occupational doctor (médecin du travail) must assess your fitness within 8 days of returning after 60+ days of non-occupational illness and can prescribe binding workstation, hour, or duty adjustments. You can also request a pre-return visit after 30+ days off.',
+      },
+      {
+        label: 'RQTH (Disabled Worker Recognition) & Labour Code',
+        detail: 'The French Labour Code bans health and disability discrimination. Applying for RQTH status unlocks workplace adaptation funding through AGEFIPH (private sector) or FIPHFP (public sector), career support, and specialized retraining.',
+      },
+      {
+        label: 'Protection Against Health-Based Dismissal',
+        detail: 'Dismissal because of cancer or illness is void. An employer may only terminate for prolonged absence if it causes genuine, serious operational disruption requiring permanent replacement, or after an occupational doctor declares unfitness (inaptitude) and no redeployment role exists.',
+      },
     ],
-    keyPoints: 'Full medical cost cover, 3 years of sick pay, and a mandatory return visit.',
-    resources: [{ name: 'Ameli (Assurance Maladie)', url: 'https://www.ameli.fr' }, { name: 'Défenseur des droits', url: 'https://www.defenseurdesdroits.fr' }]
+    keyPoints: '100% ALD medical cover, up to 3 years of sick pay, doctor-prescribed therapeutic part-time return, mandatory occupational medicine review, and RQTH funding for adjustments.',
+    resources: [
+      { name: 'Ameli (Assurance Maladie)', url: 'https://www.ameli.fr' },
+      { name: 'Défenseur des droits', url: 'https://www.defenseurdesdroits.fr' },
+      { name: 'Institut National du Cancer (INCa)', url: 'https://www.e-cancer.fr' },
+      { name: 'AGEFIPH (Workplace Adjustments)', url: 'https://www.agefiph.fr' },
+    ],
   },
   {
     country: 'Netherlands',
     abbr: 'NL',
     flag: '🇳🇱',
     rating: 'strongest',
-    summary: 'Employers pay at least 70% of salary for 2 years, and dismissal is barred meanwhile.',
+    summary: 'Two full years of employer-paid sick leave (at least 70% of wages), a strict 2-year ban on dismissal during illness, and joint statutory reintegration under the Gatekeeper Improvement Act.',
     highlights: [
-      { label: 'Sick Pay (2 Years)', detail: 'At least 70% of salary, often 100% in year one, for up to 104 weeks.' },
-      { label: 'Reintegration Obligation', detail: 'A joint plan is required; UWV takes over with disability benefit after 2 years.' },
-      { label: 'Equal Treatment Act', detail: 'Discrimination is banned and accommodations required during treatment.' },
-      { label: 'Dismissal Protection', detail: 'No dismissal during the first 2 years of illness.' },
+      {
+        label: '2-Year Employer Sick Pay (104 Weeks)',
+        detail: 'Employers must pay at least 70% of your salary for up to 104 weeks (2 years) of illness — in year one this cannot fall below the statutory minimum wage, and many collective agreements (CAOs) pay 100% in the first year.',
+      },
+      {
+        label: '2-Year Dismissal Prohibition (Opzegverbod)',
+        detail: 'Employers are strictly barred from dismissing you during the first 104 weeks of illness. After 2 years, dismissal still requires UWV permission proving recovery is unlikely within 26 weeks and no suitable adjusted role exists, plus a statutory transition payment (transitievergoeding).',
+      },
+      {
+        label: 'Gatekeeper Improvement Act (Wet verbetering poortwachter)',
+        detail: 'Mandates a structured, joint return-to-work timeline led by an independent company doctor (bedrijfsarts): a problem analysis by week 6, an Action Plan (Plan van Aanpak) by week 8, regular 6-week reviews, and a first-year evaluation at week 52.',
+      },
+      {
+        label: 'Suitable Work & Second-Track Reintegration',
+        detail: 'Employers must explore adapted duties, reduced hours, or another role inside the company (first track) and, if needed, with another employer (second track). Insufficient reintegration effort can lead UWV to extend the employer’s wage obligation by up to another year.',
+      },
+      {
+        label: 'WIA Disability Benefit (After 2 Years)',
+        detail: 'If you remain at least 35% occupationally disabled after 104 weeks, UWV assesses you for WIA benefits — either WGA (partial or temporary incapacity) or IVA (full and permanent incapacity at 75% of capped former wage).',
+      },
+      {
+        label: 'Equal Treatment Act (WGBH/CZ) & Medical Privacy',
+        detail: 'Prohibits disability and chronic-illness discrimination and requires effective adjustments. Your employer is legally barred from asking about your diagnosis or treatment — medical details stay strictly between you and the bedrijfsarts.',
+      },
     ],
-    keyPoints: 'Two years of pay and no dismissal while you are off sick.',
-    resources: [{ name: 'UWV (Social Security)', url: 'https://www.uwv.nl' }, { name: 'College voor de Rechten van de Mens', url: 'https://www.mensenrechten.nl' }]
+    keyPoints: '104 weeks of employer-paid sick leave (70–100%), a strict 2-year dismissal ban, strict medical privacy, structured Gatekeeper reintegration, and WIA benefits after 2 years.',
+    resources: [
+      { name: 'UWV (Social Security)', url: 'https://www.uwv.nl' },
+      { name: 'College voor de Rechten van de Mens', url: 'https://www.mensenrechten.nl' },
+      { name: 'Kanker.nl (Work & Cancer)', url: 'https://www.kanker.nl' },
+      { name: 'Government of the Netherlands', url: 'https://www.government.nl' },
+    ],
   },
   {
     country: 'Sweden',
     abbr: 'SE',
     flag: '🇸🇪',
     rating: 'strongest',
-    summary: 'Around 80% income replacement, plus a legal duty to plan your rehabilitation.',
+    summary: 'Around 80% income replacement, a legal employer duty to create a return-to-work rehabilitation plan, partial sick leave options, and strict disability discrimination protections.',
     highlights: [
-      { label: 'Sickness Benefit', detail: 'After 14 days of employer pay, about 80% of income for up to 364 days.' },
-      { label: 'Rehabilitation Obligation', detail: 'Employers must investigate, plan and fund return-to-work measures.' },
-      { label: 'Discrimination Act', detail: 'Covers cancer; active measures and accommodations required.' },
-      { label: 'Extended Benefits', detail: 'Serious illness can extend benefits beyond 364 days.' },
+      {
+        label: 'Sick Pay & Sickness Benefit (Sjukpenning)',
+        detail: 'Employers pay 80% of salary for days 2–14 (after a qualifying deduction, karensavdrag). From day 15, Försäkringskassan pays sickness benefit at roughly 80% of sickness-benefit qualifying income (capped) for up to 364 days, often topped up by collective agreements.',
+      },
+      {
+        label: 'Extended & Preventive Sickness Benefits',
+        detail: 'For serious illnesses such as cancer, sickness benefit can be extended beyond 364 days at around 75% (or continued at ~80% for severe illness). Preventive sickness benefit (förebyggande sjukpenning) also covers time off for medical treatment or rehabilitation.',
+      },
+      {
+        label: 'Flexible Partial Sick Leave',
+        detail: 'Sickness benefit can be taken at 25%, 50%, 75%, or 100%, allowing you to combine part-time work with partial benefits as you gradually rebuild stamina.',
+      },
+      {
+        label: 'Mandatory Employer Rehabilitation Plan',
+        detail: 'Under the Work Environment Act and Social Insurance Code, employers must create a written return-to-work rehabilitation plan by day 30 if absence is expected to last 60+ days, and actively investigate adaptations, reduced workload, or redeployment.',
+      },
+      {
+        label: 'Discrimination Act (Diskrimineringslagen)',
+        detail: 'Prohibits direct and indirect discrimination and inadequate accessibility for people with disabilities, including cancer, requiring employers to take reasonable accessibility and accommodation measures.',
+      },
+      {
+        label: 'Strong Dismissal Protection & Sickness Compensation',
+        detail: 'Illness is generally not objective grounds for dismissal under the Employment Protection Act (LAS) while rehabilitation is ongoing or any reasonable adjustment or redeployment remains possible. Long-term reduced work capacity may qualify for Sickness Compensation (sjukersättning).',
+      },
     ],
-    keyPoints: '80% income replacement and a legal rehabilitation duty on employers.',
-    resources: [{ name: 'Försäkringskassan', url: 'https://www.forsakringskassan.se' }, { name: 'Diskrimineringsombudsmannen', url: 'https://www.do.se' }]
+    keyPoints: 'Roughly 80% sick pay with flexible 25/50/75/100% partial leave, preventive treatment benefits, a mandatory employer rehabilitation plan by day 30, and strong dismissal protection under LAS.',
+    resources: [
+      { name: 'Försäkringskassan (Social Insurance)', url: 'https://www.forsakringskassan.se/english' },
+      { name: 'Diskrimineringsombudsmannen (DO)', url: 'https://www.do.se' },
+      { name: 'Cancerfonden (Swedish Cancer Society)', url: 'https://www.cancerfonden.se' },
+      { name: 'Arbetsmiljöverket (Work Environment)', url: 'https://www.av.se' },
+    ],
   },
   {
     country: 'India',
