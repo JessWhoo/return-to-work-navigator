@@ -297,7 +297,10 @@ html.a11y-mode *::after {
 .nv-navitem{display:flex;align-items:center;gap:var(--brand-sp-3);padding:10px 16px;border-radius:var(--brand-radius-full);font-family:var(--brand-font-body);font-weight:var(--brand-font-weight-semibold);font-size:15px;color:var(--brand-text);transition:background-color .2s ease,color .2s ease}
 .nv-navitem:hover{background:var(--brand-muted)}
 .nv-navitem[aria-current="page"]{background:var(--brand-primary);color:var(--brand-on-primary)}
-.nv-navitem--stack{flex-direction:column;gap:2px;padding:8px 10px;font-size:12px;text-align:center}
+/* Five stacked tabs share a phone's width, so each one may shrink and its
+   label truncates instead of pushing the bar wider than the viewport. */
+.nv-navitem--stack{flex-direction:column;gap:2px;padding:8px 4px;min-width:0;font-size:12px;text-align:center}
+.nv-navitem--stack span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* --- Tabs · pill selector (one option highlighted, bound to data-state) --- */
 .nv-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--brand-sp-1);background:var(--brand-muted);border:1px solid var(--brand-border);border-radius:var(--brand-radius-full);padding:var(--brand-sp-1);width:100%}

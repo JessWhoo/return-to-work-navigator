@@ -45,9 +45,9 @@ function FeedbackPanel({ feedback, onReset }) {
         <p className="text-brand-muted-foreground text-sm mb-1">Overall Score</p>
         <div className="flex items-center justify-center gap-1">
           {[1, 2, 3, 4, 5].map(s => (
-            <Star key={s} className={`h-6 w-6 ${s <= Math.round(feedback.overall_score) ? 'text-brand-primary fill-brand-primary' : 'text-brand-border'}`} />
+            <Star key={s} className={`h-6 w-6 ${s <= Math.round(Number(feedback.overall_score) || 0) ? 'text-brand-primary fill-brand-primary' : 'text-brand-border'}`} />
           ))}
-          <span className="ml-2 text-2xl font-bold text-brand-text">{feedback.overall_score.toFixed(1)}</span>
+          <span className="ml-2 text-2xl font-bold text-brand-text">{(Number(feedback.overall_score) || 0).toFixed(1)}</span>
         </div>
         <p className="text-brand-text text-sm mt-3 px-6 italic">"{feedback.encouragement}"</p>
       </div>

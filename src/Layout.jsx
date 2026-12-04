@@ -124,10 +124,10 @@ function BottomNav({ currentPageName }) {
             to={item.path}
             onClick={handleTabClick}
             aria-current={isActive ? 'page' : undefined}
-            className="nv-navitem nv-navitem--stack flex-1 justify-center"
+            className="nv-navitem nv-navitem--stack min-w-0 flex-1 justify-center"
           >
-            <Icon className="h-6 w-6" />
-            <span>{item.name}</span>
+            <Icon className="h-6 w-6 shrink-0" />
+            <span className="max-w-full truncate">{item.name}</span>
           </Link>
         );
       })}
