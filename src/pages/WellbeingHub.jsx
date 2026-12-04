@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Zap, Heart, BookOpen, Brain, ArrowRight } from 'lucide-react';
@@ -21,7 +21,14 @@ export default function WellbeingHub() {
   // Allow deep-linking the consolidated Resources tab (e.g. from redirected
   // library routes) via ?tab=resources.
   const [params] = useSearchParams();
-  const [tab, setTab] = useState(params.get('tab') === 'resources' ? 'resources' : 'energy');
+  const requestedTab = params.get('tab');
+  const [tab, setTab] = useState(['energy', 'emotional', 'resources'].includes(requestedTab) ? requestedTab : 'energy');
+
+  // Deep links inside the hub (e.g. the wellness library's "open energy tracker")
+  // change only the query string, so keep the selected tab in sync with it.
+  useEffect(() => {
+    if (['energy', 'emotional', 'resources'].includes(requestedTab)) setTab(requestedTab);
+  }, [requestedTab]);
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">

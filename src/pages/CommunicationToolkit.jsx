@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FileText, Mail, Users, ShieldCheck, ArrowRight, Printer } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -27,6 +27,9 @@ const FEATURE_LINKS = [
 ];
 
 export default function CommunicationToolkit() {
+  const [params] = useSearchParams();
+  const requestedTab = params.get('tab');
+  const [tab, setTab] = useState(['templates', 'email', 'meeting'].includes(requestedTab) ? requestedTab : 'templates');
   useSEO({
     title: 'Workplace Communication Scripts & Email Toolkit',
     description:
@@ -62,7 +65,7 @@ export default function CommunicationToolkit() {
         ))}
       </div>
 
-      <Tabs defaultValue="templates" className="space-y-6">
+      <Tabs value={tab} onValueChange={setTab} className="space-y-6">
         <TabsList className="nv-tabs h-auto">
           <TabsTrigger value="templates" className="nv-tab">
             <FileText className="h-4 w-4" />
