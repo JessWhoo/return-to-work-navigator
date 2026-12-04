@@ -45,7 +45,7 @@ const PHASES = [
     description: 'Settling in — sustaining wellbeing, building community, and growing your career.',
     milestones: [
       { id: 'ongoing-checkins', label: 'Regular supervisor check-ins', link: '/MeetingPrep' },
-      { id: 'ongoing-network', label: 'Connect with peers & mentors', link: '/CommunityHub' },
+      { id: 'ongoing-network', label: 'Connect with peers & mentors', link: '/ExpertAdvice?tab=forum' },
       { id: 'ongoing-wellbeing', label: 'Maintain wellbeing routines', link: '/WellbeingHub' },
       { id: 'ongoing-career', label: 'Explore career growth', link: '/CareerHub' },
     ],
@@ -57,7 +57,7 @@ const PHASES = [
     description: 'You did it — reflecting, mentoring others, and continuing to thrive at work.',
     milestones: [
       { id: 'done-reflect', label: 'Reflect on your journey', link: '/MyJourney' },
-      { id: 'done-mentor', label: 'Share your story / mentor others', link: '/CommunityHub' },
+      { id: 'done-mentor', label: 'Share your story / mentor others', link: '/ExpertAdvice?tab=forum' },
       { id: 'done-report', label: 'Export your progress report', link: '/ExportReports' },
     ],
   },

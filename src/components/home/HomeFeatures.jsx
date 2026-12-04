@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const features = [
-  { title: 'You Are Not Alone', description: 'Connect with a supportive community of people who understand your journey.', cta: 'Join Our Community', path: '/CommunityHub', tone: 'nv-card--sage', artwork: '/images/community-artwork.webp' },
+  { title: 'You Are Not Alone', description: 'Connect with a supportive community of people who understand your journey.', cta: 'Join Our Community', path: '/ExpertAdvice?tab=forum', tone: 'nv-card--sage', artwork: '/images/community-artwork.webp' },
   { title: 'Resources That Empower', description: 'Guides, templates, and expert tips to help you feel prepared at every stage.', cta: 'Explore Resources', path: '/Resources', tone: 'nv-card--pink', artwork: '/images/resources-artwork.webp' },
 ];
 

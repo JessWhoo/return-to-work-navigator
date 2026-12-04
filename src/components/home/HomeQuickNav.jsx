@@ -11,7 +11,7 @@ const items = [
   { label: 'Wellbeing', path: '/WellbeingHub', icon: Heart, tone: 'bg-accent/50' },
   { label: 'Return to Work', path: '/CareerHub', icon: Briefcase, tone: 'bg-secondary/30' },
   { label: 'Tools', path: '/CommunicationToolkit', icon: CompassIcon, tone: 'bg-brand-muted' },
-  { label: 'Community', path: '/CommunityHub', icon: MessagesSquare, tone: 'bg-accent/50' },
+  { label: 'Community', path: '/ExpertAdvice?tab=forum', icon: MessagesSquare, tone: 'bg-accent/50' },
 ];
 
 export default function HomeQuickNav() {

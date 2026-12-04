@@ -36,7 +36,7 @@ export default function CommunityGuidelines() {
         subtitle="Peer conversations are the heart of this community. These are the shared expectations that keep the forum supportive, private, and focused on the practical work of returning to work after cancer."
         actions={
           <Button asChild variant="outline">
-            <Link to="/CommunityHub">
+            <Link to="/ExpertAdvice?tab=forum">
               <MessageCircle className="h-4 w-4 mr-2" />
               Go to the forum
             </Link>

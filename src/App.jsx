@@ -21,6 +21,7 @@ const [Roadmap, NavigatorMethod, LegalRightsChecklist, DisclosureGuide, ExpertAd
 // Pages that were duplicated as standalone routes and inside a hub. They now
 // live only in their hub tab, and the old address redirects there.
 const MERGED_PAGES = {
+  CommunityHub: '/ExpertAdvice?tab=forum',
   Checklist: '/MyJourney?tab=checklist',
   ProgressDashboard: '/MyJourney?tab=dashboard',
   Profile: '/MyJourney?tab=profile',

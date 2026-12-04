@@ -33,7 +33,6 @@ const PRIMARY_NAV = [
   { name: 'Home', icon: HomeIcon, page: 'Home', path: '/' },
   { name: 'AI Coach', icon: MessageIcon, page: 'Coach', path: '/Coach', isNew: true },
   { name: 'My Journey', icon: JourneyIcon, page: 'MyJourney', path: '/MyJourney' },
-  { name: 'Community', icon: CompassIcon, page: 'CommunityHub', path: '/CommunityHub' },
   { name: 'Help', icon: WellbeingIcon, page: 'HelpSupport', path: '/HelpSupport' },
 ];
 
@@ -81,9 +80,9 @@ const NAV_GROUPS = [
     ],
   },
   {
-    label: 'Community & Help',
+    label: 'Help & Support',
     items: [
-      { name: 'Community & Resources', icon: CompassIcon, page: 'CommunityHub' },
+      { name: 'Expert Advice & Forum', icon: CompassIcon, page: 'ExpertAdvice' },
       { name: 'Help & Support', icon: Heart, page: 'HelpSupport' },
       { name: 'My Feedback', icon: StepCompleteIcon, page: 'MyFeedback' },
     ],
