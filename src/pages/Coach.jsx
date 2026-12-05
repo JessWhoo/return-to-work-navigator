@@ -339,7 +339,7 @@ export default function Coach() {
         {/* Main Chat Area */}
         {/* Height follows the visible viewport (dvh) with no rem floor, so the
             composer stays on screen on a phone even with the keyboard open. */}
-        <div className={`order-2 h-[calc(100dvh-8.5rem)] min-h-[20rem] min-w-0 flex-col scroll-mt-20 xl:order-none xl:h-[max(36rem,80dvh)] xl:min-h-0 xl:flex ${mobileTab === 'chat' ? 'flex' : 'hidden'}`}>
+        <div className={`order-2 h-[calc(100dvh-6rem)] min-h-[30rem] min-w-0 flex-col scroll-mt-20 xl:order-none xl:h-[max(44rem,85dvh)] xl:min-h-0 xl:flex ${mobileTab === 'chat' ? 'flex' : 'hidden'}`}>
           <Card className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
             <CardHeader className="shrink-0 border-b border-border">
               <div className="flex items-center justify-between gap-3">
