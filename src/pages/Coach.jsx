@@ -361,7 +361,7 @@ export default function Coach() {
             </CardHeader>
 
             {/* Messages */}
-            <CardContent ref={messagesScrollRef} className="min-h-0 min-w-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-muted p-4 [overflow-wrap:anywhere] sm:p-6">
+            <CardContent ref={messagesScrollRef} className="min-h-0 min-w-0 flex-1 space-y-5 overflow-y-auto overscroll-contain bg-muted p-4 [overflow-wrap:anywhere] sm:p-6">
               {isLoadingAuth ? (
                 <div className="flex min-h-full items-center justify-center" role="status">
                   <Loader2 className="h-8 w-8 animate-spin text-primary" aria-hidden="true" />
@@ -486,7 +486,7 @@ export default function Coach() {
               )}
 
               {awaitingReply && (
-                <div className="flex items-center gap-2 text-sm text-muted-foreground" role="status">
+                <div className="flex items-center gap-2 text-base text-muted-foreground" role="status">
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                   Your coach is preparing a reply…
                 </div>
