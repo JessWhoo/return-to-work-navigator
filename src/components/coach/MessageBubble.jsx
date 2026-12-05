@@ -105,17 +105,17 @@ export default function MessageBubble({ message, messageIndex, conversationId, d
                     <div className="h-1.5 w-1.5 rounded-full bg-primary" />
                 </div>
             )}
-            <div className={cn("min-w-0 max-w-[85%] [overflow-wrap:anywhere]", isUser && "flex flex-col items-end")}>
+            <div className={cn("min-w-0 max-w-[92%] [overflow-wrap:anywhere]", isUser && "flex max-w-[85%] flex-col items-end")}>
                 {message.content && (
                     <div className={cn(
-                        "rounded-brand-lg px-4 py-2.5",
+                        isUser ? "rounded-brand-lg px-4 py-2.5" : "rounded-brand-lg px-5 py-4 sm:px-6 sm:py-5",
                         isUser ? "bg-primary text-primary-foreground" : "border border-border bg-brand-surface text-foreground"
                     )}>
                         {isUser ? (
                             <p className="text-sm">{message.content}</p>
                         ) : (
                             <ReactMarkdown 
-                                className="max-w-none text-sm prose prose-sm [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
+                                className="max-w-none text-base leading-relaxed [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
                                 components={{
                                     code: (props) => {
                                         // @ts-ignore
@@ -140,23 +140,24 @@ export default function MessageBubble({ message, messageIndex, conversationId, d
                                                 </Button>
                                             </div>
                                         ) : (
-                                            <code className="rounded bg-muted px-1 py-0.5 text-xs text-foreground">
+                                            <code className="rounded bg-muted px-1.5 py-0.5 text-sm text-foreground">
                                                 {children}
                                             </code>
                                         );
                                     },
                                     a: ({ children, ...props }) => (
-                                        <a {...props} target="_blank" rel="noopener noreferrer">{children}</a>
+                                        <a {...props} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-2">{children}</a>
                                     ),
-                                    p: ({ children }) => <p className="my-1">{children}</p>,
-                                    ul: ({ children }) => <ul className="my-1 ml-4 list-disc">{children}</ul>,
-                                    ol: ({ children }) => <ol className="my-1 ml-4 list-decimal">{children}</ol>,
-                                    li: ({ children }) => <li className="my-0.5">{children}</li>,
-                                    h1: ({ children }) => <h1 className="text-lg font-semibold my-2">{children}</h1>,
-                                    h2: ({ children }) => <h2 className="text-base font-semibold my-2">{children}</h2>,
-                                    h3: ({ children }) => <h3 className="text-sm font-semibold my-2">{children}</h3>,
+                                    p: ({ children }) => <p className="my-2.5 first:mt-0 last:mb-0">{children}</p>,
+                                    ul: ({ children }) => <ul className="my-2.5 ml-5 list-disc space-y-1.5">{children}</ul>,
+                                    ol: ({ children }) => <ol className="my-2.5 ml-5 list-decimal space-y-1.5">{children}</ol>,
+                                    li: ({ children }) => <li className="pl-1">{children}</li>,
+                                    h1: ({ children }) => <h1 className="mb-2 mt-4 text-xl font-semibold first:mt-0">{children}</h1>,
+                                    h2: ({ children }) => <h2 className="mb-2 mt-4 text-lg font-semibold first:mt-0">{children}</h2>,
+                                    h3: ({ children }) => <h3 className="mb-1.5 mt-3 text-base font-semibold first:mt-0">{children}</h3>,
+                                    strong: ({ children }) => <strong className="font-bold text-foreground">{children}</strong>,
                                     blockquote: ({ children }) => (
-                                        <blockquote className="border-l-2 border-border pl-3 my-2 text-muted-foreground">
+                                        <blockquote className="my-3 border-l-2 border-primary pl-4 italic text-muted-foreground">
                                             {children}
                                         </blockquote>
                                     ),
