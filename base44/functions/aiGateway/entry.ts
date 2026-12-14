@@ -543,7 +543,10 @@ export default async function(req) {
   let operation = '(none)';
   try {
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me().catch((e) => (e?.status === 401 ? null : Promise.reject(e)));
+    // Any failure resolving the caller — expired session, missing user, or a
+    // platform auth error — means "not signed in". Answer 401 so the UI shows
+    // its sign-in prompt instead of surfacing a 500 error to the visitor.
+    const user = await base44.auth.me().catch(() => null);
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const rawBody = await req.text();
