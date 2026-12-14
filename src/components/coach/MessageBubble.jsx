@@ -112,9 +112,9 @@ export default function MessageBubble({ message, messageIndex, conversationId, d
                         isUser ? "bg-primary text-primary-foreground" : "border border-border bg-brand-surface text-foreground"
                     )}>
                         {isUser ? (
-                            <p className="text-sm">{message.content}</p>
+                            <p className="text-base">{message.content}</p>
                         ) : (
-                            <div className="text-lg leading-[1.75] sm:text-xl sm:leading-[1.75] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+                            <div className="coach-msg-text [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
                             <ReactMarkdown
                                 components={{
                                     code: (props) => {
@@ -152,9 +152,9 @@ export default function MessageBubble({ message, messageIndex, conversationId, d
                                     ul: ({ children }) => <ul className="my-2.5 ml-5 list-disc space-y-1.5">{children}</ul>,
                                     ol: ({ children }) => <ol className="my-2.5 ml-5 list-decimal space-y-1.5">{children}</ol>,
                                     li: ({ children }) => <li className="pl-1">{children}</li>,
-                                    h1: ({ children }) => <h1 className="mb-2.5 mt-5 text-3xl font-semibold first:mt-0">{children}</h1>,
-                                    h2: ({ children }) => <h2 className="mb-2 mt-4 text-2xl font-semibold first:mt-0">{children}</h2>,
-                                    h3: ({ children }) => <h3 className="mb-1.5 mt-3 text-xl font-semibold first:mt-0">{children}</h3>,
+                                    h1: ({ children }) => <h1 className="mb-2.5 mt-5 font-semibold first:mt-0" style={{ fontSize: '1.6em', lineHeight: 1.25 }}>{children}</h1>,
+                                    h2: ({ children }) => <h2 className="mb-2 mt-4 font-semibold first:mt-0" style={{ fontSize: '1.35em', lineHeight: 1.3 }}>{children}</h2>,
+                                    h3: ({ children }) => <h3 className="mb-1.5 mt-3 font-semibold first:mt-0" style={{ fontSize: '1.15em', lineHeight: 1.35 }}>{children}</h3>,
                                     strong: ({ children }) => <strong className="font-bold text-foreground">{children}</strong>,
                                     blockquote: ({ children }) => (
                                         <blockquote className="my-3 border-l-2 border-primary pl-4 italic text-muted-foreground">

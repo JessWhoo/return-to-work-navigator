@@ -339,7 +339,7 @@ export default function Coach() {
         {/* Main Chat Area */}
         {/* Height follows the visible viewport (dvh) with no rem floor, so the
             composer stays on screen on a phone even with the keyboard open. */}
-        <div className={`order-2 h-[calc(100dvh-6rem)] min-h-[30rem] min-w-0 flex-col scroll-mt-20 xl:order-none xl:h-[max(44rem,85dvh)] xl:min-h-0 xl:flex ${mobileTab === 'chat' ? 'flex' : 'hidden'}`}>
+        <div className={`coach-shell order-2 min-w-0 flex-col scroll-mt-20 xl:order-none xl:flex ${mobileTab === 'chat' ? 'flex' : 'hidden'}`}>
           <Card className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
             <CardHeader className="shrink-0 border-b border-border">
               <div className="flex items-center justify-between gap-3">
@@ -377,12 +377,12 @@ export default function Coach() {
                       <h2 className="mb-2 text-2xl font-bold text-foreground">
                         Welcome to the AI Return-to-Work Coach
                       </h2>
-                      <p className="mb-4 text-muted-foreground">
+                      <p className="mb-4 text-lg text-muted-foreground">
                         AI support can help you prepare questions and draft workplace messages. It does not replace advice from your healthcare team or a qualified legal professional.
                       </p>
                       <div className="mx-auto max-w-md space-y-2 rounded-brand border border-border bg-brand-surface p-4 text-left">
-                        <p className="text-sm font-bold text-foreground">Before you chat</p>
-                        <p className="text-xs leading-relaxed text-muted-foreground">
+                        <p className="text-base font-bold text-foreground">Before you chat</p>
+                        <p className="text-sm leading-relaxed text-muted-foreground">
                           AI services process the information you submit and may use relevant saved information to generate a reply. Copies of Coach questions and answers also go to an external communication-quality reviewer after your name, email, and account details are removed. Avoid including identifying or medical details you do not want processed.{' '}
                           <Link to="/PrivacySecurity" className="font-semibold text-primary underline underline-offset-2">
                             Read how your information is used
@@ -392,7 +392,7 @@ export default function Coach() {
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <p className="text-xs font-medium text-muted-foreground">
+                      <p className="text-sm font-medium text-muted-foreground">
                         Sign in to start an AI conversation.
                       </p>
                       <Button onClick={() => base44.auth.redirectToLogin(createPageUrl('Coach'))}>
@@ -411,19 +411,19 @@ export default function Coach() {
                       <h3 className="mb-2 text-2xl font-bold text-foreground">
                         Welcome to Your AI Coach
                       </h3>
-                      <p className="mb-4 text-muted-foreground">
+                      <p className="mb-4 text-lg text-muted-foreground">
                         Get personalized workplace guidance for your return-to-work journey. Ask questions about ADA accommodations, phased schedules, HR conversations, and your return-to-work plan.
                       </p>
                       <div className="mx-auto max-w-sm space-y-2 rounded-brand border border-border bg-brand-surface p-3 text-left">
-                        <p className="text-sm font-bold text-foreground">I can help you with:</p>
-                        <ul className="ml-4 space-y-1 text-sm text-muted-foreground">
+                        <p className="text-base font-bold text-foreground">I can help you with:</p>
+                        <ul className="ml-4 space-y-1 text-base text-muted-foreground">
                           <li>• Answering questions about your workplace rights and ADA accommodations</li>
                           <li>• Drafting emails and scripts for HR, managers, and coworkers</li>
                           <li>• Planning a gradual return schedule and workday pacing strategies</li>
                           <li>• Navigating app tools and finding workplace resources</li>
                         </ul>
                       </div>
-                      <p className="mt-3 mb-3 text-xs text-muted-foreground">
+                      <p className="mt-3 mb-3 text-sm text-muted-foreground">
                         Non-medical workplace support only — the AI Coach does not analyze symptoms or provide medical advice. Always consult your healthcare team for medical questions.
                       </p>
                       <Button
@@ -443,10 +443,10 @@ export default function Coach() {
                       <h3 className="mb-2 text-xl font-bold text-foreground">
                         Ready to Talk?
                       </h3>
-                      <p className="mb-3 text-sm text-muted-foreground">
+                      <p className="mb-3 text-base text-muted-foreground">
                         I have access to your return-to-work journey stage, checklist progress, and planning calendar to provide personalized workplace guidance (non-medical).
                       </p>
-                      <div className="mx-auto max-w-sm space-y-1 rounded-brand border border-border bg-brand-surface p-3 text-left text-sm text-muted-foreground">
+                      <div className="mx-auto max-w-sm space-y-1 rounded-brand border border-border bg-brand-surface p-3 text-left text-base text-muted-foreground">
                         <p className="mb-2 font-bold text-foreground">Try asking about:</p>
                         <ul className="ml-4 space-y-1">
                           <li>• "What accommodations should I request?"</li>
@@ -486,7 +486,7 @@ export default function Coach() {
               )}
 
               {awaitingReply && (
-                <div className="flex items-center gap-2 text-base text-muted-foreground" role="status">
+                <div className="flex items-center gap-2 text-lg text-muted-foreground" role="status">
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                   Your coach is preparing a reply…
                 </div>
@@ -547,7 +547,7 @@ export default function Coach() {
                   onKeyDown={handleKeyPress}
                   placeholder={isLoadingAuth ? 'Loading your coach…' : 'Type your message... (Shift+Enter for new line)'}
                   aria-label="Message to your coach"
-                  className="min-h-[60px] max-h-[120px] min-w-0 flex-1 resize-y text-base"
+                  className="min-h-[64px] max-h-[140px] min-w-0 flex-1 resize-y text-lg"
                   disabled={isLoadingAuth}
                 />
                 <Button
@@ -569,7 +569,7 @@ export default function Coach() {
 
             {/* AI processing & quality review disclosure — always visible beside the message field */}
             <div className="shrink-0 border-t border-border bg-muted px-4 py-3 space-y-1.5">
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 <span className="font-bold text-foreground">Before you chat: </span>
                 AI services process the information you submit and may use relevant saved information to generate a reply. Copies of Coach questions and answers also go to Smarter Medical Care Inc for communication-quality review after your name, email, and account details are removed. Avoid including identifying or medical details you do not want processed.{' '}
                 <Link to="/PrivacySecurity" className="font-semibold text-primary underline underline-offset-2">
@@ -577,7 +577,7 @@ export default function Coach() {
                 </Link>
                 .
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 AI support can help you prepare questions and draft workplace messages. It does not replace advice from your healthcare team or a qualified legal professional.
               </p>
             </div>

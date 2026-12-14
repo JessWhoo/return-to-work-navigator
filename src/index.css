@@ -396,3 +396,19 @@ body.has-consent-banner{padding-bottom:calc(var(--consent-banner-height, 14rem) 
 html.a11y-mode .nv-home-hero-content,html.a11y-mode .nv-home-quote>div{background:var(--brand-surface)!important}
 html.a11y-mode .nv-btn,html.a11y-mode .nv-tab,html.a11y-mode .nv-navitem,html.a11y-mode .nv-chip--primary{background:#ffffff!important;color:#000000!important;border:1px solid #000000!important}
 html.a11y-mode .nv-navitem[aria-current="page"],html.a11y-mode .nv-tab[data-state="active"]{background:var(--brand-muted)!important;border-width:2px!important}
+
+/* =========================================================================
+   AI Coach conversation surface.
+   The height lives here (not in a utility class) so the chat window is always
+   a genuinely tall panel: nearly the full viewport on phones and tablets, and
+   a tall fixed panel beside the sidebar on desktop.
+   ========================================================================= */
+.coach-shell { height: calc(100dvh - 6rem); min-height: 34rem; }
+@media (min-width: 1280px) {
+  .coach-shell { height: max(46rem, 88dvh); min-height: 0; }
+}
+/* Coach reply typography — set here so no utility class can shrink it. */
+.coach-msg-text { font-size: 1.28rem; line-height: 1.8; }
+@media (min-width: 640px) {
+  .coach-msg-text { font-size: 1.45rem; line-height: 1.8; }
+}
