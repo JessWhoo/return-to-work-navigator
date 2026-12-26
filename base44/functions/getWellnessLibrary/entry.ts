@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.71';
 
 const MAX_PAGE = 48;
 const RATING_BATCH = 500;
@@ -37,11 +37,15 @@ export default async function(req) {
     for (const id of ids) stats[id] = { resource_id: id, sum: 0, count: 0, my_rating: 0, my_rating_id: null };
 
     if (ids.length > 0) {
-      let rSkip = 0;
+      // Cursor paging, not skip offsets: every batch reads at the same speed
+      // however many ratings this page of resources has.
+      let cursor;
       while (true) {
-        const batch = await base44.asServiceRole.entities.WellnessResourceRating.filter(
-          { resource_id: { $in: ids } }, null, RATING_BATCH, rSkip,
+        const page = await base44.asServiceRole.entities.WellnessResourceRating.filter(
+          { resource_id: { $in: ids } },
+          cursor ? { limit: RATING_BATCH, cursor } : { limit: RATING_BATCH },
         );
+        const batch = page?.items ?? [];
         for (const r of batch) {
           const s = stats[r.resource_id];
           if (!s) continue;
@@ -52,8 +56,8 @@ export default async function(req) {
             s.my_rating_id = r.id;
           }
         }
-        if (batch.length < RATING_BATCH) break;
-        rSkip += RATING_BATCH;
+        if (!page?.has_more || !page?.next_cursor) break;
+        cursor = page.next_cursor;
       }
     }
 
