@@ -1,7 +1,8 @@
 // Builds calendar links for a confirmed coaching booking.
-// Uses Google Calendar's /calendar/r/eventedit endpoint so pre-filled event
-// parameters are preserved through sign-in instead of landing on the generic
-// Workspace marketing page, alongside a downloadable .ics file for any calendar.
+// The shared builders in @/lib/calendarLinks produce the pre-filled Google
+// Calendar event and the downloadable .ics file for any other calendar.
+
+import { buildCalendarUrl, buildIcsFile as buildCalendarFile } from '@/lib/calendarLinks';
 
 export const TOPIC_LABELS = {
   return_to_work_planning: 'Return-to-work planning',
@@ -49,36 +50,26 @@ export function readSlot(booking) {
 export function buildGoogleCalendarUrl(booking) {
   const slot = readSlot(booking);
   if (!slot) return null;
-  const params = new URLSearchParams({
-    text: slot.title,
-    dates: `${slot.startStamp}/${slot.endStamp}`,
+  return buildCalendarUrl({
+    title: slot.title,
+    date: booking.requested_date,
+    time: booking.requested_time,
+    durationMinutes: booking.duration_minutes,
     details: slot.details,
-    ctz: booking.timezone || 'UTC',
+    timezone: booking.timezone || 'UTC',
   });
-  return `https://calendar.google.com/calendar/r/eventedit?${params.toString()}`;
 }
-
-const escapeIcs = (text) =>
-  String(text).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 
 export function buildIcsFile(booking) {
   const slot = readSlot(booking);
   if (!slot) return null;
-  const lines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Navigator//Coaching session//EN',
-    'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT',
-    `UID:${booking.id || slot.startStamp}@navigator`,
-    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
-    // Floating local time: the time the user picked, in their own calendar.
-    `DTSTART:${slot.startStamp}`,
-    `DTEND:${slot.endStamp}`,
-    `SUMMARY:${escapeIcs(slot.title)}`,
-    `DESCRIPTION:${escapeIcs(slot.details)}`,
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ];
-  return { fileName: `coaching-session-${booking.requested_date}.ics`, content: lines.join('\r\n') };
+  return buildCalendarFile({
+    title: slot.title,
+    date: booking.requested_date,
+    time: booking.requested_time,
+    durationMinutes: booking.duration_minutes,
+    details: slot.details,
+    uid: booking.id || slot.startStamp,
+    fileName: `coaching-session-${booking.requested_date}.ics`,
+  });
 }

@@ -9,6 +9,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { format, parseISO, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths, isToday } from 'date-fns';
 import AddEventDialog from '@/components/dashboard/AddEventDialog';
+import AddToCalendarButtons from '@/components/calendar/AddToCalendarButtons';
 
 const eventTypeConfig = {
   return_date: { icon: Star, color: 'bg-secondary', label: 'Return Date' },
@@ -243,6 +244,19 @@ export default function CalendarView({ progress, onUpdateProgress }) {
                             </Badge>
                             {event.description && (
                               <p className="text-sm text-brand-muted-foreground mt-2">{event.description}</p>
+                            )}
+                            {/* Coaching sessions already offer a timed save in
+                                "Your upcoming sessions", so they are skipped here. */}
+                            {event.type !== 'energy_log' && !String(event.id || '').startsWith('coach-booking-') && (
+                              <AddToCalendarButtons
+                                className="mt-3"
+                                event={{
+                                  title: event.title,
+                                  date: format(event.date, 'yyyy-MM-dd'),
+                                  details: event.description,
+                                  uid: `calendar-${event.id || event.title}`,
+                                }}
+                              />
                             )}
                           </div>
                         </div>

@@ -19,6 +19,8 @@ import TemplateLibrary from '../components/meetingprep/TemplateLibrary';
 import TalkingPointsGenerator from '../components/meetingprep/TalkingPointsGenerator';
 import { exportMeetingPrepPdf } from '../components/meetingprep/exportMeetingPrepPdf';
 import PrintableMeetingDoc from '../components/meetingprep/PrintableMeetingDoc';
+import { buildMeetingEvent } from '../components/meetingprep/meetingCalendarEvent';
+import AddToCalendarButtons from '@/components/calendar/AddToCalendarButtons';
 import useSEO from '@/hooks/useSEO';
 
 const STATUS_CONFIG = {
@@ -163,6 +165,14 @@ export default function MeetingPrep({ embedded = false }) {
                         </div>
                       </div>
                       <div className="flex shrink-0 flex-wrap items-center gap-2">
+                        {meeting.meeting_date && (
+                          <div onClick={e => e.stopPropagation()}>
+                            <AddToCalendarButtons
+                              compact
+                              event={buildMeetingEvent(meeting, MEETING_TYPE_LABELS[meeting.meeting_type])}
+                            />
+                          </div>
+                        )}
                         <Button size="icon" variant="ghost"
                           onClick={e => { e.stopPropagation(); handleDelete(meeting.id); }}
                           aria-label="Delete meeting prep"
@@ -229,6 +239,11 @@ export default function MeetingPrep({ embedded = false }) {
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {selectedMeeting.meeting_date && (
+              <AddToCalendarButtons
+                event={buildMeetingEvent(selectedMeeting, MEETING_TYPE_LABELS[selectedMeeting.meeting_type])}
+              />
+            )}
             <Button size="sm" variant="ghost"
               onClick={() => setShowPrintDoc(true)}>
               <Printer className="h-4 w-4" /> Print Document
