@@ -18,15 +18,15 @@ const PRIVACY_PILLARS = [
   },
   {
     icon: Lock,
-    title: 'Strict Per-User Isolation for Saved Logs',
+    title: 'Per-User Isolation for Saved Logs',
     description:
-      'If a survivor chooses to create an optional account to track daily energy, save checklist milestones, or chat with the AI Coach, their records are protected by strict Row-Level Security (RLS) so only they can view them.',
+      'If a survivor chooses to create an optional account to track daily energy, save checklist milestones, or chat with the AI Coach, their saved records are protected by per-user access rules, so other patients and visitors cannot open them.',
   },
   {
     icon: Trash2,
-    title: '1-Click Patient Data Export & Permanent Deletion',
+    title: 'Data Export & Deletion Requests',
     description:
-      'Patients own their information. At any time from their Profile page, a user can export their logs to share with their care team or permanently delete their account and all associated data.',
+      'Patients can export their saved logs at any time to share with their care team, and a Profile control deletes the records saved in the app for their account. It does not remove the sign-in account itself or uploaded files, so a complete account and data deletion request is handled through the Contact page.',
   },
 ];
 
@@ -39,7 +39,7 @@ export default function ClinicPrivacySection() {
           Built to Protect Survivor Confidentiality From Day One
         </h2>
         <p className="text-brand-muted-foreground max-w-3xl">
-          Fear of workplace stigma or accidental disclosure is the #1 reason cancer survivors hesitate to use online career tools. You can refer patients with confidence knowing our architecture minimizes data collection by default.
+          Fear of workplace stigma or accidental disclosure is the #1 reason cancer survivors hesitate to use online career tools. You can refer patients with confidence knowing our architecture minimizes data collection by default. The full Privacy Policy lists current limits — including how AI tools, uploaded files, and deletion requests are handled — so you can share it alongside a referral.
         </p>
       </div>
 
@@ -65,6 +65,10 @@ export default function ClinicPrivacySection() {
           );
         })}
       </div>
+
+      <p className="text-xs sm:text-sm text-brand-muted-foreground leading-relaxed max-w-3xl">
+        <strong className="text-brand-text">How AI tools handle patient content:</strong> tools that use AI send the text a patient submits, and any file that tool uses, to AI services to generate a response, and copies of Coach replies are reviewed against a communication standard. Uploaded files such as resumes are stored at shareable links, so ask patients to remove unnecessary personal and health details before uploading.
+      </p>
 
       <Card className="nv-card--muted">
         <CardContent className="p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
