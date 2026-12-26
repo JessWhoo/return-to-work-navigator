@@ -1,22 +1,40 @@
+// Policy copy. Each section renders `paragraphs` in order, plus an optional
+// `blocks` list for sections that need a step-by-step or bulleted shape
+// ({ type: 'p', text } or { type: 'list', items }).
 export const privacyPolicySections = [
   {
     title: 'Information we collect',
     paragraphs: [
       'Return to Work Navigator is provided by Back to Life, Back to Work for Cancer Survivors. This policy covers the Navigator website and mobile app, including its account, planning, community, and AI tools.',
-      'When you create an account, we process your email address, account identifier, profile information, and sign-in information. Authentication is managed by Base44. We also process the information you choose to submit, such as return-to-work plans, energy and mood logs, medical or workplace notes, accommodation requests, drafts, calendar events, resource feedback, and community content.',
-      'If you use coaching, support, or resume tools, we process your booking details, contact information, messages, uploaded resume, and job description. Health information is optional: avoid including details you do not want processed by the feature you use.'
+      'When you create an account, we process your email address, account identifier, profile information, and sign-in information. Authentication is managed by Base44. We also process what you choose to submit: return-to-work plans, energy and mood logs, medical or workplace notes, accommodation requests, drafts, calendar events, resource feedback, and community content.',
+      'If you use coaching, support, or resume tools, we process your booking details, contact information, messages, uploaded resume, and job description. Health information is optional everywhere. You can read the guides, generate an accommodation letter, and print the worksheets without creating an account at all.'
     ]
   },
   {
     title: 'How we use information',
-    paragraphs: ['We use information to provide and save your tools and progress, generate the AI assistance you request, arrange coaching sessions, respond to support requests, send enabled reminders, maintain security, and understand how the app performs. Navigator does not sell or rent your personal information.']
+    paragraphs: [
+      'We use information to provide and save your tools and progress, generate the AI assistance you request, arrange coaching sessions, respond to support requests, send enabled reminders, maintain security, and understand how the app performs. Navigator does not sell or rent your personal information.',
+      'We do not share your information with employers, human resources departments, health or disability insurers, or data brokers. Advertising measurement, described under Analytics and device storage, never receives your saved logs or notes.'
+    ]
   },
   {
-    title: 'Service providers and AI processing',
+    title: 'How our AI tools work',
     paragraphs: [
-      'Base44 provides hosting, account authentication, database storage, and app services. AI tools send your submitted text, relevant saved context, and any files used by that tool to AI services through Base44 to produce a response. Some AI tools can access your saved journey or meeting information. Personal or health information included in that content may therefore be processed by AI providers; do not assume prompts are anonymous.',
-      'Coaching administrators receive booking information. Booking details may be added to the connected Google Calendar and used for meeting arrangements. Email and messaging providers process communications needed to deliver those services. Information you send directly through SMS is also processed by the messaging service and your carrier.',
-      'External resource websites have their own privacy practices. Service providers may process information in countries other than your own. We do not promise that every provider has identical retention or model-training practices.'
+      'Several Navigator tools use artificial intelligence (AI) to produce a reply, a draft, or an analysis. These are the AI Coach, the legal rights advisor, the accommodation and employer-email drafters, the conversation simulator, and the resume analyzer.'
+    ],
+    blocks: [
+      { type: 'p', text: 'When you use one of these tools, we send the following to AI services through Base44, only when you ask the tool for something:' },
+      {
+        type: 'list',
+        items: [
+          'The text you type into the tool.',
+          'The saved details that tool needs to answer, such as your journey stage, a meeting you prepared, or the resource you are reading.',
+          'Any file the tool uses, such as a resume you uploaded for analysis.'
+        ]
+      },
+      { type: 'p', text: 'Because of that, treat anything you type into an AI tool as something an outside provider may process. Prompts are not anonymous, so leave out details you would not want stored or reviewed. Health information is optional, and the guides, letter generator, and worksheets work without AI at all.' },
+      { type: 'p', text: 'Uploaded resumes are stored privately: they are not at a public link, and only the app reads them. The resume analyzer sends the file to AI services when you ask it to analyze a resume.' },
+      { type: 'p', text: 'AI providers may process information in countries other than your own, and we do not promise that every provider has identical retention or model-training practices.' }
     ]
   },
   {
@@ -27,10 +45,16 @@ export const privacyPolicySections = [
     ]
   },
   {
-    title: 'Community content and uploaded files',
+    title: 'Other service providers',
     paragraphs: [
-      'Community profiles, posts, questions, and reviews are shared according to the feature you use. A display name does not make the content itself anonymous: information you write can identify you. Administrators can access some community, feedback, and booking records for operation and moderation. Do not post sensitive information you want to keep private.',
-      'Resumes you upload are stored privately: they are not at a public link, and access is limited to signed links the app creates when it needs the file. The resume analysis tool sends the file to AI services when you request analysis. Remove unnecessary personal and health details before uploading. Deleting a saved record does not necessarily delete an uploaded file.'
+      'Base44 provides hosting, account authentication, database storage, and app services. Coaching administrators receive booking information, and booking details may be added to the connected Google Calendar to arrange the session. Email and messaging providers process communications needed to deliver those services, and information you send by SMS is also processed by the messaging service and your carrier.',
+      'External resource websites have their own privacy practices.'
+    ]
+  },
+  {
+    title: 'Community content',
+    paragraphs: [
+      'Community profiles, posts, questions, and reviews are shared according to the feature you use. A display name does not make the content itself anonymous: information you write can identify you. Administrators can access some community, feedback, and booking records for operation and moderation. Do not post sensitive information you want to keep private.'
     ]
   },
   {
@@ -43,15 +67,29 @@ export const privacyPolicySections = [
   {
     title: 'Security and retention',
     paragraphs: [
-      'Navigator uses HTTPS connections, platform authentication, and database access controls. Access depends on the feature and record type. No internet service or device storage is completely secure; Navigator is not an official medical-record system or a replacement for professional medical or legal advice.',
+      'Navigator uses HTTPS connections, platform authentication, and database access controls. Access depends on the feature and record type: records you save are tied to your account, and other patients and visitors cannot open them. No internet service or device storage is completely secure; Navigator is not an official medical-record system or a replacement for professional medical or legal advice.',
       'Saved information remains available for the features you use until it is deleted or a deletion request is handled. Separate files, AI conversations, provider logs, and backup copies may follow separate retention processes. This policy does not promise immediate removal from every provider or backup.'
     ]
   },
   {
-    title: 'Your choices and deletion requests',
-    paragraphs: [
-      'You can manage available profile and notification settings in My Profile and edit or delete content using the controls in each tool. The current Profile deletion control removes supported app records associated with your account; it does not itself remove your sign-in account, public uploads, or separately stored AI conversations.',
-      'For access, correction, or a complete account and data deletion request, contact the Navigator team using the Contact page. Identify the account and the information concerned, but do not send passwords or unnecessary medical information. We may need to verify your identity before handling a request. Privacy rights depend on your location.'
+    title: 'Deleting your data',
+    blocks: [
+      { type: 'p', text: 'You can delete your information in two ways, and it helps to know which one you need before you start.' },
+      { type: 'p', text: '1. Records saved inside the app. The deletion control in My Profile removes the records saved for your account, including:' },
+      {
+        type: 'list',
+        items: [
+          'Checklist progress, energy, mood, and stress logs, bookmarks, and ratings',
+          'Journal, medical, and workplace notes',
+          'Saved drafts, meeting prep, and calendar events',
+          'Community profiles, posts, replies, and direct messages',
+          'Coaching bookings, feedback, and reviews'
+        ]
+      },
+      { type: 'p', text: 'You can also delete these one at a time inside each tool.' },
+      { type: 'p', text: '2. Your account and everything else. The Profile control does not remove your sign-in account, files you uploaded (such as a resume), separately stored AI Coach conversations, or backup copies. For a complete account and data deletion request, use the Contact page.' },
+      { type: 'p', text: 'Tell us which account and which information you mean, but never send a password or unnecessary medical details. We may need to verify your identity before handling a request, and privacy rights depend on where you live.' },
+      { type: 'p', text: 'You can export your saved logs from My Profile at any time to share with your care team. Deleting a saved record does not delete a file you uploaded, so mention any uploads you want removed in your request.' }
     ]
   },
   {
