@@ -2,6 +2,14 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.71';
 
 const MAX_PAGE = 48;
 const RATING_BATCH = 500;
+const ALLOWED_TOPICS = [
+  'fatigue_management',
+  'legal_rights',
+  'emotional_wellbeing',
+  'workplace_accommodations',
+  'nutrition_movement',
+  'sleep_rest',
+];
 
 // Returns one page of wellness resources plus per-resource rating aggregates.
 // Ratings are aggregated server-side so the browser only ever receives
@@ -14,7 +22,13 @@ export default async function(req) {
 
     const skip = Math.max(0, Number(body.skip) || 0);
     const limit = Math.min(MAX_PAGE, Math.max(1, Number(body.limit) || 24));
-    const topic = typeof body.topic === 'string' && body.topic !== 'all' ? body.topic : null;
+
+    // A return-to-work moment maps to several topics, so the caller sends a
+    // list. Anything outside the entity's known topics is dropped.
+    const requested = Array.isArray(body.topics)
+      ? body.topics
+      : (typeof body.topic === 'string' && body.topic !== 'all' ? [body.topic] : []);
+    const topics = requested.filter((t) => typeof t === 'string' && ALLOWED_TOPICS.includes(t));
 
     let userId = null;
     try {
@@ -24,7 +38,7 @@ export default async function(req) {
       userId = null; // public page — anonymous visitors still get aggregates
     }
 
-    const query = topic ? { topic } : {};
+    const query = topics.length ? { topic: { $in: topics } } : {};
     // Fetch one extra record to know whether another page exists.
     const rows = await base44.asServiceRole.entities.WellnessResource.filter(
       query, '-created_date', limit + 1, skip,

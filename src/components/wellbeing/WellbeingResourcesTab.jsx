@@ -17,12 +17,12 @@ export default function WellbeingResourcesTab() {
     <div className="space-y-12">
       <section className="space-y-4">
         <div>
-          <p className="nv-eyebrow nv-eyebrow--primary">Wellness Library</p>
+          <p className="nv-eyebrow nv-eyebrow--primary">Return-to-Work Moments</p>
           <h2 className="font-heading text-2xl font-bold text-brand-text">
-            Cancer Survivorship &amp; Workplace Wellness Library
+            Find Support for the Moment You&apos;re In
           </h2>
           <p className="text-sm text-brand-muted-foreground">
-            Search trusted fatigue, sleep, nutrition, and emotional wellness resources by topic, and rate how helpful each one was.
+            Choose the moment that sounds like your week — the first days back, a day that runs out of energy, focus that slips, asking for what you need — and get the matching tools and trusted resources.
           </p>
         </div>
         <WellnessLibrary embedded />

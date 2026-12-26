@@ -13,21 +13,14 @@ import { useWellnessLibrary } from '@/hooks/useWellnessLibrary';
 import { useAuth } from '@/lib/AuthContext';
 import PageHeader from '@/components/brand/PageHeader';
 import useSEO from '@/hooks/useSEO';
+import { MOMENTS } from '@/components/wellbeing/momentsData';
 
-const TOPICS = [
-  { id: 'all', label: 'All Topics' },
-  { id: 'fatigue_management', label: 'Fatigue Management' },
-  { id: 'legal_rights', label: 'Legal Rights' },
-  { id: 'emotional_wellbeing', label: 'Emotional Well-Being' },
-  { id: 'workplace_accommodations', label: 'Workplace Accommodations' },
-  { id: 'nutrition_movement', label: 'Nutrition & Movement' },
-  { id: 'sleep_rest', label: 'Sleep & Rest' },
-];
-
+// Guides are grouped by the moment they help with, not by clinical category.
 const CORE_WELLNESS_GUIDES = [
   {
     id: 'fatigue-pacing',
-    category: 'Fatigue Management',
+    moment: 'When the day runs out of energy',
+    topics: ['fatigue_management', 'sleep_rest'],
     title: 'Managing Cancer-Related Fatigue & Energy Pacing at Work',
     summary:
       'Schedule demanding cognitive tasks during your peak morning energy window, take 5-minute restorative micro-breaks every 90 minutes, and use a phased part-time schedule during your first month back.',
@@ -36,7 +29,8 @@ const CORE_WELLNESS_GUIDES = [
   },
   {
     id: 'cognitive-fog',
-    category: 'Workplace Accommodations',
+    moment: 'When focus slips',
+    topics: ['workplace_accommodations', 'fatigue_management'],
     title: 'Practical Strategies for Chemo Brain & Memory Changes',
     summary:
       'Request written meeting agendas and follow-up action items, work from a quiet or remote environment for deep-focus projects, and use single-tasking checklists to reduce cognitive overload.',
@@ -45,7 +39,8 @@ const CORE_WELLNESS_GUIDES = [
   },
   {
     id: 'emotional-readiness',
-    category: 'Emotional Well-Being',
+    moment: 'When it feels like too much',
+    topics: ['emotional_wellbeing'],
     title: 'Navigating Return-to-Work Anxiety & Coworker Boundaries',
     summary:
       'Prepare a short, comfortable 1-sentence script for coworker check-ins, practice box breathing before high-stakes supervisor meetings, and lean on oncology social workers or peer support groups.',
@@ -54,7 +49,8 @@ const CORE_WELLNESS_GUIDES = [
   },
   {
     id: 'sleep-nutrition',
-    category: 'Sleep, Rest & Nutrition',
+    moment: 'Your first week back',
+    topics: ['sleep_rest', 'nutrition_movement'],
     title: 'Restorative Sleep & Desk Nutrition for Sustained Stamina',
     summary:
       'Keep protein-rich snacks and hydration at your workstation, protect a consistent wind-down routine after workdays, and incorporate gentle 10-minute walks to counter treatment stiffness.',
@@ -65,23 +61,26 @@ const CORE_WELLNESS_GUIDES = [
 
 export default function WellnessLibrary({ embedded = false }) {
   useSEO({
-    title: 'Cancer Fatigue, Sleep & Workplace Wellness Library',
+    title: 'Return-to-Work Moments: Fatigue, Focus & Well-Being Support',
     description:
-      'Evidence-based wellness guides for cancer survivors returning to work: manage chemo brain, cancer-related fatigue, sleep disruption, nutrition, and stress.',
+      'Find the support that matches the moment you are in: your first week back, a day that runs out of energy, focus that slips, asking for what you need, or a day that feels like too much.',
     path: '/WellnessLibrary',
     enabled: !embedded,
   });
   const { isAuthenticated, user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const [search, setSearch] = useState('');
-  const [topic, setTopic] = useState('all');
+  const [momentId, setMomentId] = useState('all');
   const [addOpen, setAddOpen] = useState(false);
   const [feedbackResource, setFeedbackResource] = useState(null);
+
+  // The library is browsed by return-to-work moment, not by clinical topic.
+  const moment = MOMENTS.find((m) => m.id === momentId) || null;
 
   const {
     data, isLoading, isError, refetch, isRefetching,
     fetchNextPage, hasNextPage, isFetchingNextPage,
-  } = useWellnessLibrary(topic);
+  } = useWellnessLibrary(moment?.topics || []);
 
   const resources = useMemo(() => data?.pages.flatMap((p) => p.resources) ?? [], [data]);
   const ratingStats = useMemo(() => {
@@ -98,10 +97,14 @@ export default function WellnessLibrary({ embedded = false }) {
     );
   }, [resources, search]);
 
+  const guides = moment
+    ? CORE_WELLNESS_GUIDES.filter((guide) => guide.topics.some((t) => moment.topics.includes(t)))
+    : CORE_WELLNESS_GUIDES;
+
   // Keep the newly added resource visible: if the active topic filter excludes
   // it, fall back to All Topics.
   const handleResourceAdded = (resource) => {
-    if (topic !== 'all' && resource?.topic !== topic) setTopic('all');
+    if (moment && !moment.topics.includes(resource?.topic)) setMomentId('all');
   };
 
   // Feedback is saved to the signed-in account, so visitors sign in first.
@@ -119,12 +122,12 @@ export default function WellnessLibrary({ embedded = false }) {
       {!embedded && (
         <PageHeader
           eyebrow="Wellness Library"
-          title="Cancer Survivorship & Workplace Wellness Library"
-          subtitle="Search trusted fatigue, sleep, nutrition, and emotional wellness resources by topic, and rate how helpful each one was for fellow survivors."
+          title="Find Support for the Moment You're In"
+          subtitle="Pick the return-to-work moment that sounds like your week — the first days back, a day that runs out of energy, focus that slips, asking for what you need — and get the tools and trusted resources that answer it."
         />
       )}
 
-      {/* Search + topic filters */}
+      {/* Search + moment filters */}
       <Card>
         <CardContent className="p-5">
           <div className="relative">
@@ -132,7 +135,7 @@ export default function WellnessLibrary({ embedded = false }) {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search resources (e.g. fatigue, FMLA, sleep)..."
+              placeholder="Search by situation (e.g. fatigue, FMLA, telling my manager)..."
               className="nv-input h-12 pl-12 pr-12 text-base"
             />
             {search && (
@@ -146,13 +149,23 @@ export default function WellnessLibrary({ embedded = false }) {
             )}
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
-            {TOPICS.map((t) => (
+            <button
+              type="button"
+              onClick={() => setMomentId('all')}
+              aria-pressed={momentId === 'all'}
+              className={`nv-btn nv-btn--sm ${momentId === 'all' ? 'nv-btn--secondary' : 'nv-btn--outline'}`}
+            >
+              All moments
+            </button>
+            {MOMENTS.map((m) => (
               <button
-                key={t.id}
-                onClick={() => setTopic(t.id)}
-                className={`nv-btn nv-btn--sm ${topic === t.id ? 'nv-btn--secondary' : 'nv-btn--outline'}`}
+                key={m.id}
+                type="button"
+                onClick={() => setMomentId(m.id)}
+                aria-pressed={momentId === m.id}
+                className={`nv-btn nv-btn--sm ${momentId === m.id ? 'nv-btn--secondary' : 'nv-btn--outline'}`}
               >
-                {t.label}
+                {m.label}
               </button>
             ))}
           </div>
@@ -176,24 +189,47 @@ export default function WellnessLibrary({ embedded = false }) {
         </CardContent>
       </Card>
 
-      {/* Core Evidence-Based Workplace Wellness Guides (always rendered for immediate reader & crawler value) */}
-      <section aria-label="Core workplace wellness guides" className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {CORE_WELLNESS_GUIDES.map((guide) => (
-          <Card key={guide.id} className="nv-card--muted">
-            <CardContent className="p-5 space-y-2">
-              <span className="nv-eyebrow nv-eyebrow--primary">{guide.category}</span>
-              <h2 className="font-heading text-lg font-bold text-brand-text">{guide.title}</h2>
-              <p className="text-sm text-brand-muted-foreground leading-relaxed">{guide.summary}</p>
-              <Button asChild variant="outline" size="sm" className="mt-2 w-fit">
-                <Link to={guide.to}>
-                  {guide.cta}
-                  <ArrowRight className="h-4 w-4 ml-1" aria-hidden="true" />
-                </Link>
-              </Button>
-            </CardContent>
-          </Card>
-        ))}
-      </section>
+      {/* The chosen moment: what it feels like, and the tools that act on it */}
+      {moment && (
+        <Card className="nv-card--sage">
+          <CardContent className="space-y-3 p-5">
+            <p className="nv-eyebrow nv-eyebrow--primary">The moment</p>
+            <h2 className="font-heading text-xl font-bold text-brand-text">{moment.label}</h2>
+            <p className="text-sm text-brand-muted-foreground leading-relaxed">{moment.description}</p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              {moment.actions.map((action) => (
+                <Button key={action.to} asChild variant="outline" size="sm">
+                  <Link to={action.to}>
+                    {action.label}
+                    <ArrowRight className="h-4 w-4 ml-1" aria-hidden="true" />
+                  </Link>
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Moment-relevant guides (rendered for readers and crawlers) */}
+      {guides.length > 0 && (
+        <section aria-label="Return-to-work moment guides" className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {guides.map((guide) => (
+            <Card key={guide.id} className="nv-card--muted">
+              <CardContent className="p-5 space-y-2">
+                <span className="nv-eyebrow nv-eyebrow--primary">{guide.moment}</span>
+                <h2 className="font-heading text-lg font-bold text-brand-text">{guide.title}</h2>
+                <p className="text-sm text-brand-muted-foreground leading-relaxed">{guide.summary}</p>
+                <Button asChild variant="outline" size="sm" className="mt-2 w-fit">
+                  <Link to={guide.to}>
+                    {guide.cta}
+                    <ArrowRight className="h-4 w-4 ml-1" aria-hidden="true" />
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </section>
+      )}
 
       {/* Results */}
       {isLoading ? (
@@ -208,7 +244,7 @@ export default function WellnessLibrary({ embedded = false }) {
             <Search className="mx-auto mb-3 h-10 w-10 text-brand-muted-foreground" />
             <h3 className="font-heading text-lg font-bold text-brand-text">No resources found</h3>
             <p className="mt-1 text-sm text-brand-muted-foreground">
-              Try a different search term or topic{hasNextPage ? ', or load more resources below' : ''}.
+              Try another search term or moment{hasNextPage ? ', or load more resources below' : ''}.
             </p>
           </CardContent>
         </Card>

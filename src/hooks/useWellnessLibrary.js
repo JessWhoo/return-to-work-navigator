@@ -7,17 +7,22 @@ export const PAGE_SIZE = 24;
 
 const queryKey = (topic, userId) => ['wellness-library', userId || 'anonymous', topic];
 
-export function useWellnessLibrary(topic) {
+// `topics` is a list of WellnessResource topics — a return-to-work moment maps
+// to several of them. A plain topic string still works.
+export function useWellnessLibrary(topics) {
   const { user, isLoadingAuth } = useAuth();
+  const topicList = (Array.isArray(topics) ? topics : topics && topics !== 'all' ? [topics] : [])
+    .filter((t) => typeof t === 'string')
+    .sort();
   return useInfiniteQuery({
-    queryKey: queryKey(topic, user?.id),
+    queryKey: queryKey(topicList.join(','), user?.id),
     enabled: !isLoadingAuth,
     refetchOnMount: 'always',
     queryFn: async ({ pageParam = 0 }) => {
       const res = await base44.functions.invoke('getWellnessLibrary', {
         skip: pageParam,
         limit: PAGE_SIZE,
-        topic,
+        topics: topicList,
       });
       if (res.data?.error) throw new Error(res.data.error);
       const ids = res.data.resources.map((resource) => resource.id);
