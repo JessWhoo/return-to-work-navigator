@@ -574,7 +574,8 @@ export default async function(req) {
     const schema = Object.hasOwn(SCHEMAS, operation) ? SCHEMAS[operation] : null;
 
     const invokeArgs = schema ? { prompt, response_json_schema: schema } : { prompt };
-    // resume_analysis attaches the uploaded resume file (UploadFile stays client-side).
+    // resume_analysis attaches the uploaded resume file (a private file_uri from
+    // UploadPrivateFile — InvokeLLM accepts it in place of a public URL).
     if (operation === 'resume_analysis' && data?.resumeUrl) {
       invokeArgs.file_urls = [data.resumeUrl];
     }

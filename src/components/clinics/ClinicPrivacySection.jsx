@@ -67,7 +67,7 @@ export default function ClinicPrivacySection() {
       </div>
 
       <p className="text-xs sm:text-sm text-brand-muted-foreground leading-relaxed max-w-3xl">
-        <strong className="text-brand-text">How AI tools handle patient content:</strong> tools that use AI send the text a patient submits, and any file that tool uses, to AI services to generate a response, and copies of Coach replies are reviewed against a communication standard. Uploaded files such as resumes are stored at shareable links, so ask patients to remove unnecessary personal and health details before uploading.
+        <strong className="text-brand-text">How AI tools handle patient content:</strong> tools that use AI send the text a patient submits, and any file that tool uses, to AI services to generate a response, and copies of Coach replies are reviewed against a communication standard. Uploaded resumes are stored privately and only reach AI services when a patient asks for analysis, so ask them to remove unnecessary personal and health details first.
       </p>
 
       <Card className="nv-card--muted">

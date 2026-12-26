@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { loadAllUsers, loadProgressByUser } from '../../shared/notificationPrefs.ts';
 
 /**
  * Triggered by an entity automation on Resource "create".
@@ -168,7 +169,10 @@ Deno.serve(async (req) => {
       }
     }
 
-    const users = await base44.asServiceRole.entities.User.list();
+    // One paged read of users and one of UserProgress. The old code issued a
+    // settings query for every single user.
+    const users = await loadAllUsers(base44);
+    const progressByUser = await loadProgressByUser(base44);
 
     let sent = 0;
     let skipped = 0;
@@ -178,8 +182,8 @@ Deno.serve(async (req) => {
       try {
         if (!u.email) { skipped++; continue; }
 
-        const progressList = await base44.asServiceRole.entities.UserProgress.filter({ created_by_id: u.id });
-        const progress = progressList?.[0];
+        // Settings were loaded once for everyone above — no per-user lookup.
+        const progress = progressByUser.get(u.id);
 
         // Respect the user's "new_resources" preference (default true if unset).
         const wantsNewResources = progress?.notification_preferences?.new_resources !== false;

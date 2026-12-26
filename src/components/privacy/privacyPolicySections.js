@@ -30,7 +30,7 @@ export const privacyPolicySections = [
     title: 'Community content and uploaded files',
     paragraphs: [
       'Community profiles, posts, questions, and reviews are shared according to the feature you use. A display name does not make the content itself anonymous: information you write can identify you. Administrators can access some community, feedback, and booking records for operation and moderation. Do not post sensitive information you want to keep private.',
-      'The current resume upload tools store files at public links. Anyone with the link can open the uploaded file, and the resume analysis tool sends it to AI services when you request analysis. Remove unnecessary personal and health details before uploading. Deleting a saved record does not necessarily delete an uploaded file.'
+      'Resumes you upload are stored privately: they are not at a public link, and access is limited to signed links the app creates when it needs the file. The resume analysis tool sends the file to AI services when you request analysis. Remove unnecessary personal and health details before uploading. Deleting a saved record does not necessarily delete an uploaded file.'
     ]
   },
   {

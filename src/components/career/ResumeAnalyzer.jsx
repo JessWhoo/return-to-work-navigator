@@ -23,9 +23,9 @@ export default function ResumeAnalyzer({ sharedResumeUrl, sharedResumeFile, onRe
     setResumeFile(file);
     setUploading(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      setResumeUrl(file_url);
-      if (onResumeUploaded) onResumeUploaded(file_url, file);
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      setResumeUrl(file_uri);
+      if (onResumeUploaded) onResumeUploaded(file_uri, file);
     } catch (err) {
       setResumeFile(null);
       toast.error('Could not upload resume: ' + (err?.message || 'please try again'));
@@ -109,7 +109,7 @@ export default function ResumeAnalyzer({ sharedResumeUrl, sharedResumeFile, onRe
             {!resumeFile && <span className="text-xs text-brand-muted-foreground mt-1">PDF, DOC, DOCX supported</span>}
           </label>
           <p className="mt-3 text-xs leading-relaxed text-brand-muted-foreground">
-            <strong>Before uploading:</strong> Uploaded resumes are currently stored at a public link that anyone with the link can open, and are sent to AI services when you request analysis. Remove unnecessary personal or medical details before uploading. Deleting a saved record does not remove an uploaded file.{' '}
+            <strong>Before uploading:</strong> Uploaded resumes are stored privately, not at a public link, and are sent to AI services when you request analysis. Remove unnecessary personal or medical details before uploading. Deleting a saved record does not remove an uploaded file.{' '}
             <Link to="/PrivacySecurity" className="font-semibold text-brand-primary underline underline-offset-2">
               Read our privacy policy
             </Link>

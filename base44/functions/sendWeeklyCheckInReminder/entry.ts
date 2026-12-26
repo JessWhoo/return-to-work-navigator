@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { loadAllUsers, loadProgressByUser } from '../../shared/notificationPrefs.ts';
 
 const STAGE_LABELS: Record<string, string> = {
   planning: "Planning your return",
@@ -61,8 +62,10 @@ Deno.serve(async (req) => {
     if (!caller) return Response.json({ error: 'Unauthorized' }, { status: 401 });
     if (caller.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
 
-    // List all users, then load each one's progress via service role.
-    const users = await base44.asServiceRole.entities.User.list();
+    // One paged read of users and one of UserProgress. The old code issued a
+    // settings query for every single user.
+    const users = await loadAllUsers(base44);
+    const progressByUser = await loadProgressByUser(base44);
 
     let sent = 0;
     let skipped = 0;
@@ -72,9 +75,8 @@ Deno.serve(async (req) => {
       try {
         if (!u.email) { skipped++; continue; }
 
-        // Find this user's progress record (service-role read).
-        const progressList = await base44.asServiceRole.entities.UserProgress.filter({ created_by_id: u.id });
-        const progress = progressList?.[0];
+        // Settings were loaded once for everyone above — no per-user lookup.
+        const progress = progressByUser.get(u.id);
 
         // Respect notification preferences (default true if unset).
         const wantsReminders = progress?.notification_preferences?.email_reminders !== false;
