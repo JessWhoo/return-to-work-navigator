@@ -9,6 +9,7 @@ import { CheckCircle2, ChevronDown, ChevronRight } from 'lucide-react';
 import { useUserProgress } from '@/hooks/useUserProgress';
 import { checklistData, getChecklistTotalItems, getCompletedChecklistIds, getPhaseItems } from '@/components/checklist/checklistData';
 import ChecklistQuickStart from '@/components/checklist/ChecklistQuickStart';
+import DownloadWorkbookButton from '@/components/workbook/DownloadWorkbookButton';
 import { Button } from '@/components/ui/button';
 import useSEO from '@/hooks/useSEO';
 import { Link } from 'react-router-dom';
@@ -161,6 +162,9 @@ export default function Checklist({ embedded = false }) {
             to save your progress across visits.
           </p>
         )}
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <DownloadWorkbookButton completedIds={completedItems} />
+        </div>
       </div>
 
       {/* Standalone landing-page context — only when this page is the page,
