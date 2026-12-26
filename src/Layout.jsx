@@ -36,11 +36,23 @@ const PRIMARY_NAV = [
   { name: 'Help', icon: WellbeingIcon, page: 'HelpSupport', path: '/HelpSupport' },
 ];
 
+// The checklist is the first thing a survivor needs, so phones get it as its
+// own bottom-bar tab instead of burying it inside the menu panel.
+const CHECKLIST_NAV = { name: 'Checklist', icon: StepCompleteIcon, page: 'Checklist', path: '/Checklist' };
+const BOTTOM_NAV = [
+  PRIMARY_NAV[0],
+  PRIMARY_NAV[1],
+  CHECKLIST_NAV,
+  PRIMARY_NAV[2],
+  PRIMARY_NAV[3],
+];
+
 // Grouped tool links — pill nav items in the sidebar and the mobile panel.
 const NAV_GROUPS = [
   {
     label: 'Your Return Journey',
     items: [
+      { name: 'Return-to-Work Checklist', icon: StepCompleteIcon, page: 'Checklist', path: '/Checklist' },
       { name: 'My Journey', icon: JourneyIcon, page: 'MyJourney' },
       { name: 'Career & Return', icon: ScheduleIcon, page: 'CareerHub' },
       { name: 'Health & Well-Being', icon: WellbeingIcon, page: 'WellbeingHub' },
@@ -50,9 +62,9 @@ const NAV_GROUPS = [
   {
     label: 'Communication',
     items: [
-      { name: 'Communication Toolkit', icon: MessageIcon, page: 'CommunicationToolkit' },
-      { name: 'Employer Email Generator', icon: FileText, page: 'EmployerEmailGenerator' },
-      { name: 'Meeting Prep', icon: ScheduleIcon, page: 'MeetingPrep' },
+      { name: 'Communication Toolkit', icon: MessageIcon, page: 'CommunicationToolkit', path: '/CommunicationToolkit' },
+      { name: 'Employer Email Generator', icon: FileText, page: 'CommunicationToolkit', path: '/CommunicationToolkit?tab=email' },
+      { name: 'Meeting Prep', icon: ScheduleIcon, page: 'CommunicationToolkit', path: '/CommunicationToolkit?tab=meeting' },
     ],
   },
   {
@@ -114,7 +126,7 @@ function BottomNav({ currentPageName }) {
       className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-brand-background border-t border-brand-border shadow-brand-sm flex"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      {PRIMARY_NAV.map((item) => {
+      {BOTTOM_NAV.map((item) => {
         const Icon = item.icon;
         const isActive = currentPageName === item.page;
         return (
@@ -340,7 +352,7 @@ export default function Layout({ children, currentPageName }) {
                     return (
                       <Link
                         key={item.name}
-                        to={createPageUrl(item.page)}
+                        to={item.path || createPageUrl(item.page)}
                         onClick={() => setMobileMenuOpen(false)}
                         aria-current={isActive ? 'page' : undefined}
                         className="nv-navitem"
@@ -370,7 +382,7 @@ export default function Layout({ children, currentPageName }) {
                   return (
                     <Link
                       key={item.name}
-                      to={createPageUrl(item.page)}
+                      to={item.path || createPageUrl(item.page)}
                       aria-current={isActive ? 'page' : undefined}
                       className="nv-navitem"
                     >
