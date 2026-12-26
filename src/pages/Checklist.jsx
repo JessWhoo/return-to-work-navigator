@@ -22,9 +22,9 @@ function readItemMarks() {
 
 export default function Checklist({ embedded = false }) {
   useSEO({
-    title: 'Return-to-Work Preparation Checklist',
+    title: 'Return-to-Work Checklist for Cancer Survivors',
     description:
-      'Interactive preparation checklist for navigating work after cancer: medical clearance, HR conversations, schedule planning, and pacing.',
+      'A free, step-by-step return-to-work checklist for cancer survivors: medical clearance, HR and manager conversations, schedule planning, energy pacing, and the first weeks back.',
     path: '/Checklist',
     enabled: !embedded,
   });
@@ -162,6 +162,33 @@ export default function Checklist({ embedded = false }) {
           </p>
         )}
       </div>
+
+      {/* Standalone landing-page context — only when this page is the page,
+          never inside the My Journey hub tab. */}
+      {!embedded && (
+        <section aria-labelledby="checklist-how" className="nv-card space-y-3 p-5 sm:p-6">
+          <h2 id="checklist-how" className="font-heading text-xl font-bold text-brand-text">
+            How this return-to-work checklist works
+          </h2>
+          <p className="text-sm text-brand-muted-foreground">
+            The checklist is organised into {checklistData.length} phases, from preparing before your
+            return through your first weeks back and settling into a routine that holds. Start with
+            one item, mark anything you want to revisit later, and skip what does not apply to you.
+          </p>
+          <p className="text-sm text-brand-muted-foreground">
+            Sign in to save your progress across visits, then follow your milestones and energy
+            trends in{' '}
+            <Link to="/MyJourney" className="font-semibold text-brand-primary underline underline-offset-4">
+              My Journey
+            </Link>
+            . If you need accommodations, the{' '}
+            <Link to="/Accommodations" className="font-semibold text-brand-primary underline underline-offset-4">
+              accommodation guide
+            </Link>{' '}
+            covers how to ask for them.
+          </p>
+        </section>
+      )}
 
       {/* Short Opening View vs Full Checklist */}
       {!showFullChecklist ? (

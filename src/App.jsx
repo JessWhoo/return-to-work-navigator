@@ -15,14 +15,13 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { Suspense } from 'react';
 import { lazyPage } from '@/lib/lazyPage';
-const [Roadmap, NavigatorMethod, LegalRightsChecklist, DisclosureGuide, ExpertAdvice, CommunityGuidelines, Login, Register, ForgotPassword, ResetPassword, Mfa, ThankYou, Blog, MyFeedback, EmergencyContacts, PrivacySecurity, AccommodationWorksheet, LegalDirectory, LegalRightsAdvisor, AccommodationLetterGenerator, ToolEngagementDashboard, ManagerGuide, ManagerGuideEs, AccommodationsEs, DisclosureGuideEs, AccommodationTemplates, ChemoBrainGuide, ForClinics] =
-  'Roadmap NavigatorMethod LegalRightsChecklist DisclosureGuide ExpertAdvice CommunityGuidelines Login Register ForgotPassword ResetPassword Mfa ThankYou Blog MyFeedback EmergencyContacts PrivacySecurity AccommodationWorksheet LegalDirectory LegalRightsAdvisor AccommodationLetterGenerator ToolEngagementDashboard ManagerGuide ManagerGuideEs AccommodationsEs DisclosureGuideEs AccommodationTemplates ChemoBrainGuide ForClinics'.split(' ').map(lazyPage);
+const [Checklist, Roadmap, NavigatorMethod, LegalRightsChecklist, DisclosureGuide, ExpertAdvice, CommunityGuidelines, Login, Register, ForgotPassword, ResetPassword, Mfa, ThankYou, Blog, MyFeedback, EmergencyContacts, PrivacySecurity, AccommodationWorksheet, LegalDirectory, LegalRightsAdvisor, AccommodationLetterGenerator, ToolEngagementDashboard, ManagerGuide, ManagerGuideEs, AccommodationsEs, DisclosureGuideEs, AccommodationTemplates, ChemoBrainGuide, ForClinics] =
+  'Checklist Roadmap NavigatorMethod LegalRightsChecklist DisclosureGuide ExpertAdvice CommunityGuidelines Login Register ForgotPassword ResetPassword Mfa ThankYou Blog MyFeedback EmergencyContacts PrivacySecurity AccommodationWorksheet LegalDirectory LegalRightsAdvisor AccommodationLetterGenerator ToolEngagementDashboard ManagerGuide ManagerGuideEs AccommodationsEs DisclosureGuideEs AccommodationTemplates ChemoBrainGuide ForClinics'.split(' ').map(lazyPage);
 
 // Pages that were duplicated as standalone routes and inside a hub. They now
 // live only in their hub tab, and the old address redirects there.
 const MERGED_PAGES = {
   CommunityHub: '/ExpertAdvice?tab=forum',
-  Checklist: '/MyJourney?tab=checklist',
   ProgressDashboard: '/MyJourney?tab=dashboard',
   Profile: '/MyJourney?tab=profile',
   Communication: '/CommunicationToolkit?tab=templates',
@@ -215,7 +214,7 @@ const AuthenticatedApp = () => {
           <Route key={path} path={`/${path}`} element={<Navigate to={to} replace />} />
         ))}
         {Object.entries(Pages)
-          .filter(([path]) => path !== 'Home' && !MERGED_PAGES[path])
+          .filter(([path]) => path !== 'Home' && path !== 'Checklist' && !MERGED_PAGES[path])
           .map(([path, Page]) => (
             <Route
               key={path}
@@ -232,6 +231,17 @@ const AuthenticatedApp = () => {
           element={
             <LayoutWrapper currentPageName="MyFeedback">
               <MyFeedback />
+            </LayoutWrapper>
+          }
+        />
+        {/* The checklist keeps its own indexable landing page instead of
+            redirecting into the My Journey hub, so checklist search intent
+            lands on a page that declares /Checklist as canonical. */}
+        <Route
+          path="/Checklist"
+          element={
+            <LayoutWrapper currentPageName="Checklist">
+              <Checklist />
             </LayoutWrapper>
           }
         />
