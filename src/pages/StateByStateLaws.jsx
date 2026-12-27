@@ -137,6 +137,16 @@ export default function StateByStateLaws({ embedded = false }) {
     basic: stateLaws.filter(s => s.rating === 'basic').length,
   };
 
+  // A single state chosen from the dropdown is read on its own, so the full
+  // 51-card list, legend and search step out of the way.
+  const focused = Boolean(selectedState && selectedState !== 'baseline');
+  const focusedState = focused ? stateLaws.find(s => s.abbr === selectedState) : null;
+
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   // Picking from the dropdown clears the filters first, otherwise the card may be
   // hidden, then opens that card and scrolls to it.
   const handleSelect = (value) => {
@@ -144,10 +154,7 @@ export default function StateByStateLaws({ embedded = false }) {
     setSearch('');
     setRatingFilter('All');
     const target = value === 'baseline' ? 'state-federal-baseline' : `state-${value}`;
-    setTimeout(() => {
-      const el = document.getElementById(target);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
+    setTimeout(() => scrollTo(target), 60);
   };
 
   return (
@@ -170,6 +177,28 @@ export default function StateByStateLaws({ embedded = false }) {
           All 50 states plus Washington, DC listed. {DETAILED_STATE_COUNT} jurisdictions — 12 states and DC — have detailed, rule-by-rule guidance; the other {BASELINE_STATE_COUNT} get the federal baseline plus their state agency, coverage threshold and any leave program.
         </p>
       </div>
+
+      {/* State picker — the fastest way into the guide */}
+      <Card id="state-picker" className="scroll-mt-24">
+        <CardContent className="space-y-3 px-4 pb-5 pt-5 sm:px-6">
+          <div className="flex items-center gap-2">
+            <MapPin className="h-5 w-5 flex-shrink-0 text-primary" aria-hidden="true" />
+            <h3 className="font-semibold text-foreground">Choose a state</h3>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Start with the federal baseline, or pick a state to read its rules on their own. The 12 states and
+            DC with detailed rules are marked <strong>detailed</strong>.
+          </p>
+          <BottomSheetSelect
+            value={selectedState}
+            onValueChange={handleSelect}
+            options={stateOptions}
+            placeholder="Federal baseline or a state…"
+            title="Choose a state"
+            ariaLabel="Choose the federal baseline or a state"
+          />
+        </CardContent>
+      </Card>
 
       <StateSectionNav />
 
@@ -198,29 +227,8 @@ export default function StateByStateLaws({ embedded = false }) {
 
       <StateFilingDeadlines />
 
-      {/* Choose a state */}
-      <Card id="state-browse" className="scroll-mt-24">
-        <CardContent className="space-y-3 px-4 pb-5 pt-5 sm:px-6">
-          <div className="flex items-center gap-2">
-            <MapPin className="h-5 w-5 flex-shrink-0 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold text-foreground">Choose a state</h3>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            Start with the federal baseline, or pick a state to read its rules. States marked
-            <strong> detailed</strong> open straight to their full detail.
-          </p>
-          <BottomSheetSelect
-            value={selectedState}
-            onValueChange={handleSelect}
-            options={stateOptions}
-            placeholder="Federal baseline or a state…"
-            title="Choose a state"
-            ariaLabel="Choose the federal baseline or a state"
-          />
-        </CardContent>
-      </Card>
-
       {/* Rating legend */}
+      {!focused && (<>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {Object.entries(ratingConfig).map(([key, cfg]) => {
           const Icon = cfg.icon;
@@ -268,19 +276,47 @@ export default function StateByStateLaws({ embedded = false }) {
         </div>
       </div>
 
+      </>)}
+
       {/* States */}
-      {filtered.length === 0 ? (
-        <Card>
-          <CardContent className="pb-8 pt-8 text-center">
-            <Search className="mx-auto mb-3 h-10 w-10 text-muted-foreground" aria-hidden="true" />
-            <p className="text-muted-foreground">No states found for "{search}". Try a broader search.</p>
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="space-y-3">
-          {filtered.map(s => <StateCard key={s.state} data={s} forceOpen={selectedState === s.abbr} />)}
-        </div>
-      )}
+      <div id="state-list" className="scroll-mt-24 space-y-3">
+        {focused && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-brand border border-brand-border bg-brand-muted px-4 py-3">
+            <p className="text-sm font-semibold text-brand-text">Viewing {focusedState?.state}</p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => scrollTo('state-picker')}
+                className="nv-btn nv-btn--outline nv-btn--sm"
+              >
+                Choose another
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedState('')}
+                className="nv-btn nv-btn--sm"
+              >
+                Show all states
+              </button>
+            </div>
+          </div>
+        )}
+
+        {filtered.length === 0 ? (
+          <Card>
+            <CardContent className="pb-8 pt-8 text-center">
+              <Search className="mx-auto mb-3 h-10 w-10 text-muted-foreground" aria-hidden="true" />
+              <p className="text-muted-foreground">No states found for "{search}". Try a broader search.</p>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="space-y-3">
+            {(focused ? [focusedState] : filtered).filter(Boolean).map(s => (
+              <StateCard key={s.state} data={s} forceOpen={selectedState === s.abbr} />
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* Disclaimer */}
       <Card className="nv-card--muted">

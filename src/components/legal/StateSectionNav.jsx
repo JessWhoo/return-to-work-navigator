@@ -4,7 +4,7 @@ const SECTIONS = [
   { id: 'state-overview', label: 'What state law adds' },
   { id: 'state-paid-leave', label: 'Paid leave' },
   { id: 'state-deadlines', label: 'Deadlines' },
-  { id: 'state-browse', label: 'Browse states' },
+  { id: 'state-list', label: 'Browse states' },
 ];
 
 export default function StateSectionNav() {
