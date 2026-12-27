@@ -18,6 +18,7 @@ const law = (state, abbr, rating, detail, summary, highlights, keyDifferences, r
 
 const NO_STATE_LEAVE = ['No State Paid Leave', 'No state paid medical leave or disability insurance program. Federal FMLA gives unpaid leave at employers with 50+ employees.'];
 const EEOC_180 = ['EEOC: 180 Days', 'File a federal ADA charge with the EEOC within 180 days. The ADA covers employers with 15+ employees.'];
+const EEOC_300 = ['EEOC: 300 Days', 'The local EEOC office lists 300 days to file a federal ADA charge. File within 180 days if you can, and confirm your deadline with the EEOC. The ADA covers employers with 15+ employees.'];
 
 export const stateLaws = [
   law('Alabama', 'AL', 'basic', 'standard',
@@ -132,7 +133,7 @@ export const stateLaws = [
     [
       ['Disability Employment Law', 'The Georgia Equal Employment for Persons with Disabilities Code covers employers with 15+ employees. Claims go to court, so ask a lawyer about the deadline right away.'],
       ['State Employees', 'The separate Fair Employment Practices Act protects public employees only.'],
-      EEOC_180,
+      EEOC_300,
       NO_STATE_LEAVE,
     ],
     'Little beyond federal law. Most private employees file with the EEOC.'),
@@ -399,7 +400,7 @@ export const stateLaws = [
     'No state agency for private-sector disability claims, so most people file with the EEOC.',
     [
       ['State Policy Only', 'State law declares a policy against employment discrimination but sets up no agency to handle private-sector claims.'],
-      EEOC_180,
+      EEOC_300,
       NO_STATE_LEAVE,
     ],
     'Little practical protection beyond federal law for private employees.'),

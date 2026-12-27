@@ -7,8 +7,13 @@ const FEDERAL_NOTE = 'The federal EEOC deadline is shorter and runs separately, 
 const GROUPS = [
   {
     window: '180 days, federal EEOC charge',
-    places: ['Alabama', 'Arkansas', 'Georgia', 'Mississippi', 'North Carolina'],
-    note: 'These states have no state agency handling private-sector disability claims. Arkansas and Georgia also allow some claims in state court.',
+    places: ['Alabama', 'Arkansas', 'Mississippi'],
+    note: 'These states have no state agency handling private-sector disability claims. Arkansas also allows some claims in state court.',
+  },
+  {
+    window: '300 days, federal EEOC charge',
+    places: ['Georgia', 'North Carolina'],
+    note: 'The local EEOC offices list 300 days. File within 180 days if you can, and confirm your deadline with the EEOC. Georgia also allows some claims in state court.',
   },
   {
     window: '180 days or 6 months, state agency',
