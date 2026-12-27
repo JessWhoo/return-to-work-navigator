@@ -29,7 +29,7 @@ const HANDOUT_TOOLS = [
     number: '4',
     title: 'Plain-Language Legal Rights Hub (ADA, FMLA, COBRA & State Leave)',
     path: 'return-to-work-navigator.org/LegalPolicyHub',
-    desc: 'Understand your federal and 50-state legal protections, job-protected intermittent medical leave, and health insurance continuation options.',
+    desc: 'Understand your federal protections and detailed state rules for 12 states, job-protected intermittent medical leave, and health insurance continuation options.',
   },
   {
     number: '5',

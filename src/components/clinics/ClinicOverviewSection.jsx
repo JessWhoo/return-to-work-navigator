@@ -15,8 +15,8 @@ const PATIENT_TOOLS = [
   {
     title: 'FMLA, ADA & State Leave Rights Hub',
     description:
-      'Plain-language guides and an interactive advisor covering intermittent FMLA leave, reasonable ADA accommodations, COBRA health insurance continuation, and state paid medical leave across all 50 U.S. states.',
-    subtitle: 'Federal & 50-state protections',
+      'Plain-language guides and an interactive advisor covering intermittent FMLA leave, reasonable ADA accommodations, COBRA health insurance continuation, and state paid medical leave — with detailed rules for 12 states plus the federal protections that apply everywhere.',
+    subtitle: 'Federal + 12-state detail',
     href: '/LegalPolicyHub',
     icon: Scale,
   },

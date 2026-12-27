@@ -24,14 +24,14 @@ const stateLaws = [
     state: 'New York',
     abbr: 'NY',
     rating: 'strong',
-    summary: '4-employee threshold, statewide disability and paid family leave, strongest in NYC.',
+    summary: 'No minimum headcount: statewide disability and paid family leave, strongest in NYC.',
     highlights: [
-      { label: 'NYSHRL', detail: 'Covers employers with 4+ employees; cancer is a disability needing accommodation.' },
-      { label: 'NYCHRL', detail: 'NYC workers: applies to every employer, with a broader disability standard.' },
+      { label: 'NYSHRL', detail: 'Covers every employer in the state, regardless of size; cancer is a disability needing accommodation.' },
+      { label: 'NYCHRL', detail: 'NYC workers: a broader definition of disability and stronger remedies than the state law.' },
       { label: 'NY PFL', detail: '12 weeks at 67% of average weekly wage for caregiving or bonding — not your own illness.' },
       { label: 'DBL', detail: 'Disability Benefits Law pays short-term benefits up to 26 weeks for off-the-job illness.' },
     ],
-    keyDifferences: '4-employee threshold, state disability benefits, and the widest cover in NYC.',
+    keyDifferences: 'No minimum headcount, state disability benefits, and the broadest cover in NYC.',
     resources: [{ name: 'NYSDHR', url: 'https://dhr.ny.gov' }]
   },
   {
@@ -250,7 +250,7 @@ export default function StateByStateLaws({ embedded = false }) {
   useSEO({
     title: 'State-by-State Cancer Employment & Paid Leave Laws',
     description:
-      'Compare workplace disability protections, paid family and medical leave programs, and small-employer anti-discrimination laws across all 50 U.S. states.',
+      'Compare workplace disability protections, paid family and medical leave programs, and small-employer anti-discrimination laws across 12 states, plus the federal baseline that applies everywhere.',
     path: '/StateByStateLaws',
     enabled: !embedded,
   });
@@ -290,6 +290,9 @@ export default function StateByStateLaws({ embedded = false }) {
         )}
         <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
           How your state adds to federal ADA and FMLA protections — and where it does not.
+        </p>
+        <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
+          Detailed rules for 12 states. The federal baseline below applies in every state, and we add more state guides over time.
         </p>
       </div>
 
