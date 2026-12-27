@@ -4,6 +4,10 @@ import { Input } from '@/components/ui/input';
 import { Search, Shield, ChevronDown, ChevronUp, Star, AlertTriangle, CheckCircle2, Info, MapPin } from 'lucide-react';
 import useSEO from '@/hooks/useSEO';
 import { stateLaws, DETAILED_STATE_COUNT, BASELINE_STATE_COUNT } from '@/components/legal/stateLawsData';
+import StateSectionNav from '@/components/legal/StateSectionNav';
+import StateLawGuideIntro from '@/components/legal/StateLawGuideIntro';
+import StatePaidLeavePrograms from '@/components/legal/StatePaidLeavePrograms';
+import StateFilingDeadlines from '@/components/legal/StateFilingDeadlines';
 
 const ratingConfig = {
   strongest: { label: 'Strongest Protections', color: 'bg-brand-secondary text-brand-text', border: 'border-brand-secondary', icon: Star },
@@ -92,9 +96,9 @@ function StateCard({ data }) {
 
 export default function StateByStateLaws({ embedded = false }) {
   useSEO({
-    title: 'State-by-State Cancer Employment & Paid Leave Laws',
+    title: 'State Workplace Laws for Cancer Survivors: 50-State Guide',
     description:
-      'All 50 states and Washington, DC: workplace disability protections, paid family and medical leave, small-employer anti-discrimination thresholds, and where to file a complaint.',
+      'A complete guide to state-specific workplace laws for cancer survivors: employer-size thresholds, state leave, paid family and medical leave programs, filing deadlines, and where to file a complaint in all 50 states and Washington, DC.',
     path: '/StateByStateLaws',
     enabled: !embedded,
   });
@@ -135,20 +139,25 @@ export default function StateByStateLaws({ embedded = false }) {
       <div className="space-y-2 text-center">
         {embedded ? (
           <h2 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
-            State-by-State Employment &amp; Leave Laws for Cancer Survivors
+            State Workplace Laws for Cancer Survivors: A 50-State Guide
           </h2>
         ) : (
           <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-            State-by-State Employment &amp; Leave Laws for Cancer Survivors
+            State Workplace Laws for Cancer Survivors: A 50-State Guide
           </h1>
         )}
         <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
-          How your state adds to federal ADA and FMLA protections — and where it does not.
+          How your state adds to federal ADA and FMLA protections — who is covered, how much leave you get, whether it
+          is paid, and how long you have to file.
         </p>
         <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
           All 50 states plus Washington, DC listed. {DETAILED_STATE_COUNT} jurisdictions — 12 states and DC — have detailed, rule-by-rule guidance; the other {BASELINE_STATE_COUNT} get the federal baseline plus their state agency, coverage threshold and any leave program.
         </p>
       </div>
+
+      <StateSectionNav />
+
+      <StateLawGuideIntro />
 
       {/* Federal baseline */}
       <Card className="nv-card--muted">
@@ -169,8 +178,12 @@ export default function StateByStateLaws({ embedded = false }) {
         </CardContent>
       </Card>
 
+      <StatePaidLeavePrograms />
+
+      <StateFilingDeadlines />
+
       {/* Jump to a state */}
-      <Card>
+      <Card id="state-browse" className="scroll-mt-24">
         <CardContent className="space-y-3 px-4 pb-5 pt-5 sm:px-6">
           <div className="flex items-center gap-2">
             <MapPin className="h-5 w-5 flex-shrink-0 text-primary" aria-hidden="true" />
