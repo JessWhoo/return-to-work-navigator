@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import BottomSheetSelect from '@/components/ui/bottom-sheet-select';
 import { Search, Shield, ChevronDown, ChevronUp, Star, AlertTriangle, CheckCircle2, Info, MapPin } from 'lucide-react';
 import useSEO from '@/hooks/useSEO';
 import { stateLaws, DETAILED_STATE_COUNT, BASELINE_STATE_COUNT } from '@/components/legal/stateLawsData';
@@ -16,8 +17,11 @@ const ratingConfig = {
   basic: { label: 'Basic (Federal Only)', color: 'bg-muted text-muted-foreground', border: 'border-border', icon: AlertTriangle },
 };
 
-function StateCard({ data }) {
+function StateCard({ data, forceOpen }) {
   const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    if (forceOpen) setExpanded(true);
+  }, [forceOpen]);
   const cfg = ratingConfig[data.rating];
   const RatingIcon = cfg.icon;
 
@@ -104,6 +108,15 @@ export default function StateByStateLaws({ embedded = false }) {
   });
   const [search, setSearch] = useState('');
   const [ratingFilter, setRatingFilter] = useState('All');
+  const [selectedState, setSelectedState] = useState('');
+
+  const stateOptions = [
+    { value: 'baseline', label: 'Federal baseline — applies in every state' },
+    ...stateLaws.map(s => ({
+      value: s.abbr,
+      label: `${s.state} (${s.abbr})${s.detail === 'full' ? ' — detailed' : ''}`,
+    })),
+  ];
 
   const filters = ['All', 'Strongest', 'Strong', 'Moderate', 'Basic'];
 
@@ -124,12 +137,15 @@ export default function StateByStateLaws({ embedded = false }) {
     basic: stateLaws.filter(s => s.rating === 'basic').length,
   };
 
-  // Jumping to a state clears the filters first, otherwise the card may be hidden.
-  const jumpToState = (abbr) => {
+  // Picking from the dropdown clears the filters first, otherwise the card may be
+  // hidden, then opens that card and scrolls to it.
+  const handleSelect = (value) => {
+    setSelectedState(value);
     setSearch('');
     setRatingFilter('All');
+    const target = value === 'baseline' ? 'state-federal-baseline' : `state-${value}`;
     setTimeout(() => {
-      const el = document.getElementById(`state-${abbr}`);
+      const el = document.getElementById(target);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
   };
@@ -160,7 +176,7 @@ export default function StateByStateLaws({ embedded = false }) {
       <StateLawGuideIntro />
 
       {/* Federal baseline */}
-      <Card className="nv-card--muted">
+      <Card id="state-federal-baseline" className="nv-card--muted scroll-mt-24">
         <CardContent className="px-4 pb-5 pt-5 sm:px-6">
           <div className="flex items-start gap-3">
             <Shield className="mt-0.5 h-6 w-6 flex-shrink-0 text-primary" aria-hidden="true" />
@@ -182,26 +198,25 @@ export default function StateByStateLaws({ embedded = false }) {
 
       <StateFilingDeadlines />
 
-      {/* Jump to a state */}
+      {/* Choose a state */}
       <Card id="state-browse" className="scroll-mt-24">
         <CardContent className="space-y-3 px-4 pb-5 pt-5 sm:px-6">
           <div className="flex items-center gap-2">
             <MapPin className="h-5 w-5 flex-shrink-0 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold text-foreground">Jump to your state</h3>
+            <h3 className="font-semibold text-foreground">Choose a state</h3>
           </div>
-          <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
-            {stateLaws.map(s => (
-              <button
-                key={s.abbr}
-                type="button"
-                onClick={() => jumpToState(s.abbr)}
-                aria-label={`Jump to ${s.state}`}
-                className="rounded-brand border border-border bg-surface py-2 text-xs font-bold text-foreground transition-colors hover:border-primary hover:bg-muted"
-              >
-                {s.abbr}
-              </button>
-            ))}
-          </div>
+          <p className="text-sm text-muted-foreground">
+            Start with the federal baseline, or pick a state to read its rules. States marked
+            <strong> detailed</strong> open straight to their full detail.
+          </p>
+          <BottomSheetSelect
+            value={selectedState}
+            onValueChange={handleSelect}
+            options={stateOptions}
+            placeholder="Federal baseline or a state…"
+            title="Choose a state"
+            ariaLabel="Choose the federal baseline or a state"
+          />
         </CardContent>
       </Card>
 
@@ -263,7 +278,7 @@ export default function StateByStateLaws({ embedded = false }) {
         </Card>
       ) : (
         <div className="space-y-3">
-          {filtered.map(s => <StateCard key={s.state} data={s} />)}
+          {filtered.map(s => <StateCard key={s.state} data={s} forceOpen={selectedState === s.abbr} />)}
         </div>
       )}
 
