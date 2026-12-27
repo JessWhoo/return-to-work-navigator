@@ -16,7 +16,7 @@ const LEVERS = [
   {
     icon: Wallet,
     title: 'Whether leave is paid',
-    body: 'Fifteen jurisdictions now run a paid family, medical or disability program. For many survivors this is the difference between returning early and finishing recovery.',
+    body: 'Fourteen states and DC have a paid family, medical or disability program, though the one in Maryland does not start paying until January 2028. For many survivors this is the difference between returning early and finishing recovery.',
   },
   {
     icon: MapPin,
@@ -28,7 +28,7 @@ const LEVERS = [
 const READING_TIPS = [
   'Rating badges compare each state with the federal floor, from Strongest Protections down to Basic (federal only).',
   '"Detailed state rules" cards cover thresholds, leave, disability pay and deadlines rule by rule. "Federal baseline + state agency" cards give the agency, the coverage threshold and any leave program.',
-  'Use the jump buttons or the search box to reach a state quickly — every card opens for the full detail.',
+  'Use the "Show laws for" menu at the top to see only federal rules or a single state.',
 ];
 
 export default function StateLawGuideIntro() {

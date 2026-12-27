@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import BottomSheetSelect from '@/components/ui/bottom-sheet-select';
-import { Search, Shield, ChevronDown, ChevronUp, Star, AlertTriangle, CheckCircle2, Info, MapPin } from 'lucide-react';
+import LawFilter from '@/components/legal/LawFilter';
+import FederalBaselineCard from '@/components/legal/FederalBaselineCard';
+import { Search, ChevronDown, ChevronUp, Star, AlertTriangle, CheckCircle2, Info } from 'lucide-react';
 import useSEO from '@/hooks/useSEO';
 import { stateLaws, DETAILED_STATE_COUNT, BASELINE_STATE_COUNT } from '@/components/legal/stateLawsData';
 import StateSectionNav from '@/components/legal/StateSectionNav';
@@ -17,11 +18,8 @@ const ratingConfig = {
   basic: { label: 'Basic (Federal Only)', color: 'bg-muted text-muted-foreground', border: 'border-border', icon: AlertTriangle },
 };
 
-function StateCard({ data, forceOpen }) {
-  const [expanded, setExpanded] = useState(false);
-  useEffect(() => {
-    if (forceOpen) setExpanded(true);
-  }, [forceOpen]);
+function StateCard({ data, defaultOpen = false }) {
+  const [expanded, setExpanded] = useState(defaultOpen);
   const cfg = ratingConfig[data.rating];
   const RatingIcon = cfg.icon;
 
@@ -108,15 +106,10 @@ export default function StateByStateLaws({ embedded = false }) {
   });
   const [search, setSearch] = useState('');
   const [ratingFilter, setRatingFilter] = useState('All');
-  const [selectedState, setSelectedState] = useState('');
-
-  const stateOptions = [
-    { value: 'baseline', label: 'Federal baseline — applies in every state' },
-    ...stateLaws.map(s => ({
-      value: s.abbr,
-      label: `${s.state} (${s.abbr})${s.detail === 'full' ? ' — detailed' : ''}`,
-    })),
-  ];
+  // 'all' | 'federal' | a state abbreviation
+  const [view, setView] = useState('all');
+  const showAll = view === 'all';
+  const selectedState = stateLaws.find(s => s.abbr === view);
 
   const filters = ['All', 'Strongest', 'Strong', 'Moderate', 'Basic'];
 
@@ -135,26 +128,6 @@ export default function StateByStateLaws({ embedded = false }) {
     strong: stateLaws.filter(s => s.rating === 'strong').length,
     moderate: stateLaws.filter(s => s.rating === 'moderate').length,
     basic: stateLaws.filter(s => s.rating === 'basic').length,
-  };
-
-  // A single state chosen from the dropdown is read on its own, so the full
-  // 51-card list, legend and search step out of the way.
-  const focused = Boolean(selectedState && selectedState !== 'baseline');
-  const focusedState = focused ? stateLaws.find(s => s.abbr === selectedState) : null;
-
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  // Picking from the dropdown clears the filters first, otherwise the card may be
-  // hidden, then opens that card and scrolls to it.
-  const handleSelect = (value) => {
-    setSelectedState(value);
-    setSearch('');
-    setRatingFilter('All');
-    const target = value === 'baseline' ? 'state-federal-baseline' : `state-${value}`;
-    setTimeout(() => scrollTo(target), 60);
   };
 
   return (
@@ -178,57 +151,23 @@ export default function StateByStateLaws({ embedded = false }) {
         </p>
       </div>
 
-      {/* State picker — the fastest way into the guide */}
-      <Card id="state-picker" className="scroll-mt-24">
-        <CardContent className="space-y-3 px-4 pb-5 pt-5 sm:px-6">
-          <div className="flex items-center gap-2">
-            <MapPin className="h-5 w-5 flex-shrink-0 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold text-foreground">Choose a state</h3>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            Start with the federal baseline, or pick a state to read its rules on their own. The 12 states and
-            DC with detailed rules are marked <strong>detailed</strong>.
-          </p>
-          <BottomSheetSelect
-            value={selectedState}
-            onValueChange={handleSelect}
-            options={stateOptions}
-            placeholder="Federal baseline or a state…"
-            title="Choose a state"
-            ariaLabel="Choose the federal baseline or a state"
-          />
-        </CardContent>
-      </Card>
+      <LawFilter value={view} onChange={setView} />
 
+      {view === 'federal' && <FederalBaselineCard />}
+      {selectedState && <StateCard key={selectedState.abbr} data={selectedState} defaultOpen />}
+
+      {showAll && (<>
       <StateSectionNav />
 
       <StateLawGuideIntro />
 
-      {/* Federal baseline */}
-      <Card id="state-federal-baseline" className="nv-card--muted scroll-mt-24">
-        <CardContent className="px-4 pb-5 pt-5 sm:px-6">
-          <div className="flex items-start gap-3">
-            <Shield className="mt-0.5 h-6 w-6 flex-shrink-0 text-primary" aria-hidden="true" />
-            <div className="min-w-0 space-y-2">
-              <h3 className="font-semibold text-foreground">Federal baseline (applies in every state)</h3>
-              <ul className="space-y-1.5 text-sm text-foreground">
-                <li><strong>ADA:</strong> disability discrimination ban at employers with 15+ staff, with accommodations.</li>
-                <li><strong>FMLA:</strong> 12 weeks unpaid, job-protected leave at employers with 50+ staff.</li>
-                <li><strong>HIPAA:</strong> keeps your medical information private from employers.</li>
-                <li><strong>COBRA:</strong> continue health cover for up to 18 months after leaving a job.</li>
-              </ul>
-              <p className="text-xs text-muted-foreground">State law can only add to these rights, never reduce them. The more generous rule applies.</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <FederalBaselineCard />
 
       <StatePaidLeavePrograms />
 
       <StateFilingDeadlines />
 
       {/* Rating legend */}
-      {!focused && (<>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {Object.entries(ratingConfig).map(([key, cfg]) => {
           const Icon = cfg.icon;
@@ -276,32 +215,8 @@ export default function StateByStateLaws({ embedded = false }) {
         </div>
       </div>
 
-      </>)}
-
       {/* States */}
-      <div id="state-list" className="scroll-mt-24 space-y-3">
-        {focused && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-brand border border-brand-border bg-brand-muted px-4 py-3">
-            <p className="text-sm font-semibold text-brand-text">Viewing {focusedState?.state}</p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => scrollTo('state-picker')}
-                className="nv-btn nv-btn--outline nv-btn--sm"
-              >
-                Choose another
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedState('')}
-                className="nv-btn nv-btn--sm"
-              >
-                Show all states
-              </button>
-            </div>
-          </div>
-        )}
-
+      <div id="state-list" className="scroll-mt-24">
         {filtered.length === 0 ? (
           <Card>
             <CardContent className="pb-8 pt-8 text-center">
@@ -311,12 +226,11 @@ export default function StateByStateLaws({ embedded = false }) {
           </Card>
         ) : (
           <div className="space-y-3">
-            {(focused ? [focusedState] : filtered).filter(Boolean).map(s => (
-              <StateCard key={s.state} data={s} forceOpen={selectedState === s.abbr} />
-            ))}
+            {filtered.map(s => <StateCard key={s.state} data={s} />)}
           </div>
         )}
       </div>
+      </>)}
 
       {/* Disclaimer */}
       <Card className="nv-card--muted">

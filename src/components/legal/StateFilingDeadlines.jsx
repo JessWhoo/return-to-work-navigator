@@ -2,23 +2,27 @@ import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Clock, FileWarning } from 'lucide-react';
 
+// Only deadlines checked against a state statute, state agency, EEOC or US
+// Department of Labor page belong here.
 const GROUPS = [
-  { window: '60 days', places: ['Wyoming'], note: 'The shortest window in the country.' },
   {
-    window: '180 days',
-    places: ['Idaho', 'Indiana', 'Kentucky', 'Louisiana', 'Michigan', 'Missouri', 'Montana', 'New Hampshire', 'New Jersey', 'North Dakota', 'Oklahoma', 'Pennsylvania', 'South Dakota', 'Tennessee', 'Utah', 'West Virginia'],
-    note: 'Six months — easy to miss while you are still in treatment.',
+    window: '180 days, federal EEOC charge',
+    places: ['Alabama', 'Arkansas', 'Georgia', 'Mississippi', 'North Carolina'],
+    note: 'These states have no state agency handling private-sector disability claims, so the longer 300-day federal deadline generally does not apply.',
   },
   {
-    window: '300 days',
-    places: ['Alaska', 'Colorado', 'Delaware', 'District of Columbia', 'Illinois', 'Iowa', 'Massachusetts', 'Nebraska', 'Nevada', 'New Mexico', 'Ohio', 'South Carolina', 'Texas', 'Wisconsin'],
-    note: 'Matches the federal EEOC deadline, so a state filing usually preserves both claims.',
+    window: '180 days or 6 months, state agency',
+    places: ['Arizona', 'South Carolina', 'Texas', 'Wyoming'],
+    note: 'Easy to miss while you are still in treatment.',
   },
-  { window: '1 year', places: ['Florida'], note: 'A full year, but only for the state claim.' },
+  { window: '300 days, state agency', places: ['Alaska', 'Connecticut'], note: 'Counted from the discriminatory act.' },
+  { window: '1 year, state agency', places: ['Idaho', 'Washington, DC', 'West Virginia'], note: 'The federal EEOC deadline is shorter and runs separately.' },
+  { window: '2 years, state agency', places: ['Illinois', 'Ohio', 'Virginia'], note: 'The federal EEOC deadline is shorter and runs separately.' },
+  { window: '3 years, state agency', places: ['California'], note: 'The federal EEOC deadline is shorter and runs separately.' },
   {
-    window: '2–3 years',
-    places: ['California', 'New York', 'Virginia', 'Washington'],
-    note: 'State claims can be filed long after the federal deadline has passed.',
+    window: 'All other states',
+    places: ['Ask your state agency or the EEOC'],
+    note: 'Deadlines vary and change. Contact them as soon as you can, ideally well within 180 days.',
   },
 ];
 
@@ -55,8 +59,8 @@ export default function StateFilingDeadlines() {
           <p className="text-sm font-semibold text-brand-text">Where to file</p>
           <p className="text-xs leading-relaxed text-brand-text">
             Start with the state civil rights agency listed on your state card. Filing there often dual-files your
-            federal ADA claim with the EEOC, which must be filed within 300 days. If your state has no agency, file
-            with the EEOC directly.
+            federal ADA claim with the EEOC, but ask them to confirm. If your state has no agency, file with the EEOC
+            directly, generally within 180 days.
           </p>
         </div>
       </div>

@@ -11,7 +11,7 @@ const PROGRAMS = [
   { place: 'Delaware', program: 'Delaware Paid Leave', weeks: 'Up to 12 weeks', pay: 'Up to 80%' },
   { place: 'District of Columbia', program: 'Universal Paid Leave', weeks: 'Up to 12 weeks', pay: 'Up to 90%' },
   { place: 'Hawaii', program: 'Temporary Disability Insurance', weeks: 'Up to 26 (disability)', pay: '58%' },
-  { place: 'Maryland', program: 'Maryland FAMLI', weeks: 'Up to 12 weeks', pay: 'Up to 90%' },
+  { place: 'Maryland', program: 'Maryland FAMLI (starts January 2028)', weeks: 'Up to 12 weeks', pay: 'Up to 90%' },
   { place: 'Massachusetts', program: 'MA PFML', weeks: '20 medical + 12 family', pay: 'Up to 80%' },
   { place: 'Maine', program: 'Maine PFML', weeks: 'Up to 12 weeks', pay: 'Up to 90%' },
   { place: 'Minnesota', program: 'MN PFML', weeks: '12 medical + 12 family (20 max)', pay: 'Up to 90%' },
@@ -29,7 +29,7 @@ export default function StatePaidLeavePrograms() {
         <p className="nv-eyebrow nv-eyebrow--primary">Money while you are out</p>
         <h2 className="font-heading text-2xl font-bold text-brand-text">Paid Leave and Disability Programs</h2>
         <p className="text-sm leading-relaxed text-brand-muted-foreground">
-          {PROGRAMS.length} jurisdictions pay part of your wages during treatment or recovery. Federal FMLA does not
+          {PROGRAMS.length} jurisdictions have a program that replaces part of your wages; Maryland's is not paying yet. Federal FMLA does not
           pay anything, so this is the piece most survivors miss.
         </p>
       </div>
