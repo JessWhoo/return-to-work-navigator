@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/brand/PageHeader';
 import useSEO from '@/hooks/useSEO';
 import ClinicOverviewSection from '@/components/clinics/ClinicOverviewSection';
+import ClinicAccommodationRequestSection from '@/components/clinics/ClinicAccommodationRequestSection';
 import ClinicFreeAndReferralSection from '@/components/clinics/ClinicFreeAndReferralSection';
 import ClinicPrivacySection from '@/components/clinics/ClinicPrivacySection';
 import ClinicDemoBookingCard from '@/components/clinics/ClinicDemoBookingCard';
@@ -60,6 +61,8 @@ export default function ForClinics() {
       />
 
       <ClinicOverviewSection />
+
+      <ClinicAccommodationRequestSection />
 
       <ClinicFreeAndReferralSection onOpenPrintHandout={() => setShowPrintHandout(true)} />
 
