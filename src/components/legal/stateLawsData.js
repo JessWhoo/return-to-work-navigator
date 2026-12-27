@@ -709,6 +709,24 @@ export const stateLaws = [
     keyDifferences: 'Near-universal coverage, but a very short 60-day filing deadline.',
     resources: [{ name: 'Wyoming Labor Standards', url: 'https://wyomingworkforce.org' }]
   },
+  {
+    state: 'Washington, DC',
+    abbr: 'DC',
+    rating: 'strongest',
+    detail: 'full',
+    summary: '1-employee threshold, 32 weeks of job-protected leave, and a city-funded paid leave program.',
+    highlights: [
+      { label: 'DCHRA', detail: 'The DC Human Rights Act covers employers with 1+ employees — nearly every workplace in the city — and treats cancer as a disability needing accommodation.' },
+      { label: 'DCFMLA', detail: '16 weeks of family leave plus 16 weeks of medical leave in a 24-month period, at employers with 20+ employees.' },
+      { label: 'DC Paid Leave', detail: 'Universal Paid Leave pays up to 12 weeks of medical leave a year, funded by a payroll tax on private employers regardless of size.' },
+      { label: '300 Days', detail: 'File with the DC Office of Human Rights within 300 days of the discrimination.' },
+    ],
+    keyDifferences: 'Almost universal coverage, the longest job-protected leave in the country, and paid medical leave at every employer.',
+    resources: [
+      { name: 'DC Office of Human Rights', url: 'https://ohr.dc.gov' },
+      { name: 'DC Paid Family Leave', url: 'https://dcpaidfamilyleave.dc.gov' },
+    ]
+  },
 ];
 
 export const DETAILED_STATE_COUNT = stateLaws.filter((s) => s.detail === 'full').length;

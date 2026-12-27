@@ -107,7 +107,7 @@ export function generateClinicHandoutPdf() {
     ],
     [
       '4. Plain-Language Legal Rights Hub (return-to-work-navigator.org/LegalPolicyHub)',
-      'Understand your federal and state protections under the ADA, Intermittent FMLA, COBRA, and state paid medical leave programs, with detailed state rules for 12 states.',
+      'Understand your federal and state protections under the ADA, Intermittent FMLA, COBRA, and state paid medical leave programs, with detailed state rules for 12 states and Washington, DC.',
     ],
     [
       '5. Daily Energy & Fatigue Pacing (return-to-work-navigator.org/WellnessLibrary)',

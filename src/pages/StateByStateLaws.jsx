@@ -94,7 +94,7 @@ export default function StateByStateLaws({ embedded = false }) {
   useSEO({
     title: 'State-by-State Cancer Employment & Paid Leave Laws',
     description:
-      'All 50 states: workplace disability protections, paid family and medical leave, small-employer anti-discrimination thresholds, and where to file a complaint.',
+      'All 50 states and Washington, DC: workplace disability protections, paid family and medical leave, small-employer anti-discrimination thresholds, and where to file a complaint.',
     path: '/StateByStateLaws',
     enabled: !embedded,
   });
@@ -146,7 +146,7 @@ export default function StateByStateLaws({ embedded = false }) {
           How your state adds to federal ADA and FMLA protections — and where it does not.
         </p>
         <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
-          All 50 states listed. {DETAILED_STATE_COUNT} have detailed, rule-by-rule guidance; the other {BASELINE_STATE_COUNT} get the federal baseline plus their state agency, coverage threshold and any leave program.
+          All 50 states plus Washington, DC listed. {DETAILED_STATE_COUNT} jurisdictions — 12 states and DC — have detailed, rule-by-rule guidance; the other {BASELINE_STATE_COUNT} get the federal baseline plus their state agency, coverage threshold and any leave program.
         </p>
       </div>
 

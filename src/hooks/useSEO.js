@@ -150,7 +150,7 @@ export const ROUTE_SEO = {
   '/statebystatelaws': {
     title: 'State-by-State Cancer Employment & Paid Leave Laws',
     description:
-      'Compare workplace disability protections, paid family and medical leave programs, and small-employer anti-discrimination laws across 12 states, plus the federal baseline that applies everywhere.',
+      'Compare workplace disability protections, paid family and medical leave programs, and small-employer anti-discrimination laws across 12 states and Washington, DC, plus the federal baseline that applies everywhere.',
     h1: 'State-by-State Employment & Leave Laws for Cancer Survivors',
     path: '/StateByStateLaws',
   },
