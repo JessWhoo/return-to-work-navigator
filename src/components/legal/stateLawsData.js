@@ -1,733 +1,606 @@
-// Employment and leave rules for all 50 states, ordered alphabetically.
+// Employment and leave rules for all 50 states and DC. Reviewed December 2026
+// against state statutes, state agencies and the EEOC.
 //
-// detail: 'full'     — the 12 states we researched rule-by-rule (thresholds,
-//                      state leave, disability pay, filing deadlines).
-// detail: 'standard' — federal baseline plus the state's anti-discrimination
-//                      agency, its coverage threshold and any state leave or
-//                      disability program.
+// detail: 'full'     - 12 states and DC with fuller rule-by-rule guidance.
+// detail: 'standard' - coverage threshold, filing deadline, agency and any
+//                      state leave program.
+// The EEOC link is added to every card by the page, so it is not listed here.
+const law = (state, abbr, rating, detail, summary, highlights, keyDifferences, resources = []) => ({
+  state,
+  abbr,
+  rating,
+  detail,
+  summary,
+  highlights: highlights.map(([label, text]) => ({ label, detail: text })),
+  keyDifferences,
+  resources: resources.map(([name, url]) => ({ name, url })),
+});
+
+const NO_STATE_LEAVE = ['No State Paid Leave', 'No state paid medical leave or disability insurance program. Federal FMLA gives unpaid leave at employers with 50+ employees.'];
+const EEOC_180 = ['EEOC: 180 Days', 'File a federal ADA charge with the EEOC within 180 days. The ADA covers employers with 15+ employees.'];
+
 export const stateLaws = [
-  {
-    state: 'Alabama',
-    abbr: 'AL',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'No state anti-discrimination law for private employers — federal ADA and FMLA only.',
-    highlights: [
-      { label: 'No State FEP Law', detail: 'Alabama has no fair-employment statute covering private employers, so disability and cancer cases go through the EEOC under the ADA.' },
-      { label: 'No State Leave', detail: 'No state family or medical leave program, so federal FMLA at 50+ employees is the only job protection.' },
-      { label: 'No Disability Pay', detail: 'No state temporary disability insurance, so longer absences are usually unpaid unless your employer offers coverage.' },
+  law('Alabama', 'AL', 'basic', 'standard',
+    'No general state disability discrimination law for private employers, so federal ADA and FMLA rules apply.',
+    [
+      ['No State Agency', 'Alabama has no state agency handling private-sector disability discrimination claims.'],
+      EEOC_180,
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Nothing beyond federal law at the state level; file with the EEOC.',
-    resources: [{ name: 'EEOC', url: 'https://www.eeoc.gov' }]
-  },
-  {
-    state: 'Alaska',
-    abbr: 'AK',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State human rights law covers employers of every size, with 300 days to file.',
-    highlights: [
-      { label: 'AS 18.80', detail: 'Alaska Human Rights Law covers employers with 1 or more employees — far smaller employers than the federal ADA reaches.' },
-      { label: '300 Days', detail: 'File with the Alaska State Commission for Human Rights within 300 days of the discriminatory act.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability insurance; federal FMLA applies at 50+ employees.' },
+    'Nothing beyond federal law for most private employees.'),
+
+  law('Alaska', 'AK', 'moderate', 'standard',
+    'State law covers employers of every size, with 300 days to file and paid sick leave.',
+    [
+      ['AS 18.80', 'The Alaska Human Rights Law covers employers with 1 or more employees.'],
+      ['300 Days', 'File with the Alaska State Commission for Human Rights within 300 days.'],
+      ['Paid Sick Leave', 'Since July 1, 2025, employers must provide paid sick leave: up to 56 hours a year at employers with 15+ employees, and less at smaller ones. Some workers are exempt.'],
+      ['No Longer Paid Leave', 'No state paid medical leave or disability insurance for longer absences.'],
     ],
-    keyDifferences: 'Every employer covered for discrimination, but no state leave or disability pay.',
-    resources: [{ name: 'Alaska Commission for Human Rights', url: 'https://humanrights.alaska.gov' }]
-  },
-  {
-    state: 'Arizona',
-    abbr: 'AZ',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'State civil rights law mirrors the ADA at 15+ employees, plus paid sick time for all employers.',
-    highlights: [
-      { label: 'ACRA', detail: 'The Arizona Civil Rights Act covers employers with 15+ employees — the same threshold as the federal ADA.' },
-      { label: 'Paid Sick Time', detail: 'Every employer must provide paid sick time that can be used for your own illness, treatment or recovery.' },
-      { label: 'No State Leave', detail: 'No state family or medical leave program; federal FMLA applies at 50+ employees.' },
+    'Covers small employers the ADA does not reach, and adds paid sick leave.',
+    [['Alaska Commission for Human Rights', 'https://humanrights.alaska.gov']]),
+
+  law('Arizona', 'AZ', 'moderate', 'standard',
+    'State civil rights law starts at 15 employees like the ADA, plus paid sick time.',
+    [
+      ['ACRA', 'The Arizona Civil Rights Act covers employers with 15+ employees.'],
+      ['180 Days', "File with the Attorney General's Civil Rights Division within 180 days."],
+      ['Paid Sick Time', 'Employees earn paid sick time they can use for their own illness, treatment or recovery.'],
+      ['No Longer Paid Leave', 'No state paid medical leave or disability insurance for longer absences.'],
     ],
-    keyDifferences: 'Same threshold as federal law, but paid sick time applies at every employer.',
-    resources: [{ name: 'AZ Civil Rights Division', url: 'https://azag.gov/civil-rights' }]
-  },
-  {
-    state: 'Arkansas',
-    abbr: 'AR',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State civil rights law covers employers with 9+ employees, with no state agency to file with.',
-    highlights: [
-      { label: 'ACRA', detail: 'The Arkansas Civil Rights Act covers employers with 9+ employees and bans disability discrimination.' },
-      { label: 'Court Only', detail: 'There is no state enforcement agency — cases go straight to court, generally within one year of the discrimination.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability insurance program.' },
+    'Same threshold as federal law, plus paid sick time.',
+    [['AZ Civil Rights Division', 'https://www.azag.gov/civil-rights']]),
+
+  law('Arkansas', 'AR', 'moderate', 'standard',
+    'State law covers employers with 9+ employees, but there is no state agency to file with.',
+    [
+      ['Arkansas Civil Rights Act', 'Covers employers with 9+ employees and bans disability discrimination.'],
+      ['Court Only: 1 Year', 'State claims go to court within one year of the discrimination, or within 90 days of an EEOC right-to-sue letter, whichever is later.'],
+      EEOC_180,
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Lower threshold than the ADA, but you must sue rather than file with an agency.',
-    resources: [{ name: 'EEOC', url: 'https://www.eeoc.gov' }]
-  },
-  {
-    state: 'California',
-    abbr: 'CA',
-    rating: 'strongest',
-    detail: 'full',
-    summary: 'Broadest protections: 5-employee threshold, extra leave, and paid disability.',
-    highlights: [
-      { label: 'FEHA', detail: 'Covers employers with 5+ employees (the federal ADA starts at 15+).' },
-      { label: 'CFRA', detail: '12 weeks of job-protected leave, separate from FMLA — up to 24 weeks total.' },
-      { label: 'PDL', detail: 'Up to 4 months off for pregnancy-related conditions; stacks with CFRA.' },
-      { label: 'SDI', detail: 'State Disability Insurance replaces 60–70% of wages during medical leave.' },
-      { label: 'Cancer as Disability', detail: 'Explicitly covered; employers must run a good-faith interactive process.' },
+    'Lower threshold than the ADA, but state claims go to court rather than an agency.'),
+
+  law('California', 'CA', 'strongest', 'full',
+    'Coverage from 5 employees, job-protected medical leave, and paid disability benefits.',
+    [
+      ['FEHA', 'Covers employers with 5+ employees, requires reasonable accommodation, and requires a good-faith interactive process.'],
+      ['3 Years', 'Submit an employment intake form to the Civil Rights Department within three years of the last harm.'],
+      ['CFRA', 'Up to 12 weeks of job-protected leave at employers with 5+ employees, including for your own serious health condition. It usually runs at the same time as FMLA when both apply.'],
+      ['SDI', 'State Disability Insurance pays about 70 to 90% of wages, up to a cap, for as long as 52 weeks. It pays benefits but does not protect your job by itself.'],
     ],
-    keyDifferences: 'Lower employer threshold, separate CFRA leave, and state-paid disability.',
-    resources: [{ name: 'DFEH', url: 'https://www.dfeh.ca.gov' }]
-  },
-  {
-    state: 'Colorado',
-    abbr: 'CO',
-    rating: 'strong',
-    detail: 'full',
-    summary: 'New paid family and medical leave, plus discrimination law covering every employer.',
-    highlights: [
-      { label: 'FAMLI', detail: 'Up to 12 weeks paid leave since 2024, replacing up to 90% of low wages.' },
-      { label: 'CADA', detail: 'Covers employers with 1+ employees; cancer counts as a disability.' },
-      { label: 'Accrued Leave', detail: 'Employers must provide paid sick leave usable for treatment and recovery.' },
+    'Lower employer threshold, longer filing window, and state-paid disability benefits.',
+    [
+      ['CA Civil Rights Department', 'https://calcivilrights.ca.gov/complaintprocess/'],
+      ['CA Disability Insurance', 'https://edd.ca.gov/en/disability/disability_insurance/'],
+    ]),
+
+  law('Colorado', 'CO', 'strong', 'full',
+    'Discrimination law with no minimum employer size, plus paid family and medical leave.',
+    [
+      ['CADA', 'The Colorado Anti-Discrimination Act has no minimum employee count and bans disability discrimination.'],
+      ['300 Days', 'File with the Colorado Civil Rights Division within 300 days of learning of the discrimination.'],
+      ['FAMLI', 'Up to 12 weeks of paid leave, with 4 more for pregnancy or childbirth complications. Your job is protected once you have worked there more than 180 days.'],
+      ['Paid Sick Leave', 'The Healthy Families and Workplaces Act also gives paid sick leave you can use for treatment and recovery.'],
     ],
-    keyDifferences: 'Paid leave since 2024, and discrimination rules for every employer.',
-    resources: [{ name: 'CO FAMLI', url: 'https://famli.colorado.gov' }]
-  },
-  {
-    state: 'Connecticut',
-    abbr: 'CT',
-    rating: 'strong',
-    detail: 'standard',
-    summary: 'Discrimination law starts at 3 employees, and the state pays up to 12 weeks of medical leave.',
-    highlights: [
-      { label: 'CFEPA', detail: 'Covers employers with 3+ employees; cancer counts as a disability that needs accommodation.' },
-      { label: 'CT Paid Leave', detail: 'Up to 12 weeks of wage replacement a year for your own serious health condition.' },
-      { label: 'State FMLA', detail: 'Connecticut has its own family and medical leave law that runs alongside the federal FMLA.' },
+    'Covers small employers and pays for medical leave.',
+    [
+      ['Colorado Civil Rights Division', 'https://ccrd.colorado.gov'],
+      ['CO FAMLI', 'https://famli.colorado.gov'],
+    ]),
+
+  law('Connecticut', 'CT', 'strong', 'standard',
+    'Covers employers with even one employee, with paid medical leave and state job protection.',
+    [
+      ['CFEPA', 'Since October 2022, covers employers with 1 or more employees. The limit used to be 3.'],
+      ['300 Days', 'File a formal complaint with the CHRO within 300 days. Sending an inquiry form does not count as filing.'],
+      ['CT Paid Leave', 'Up to 12 weeks of income replacement in 12 months, including for your own serious health condition.'],
+      ['CT FMLA', 'State job-protected leave applies at employers with 1 or more employees.'],
+      ['Paid Sick Leave', 'Applies at employers with 11+ employees in 2026, and at employers with 1 or more from January 1, 2027.'],
     ],
-    keyDifferences: 'Coverage from 3 employees plus paid medical leave — well beyond federal law.',
-    resources: [{ name: 'CT Commission on Human Rights', url: 'https://portal.ct.gov/chro' }]
-  },
-  {
-    state: 'Delaware',
-    abbr: 'DE',
-    rating: 'strong',
-    detail: 'standard',
-    summary: 'Discrimination law starts at 4 employees, with paid family and medical leave rolling out from 2026.',
-    highlights: [
-      { label: 'DDEA', detail: 'The Delaware Discrimination in Employment Act covers employers with 4+ employees.' },
-      { label: 'DE Paid Leave', detail: 'Benefits began in 2026: employers with 10–24 staff must cover parental leave, and 25+ must cover every leave type.' },
-      { label: '300 Days', detail: 'File with the Division of Human and Civil Rights within 300 days of the discrimination.' },
+    'Coverage from the first employee, plus paid and job-protected medical leave.',
+    [
+      ['CT Commission on Human Rights', 'https://portal.ct.gov/chro'],
+      ['CT Paid Leave', 'https://www.ctpaidleave.org'],
+    ]),
+
+  law('Delaware', 'DE', 'strong', 'standard',
+    'Discrimination law starts at 4 employees, and paid medical leave began in 2026 at larger employers.',
+    [
+      ['State Discrimination Law', 'Covers employers with 4+ employees.'],
+      ['300 Days', 'File with the Department of Labor Office of Anti-Discrimination within 300 days of the discrimination or discovering it.'],
+      ['Delaware Paid Leave', 'Up to 6 weeks in 24 months for your own serious health condition, at 80% of wages up to a cap. Medical leave applies at employers with 25+ employees; those with 10 to 24 cover parental leave only.'],
     ],
-    keyDifferences: 'Low threshold plus a brand-new paid leave program.',
-    resources: [{ name: 'DE Human & Civil Rights', url: 'https://labor.delaware.gov/divisions/human-civil-rights/' }]
-  },
-  {
-    state: 'Florida',
-    abbr: 'FL',
-    rating: 'basic',
-    detail: 'full',
-    summary: 'Federal law only: no state FMLA equivalent, paid leave, or disability insurance.',
-    highlights: [
-      { label: 'FCRA', detail: 'Covers employers with 15+ employees and mirrors the ADA.' },
-      { label: 'No State FMLA', detail: 'No state family or medical leave law, so federal FMLA is the only option.' },
-      { label: 'No SDI', detail: 'No state disability insurance, so longer leave is usually unpaid.' },
+    'Lower threshold than the ADA, plus paid medical leave at larger employers.',
+    [
+      ['DE Office of Anti-Discrimination', 'https://industrialaffairs.delaware.gov/anti-discrimination'],
+      ['Delaware Paid Leave', 'https://labor.delaware.gov/delaware-paid-leave/'],
+    ]),
+
+  law('Florida', 'FL', 'basic', 'full',
+    'State law starts at 15 employees like the ADA, with a longer 365-day filing window.',
+    [
+      ['FCRA', 'The Florida Civil Rights Act covers employers with 15+ employees.'],
+      ['365 Days', 'File with the Florida Commission on Human Relations within 365 days. The federal EEOC deadline is shorter.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'No state FMLA, paid leave, or disability insurance.',
-    resources: [{ name: 'FCHR', url: 'https://fchr.state.fl.us' }]
-  },
-  {
-    state: 'Georgia',
-    abbr: 'GA',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'No state law protects private-sector workers — federal ADA and FMLA only.',
-    highlights: [
-      { label: 'No Private-Sector Law', detail: 'The Georgia Fair Employment Practices Act covers state government only, so private employers answer to federal law.' },
-      { label: 'No State Leave', detail: 'No state family, medical or paid leave program.' },
-      { label: 'EEOC', detail: 'File a federal charge with the EEOC, generally within 180 days.' },
+    'Longer time to file, but no added leave or disability pay.',
+    [['Florida Commission on Human Relations', 'https://fchr.myflorida.com']]),
+
+  law('Georgia', 'GA', 'basic', 'standard',
+    'A limited state disability law covers private employers with 15+ employees, with no agency to file with.',
+    [
+      ['Disability Employment Law', 'The Georgia Equal Employment for Persons with Disabilities Code covers employers with 15+ employees. Claims go to court, so ask a lawyer about the deadline right away.'],
+      ['State Employees', 'The separate Fair Employment Practices Act protects public employees only.'],
+      EEOC_180,
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'No state-level rights for private employees.',
-    resources: [{ name: 'EEOC', url: 'https://www.eeoc.gov' }]
-  },
-  {
-    state: 'Hawaii',
-    abbr: 'HI',
-    rating: 'strong',
-    detail: 'standard',
-    summary: 'Every employer is covered, and the state pays up to 26 weeks of temporary disability.',
-    highlights: [
-      { label: 'HRS 378', detail: 'Covers employers with 1+ employees and bans disability discrimination.' },
-      { label: 'TDI', detail: 'Temporary Disability Insurance replaces about 58% of wages for up to 26 weeks for your own illness.' },
-      { label: 'State FML', detail: 'Hawaii Family Leave adds 4 weeks of unpaid leave at employers with 100+ employees.' },
+    'Little beyond federal law. Most private employees file with the EEOC.'),
+
+  law('Hawaii', 'HI', 'strong', 'standard',
+    'Covers employers of every size and requires up to 26 weeks of partial disability pay.',
+    [
+      ['HRS 378', 'Covers employers with 1 or more employees and bans disability discrimination.'],
+      ['180 Days', 'File with the Hawaii Civil Rights Commission within 180 days.'],
+      ['TDI', 'Temporary Disability Insurance pays 58% of average weekly wages, up to a cap, from the eighth day of disability for up to 26 weeks.'],
+      ['Family Leave', 'Hawaii Family Leave covers caring for family at employers with 100+ employees. It does not cover your own illness.'],
     ],
-    keyDifferences: 'Universal coverage and 26 weeks of state-paid disability.',
-    resources: [{ name: 'Hawaii Civil Rights Commission', url: 'https://labor.hawaii.gov/hcrc' }]
-  },
-  {
-    state: 'Idaho',
-    abbr: 'ID',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State human rights law covers employers with 5+ employees, with one year to file.',
-    highlights: [
-      { label: 'Idaho Human Rights Act', detail: 'Covers employers with 5+ employees; disability is a protected class.' },
-      { label: '1 Year', detail: 'File with the Idaho Human Rights Commission within one year of the act.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability program.' },
+    'Covers small employers and requires disability pay.',
+    [
+      ['Hawaii Civil Rights Commission', 'https://labor.hawaii.gov/hcrc'],
+      ['Hawaii TDI', 'https://labor.hawaii.gov/dcd/home/about-tdi/'],
+    ]),
+
+  law('Idaho', 'ID', 'moderate', 'standard',
+    'State human rights law covers employers with 5+ employees, with one year to file.',
+    [
+      ['Idaho Human Rights Act', 'Covers employers with 5+ employees; disability is a protected class.'],
+      ['1 Year', 'File with the Idaho Human Rights Commission within one year. The federal EEOC deadline is shorter.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Lower threshold than the ADA and a one-year filing window.',
-    resources: [{ name: 'Idaho Human Rights Commission', url: 'https://humanrights.idaho.gov' }]
-  },
-  {
-    state: 'Illinois',
-    abbr: 'IL',
-    rating: 'moderate',
-    detail: 'full',
-    summary: 'Moderate: covers employers with even one employee and 40 hours of paid leave, but no disability pay.',
-    highlights: [
-      { label: 'IHRA', detail: 'Covers employers with 1+ employees and bans disability discrimination.' },
-      { label: '2 Years', detail: 'File with the Illinois Department of Human Rights within two years of the violation.' },
-      { label: 'Paid Leave 2024', detail: '40 hours of paid leave a year, usable for treatment and recovery.' },
-      { label: 'No SDI', detail: 'No state disability insurance for longer absences.' },
+    'Lower threshold than the ADA and a one-year filing window.',
+    [['Idaho Human Rights Commission', 'https://humanrights.idaho.gov']]),
+
+  law('Illinois', 'IL', 'moderate', 'full',
+    'Covers employers with even one employee, with two years to file and up to 40 hours of paid leave a year.',
+    [
+      ['IHRA', 'The Illinois Human Rights Act covers employers with 1 or more employees.'],
+      ['2 Years', 'File with the Illinois Department of Human Rights within two years. The federal EEOC deadline is shorter.'],
+      ['Paid Leave for All Workers', 'You earn 1 hour of paid leave for every 40 hours worked, up to 40 hours a year, for any reason. Some workers, and places with their own local law, are treated differently.'],
+      ['No Disability Pay', 'No state disability insurance or paid medical leave for longer absences.'],
     ],
-    keyDifferences: 'Paid leave is only 40 hours a year; no state disability insurance.',
-    resources: [{ name: 'IDHR', url: 'https://dhr.illinois.gov/' }]
-  },
-  {
-    state: 'Indiana',
-    abbr: 'IN',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State civil rights law covers employers with 6+ employees.',
-    highlights: [
-      { label: 'Indiana Civil Rights Law', detail: 'Covers employers with 6+ employees and bans disability discrimination.' },
-      { label: '180 Days', detail: 'File with the Indiana Civil Rights Commission within 180 days.' },
-      { label: 'No State Leave', detail: 'No state paid family or medical leave; federal FMLA applies at 50+ employees.' },
+    'Covers small employers and gives more time to file, but has no long-term paid leave.',
+    [['IL Department of Human Rights', 'https://dhr.illinois.gov/']]),
+
+  law('Indiana', 'IN', 'moderate', 'standard',
+    'The general civil rights law starts at 6 employees; the disability employment chapter starts at 15.',
+    [
+      ['Two Thresholds', 'The general Civil Rights Law covers employers with 6+ employees. The separate disability employment chapter, which includes accommodation rules, covers 15+. Ask the commission which applies to you.'],
+      ['180 Days', 'File with the Indiana Civil Rights Commission within 180 days.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Coverage from 6 employees, but no state leave or disability pay.',
-    resources: [{ name: 'Indiana Civil Rights Commission', url: 'https://www.in.gov/icrc' }]
-  },
-  {
-    state: 'Iowa',
-    abbr: 'IA',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State civil rights law covers employers with 4+ employees, with 300 days to file.',
-    highlights: [
-      { label: 'Iowa Civil Rights Act', detail: 'Covers employers with 4+ employees; cancer counts as a disability.' },
-      { label: '300 Days', detail: 'File with the Iowa Civil Rights Commission within 300 days.' },
-      { label: 'No State Leave', detail: 'No state paid leave program; federal FMLA applies at 50+ employees.' },
+    'Some protection at smaller employers, but no state leave or disability pay.',
+    [['Indiana Civil Rights Commission', 'https://www.in.gov/icrc/file-a-discrimination-complaint/']]),
+
+  law('Iowa', 'IA', 'moderate', 'standard',
+    'State civil rights law covers employers with 4+ employees, with 300 days to file.',
+    [
+      ['Iowa Civil Rights Act', "Covers employers with 4+ employees, not counting members of the employer's family."],
+      ['300 Days', 'File with the Iowa Office of Civil Rights within 300 days.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Lower threshold, but no state leave or disability benefits.',
-    resources: [{ name: 'Iowa Civil Rights Commission', url: 'https://civilrights.iowa.gov' }]
-  },
-  {
-    state: 'Kansas',
-    abbr: 'KS',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State act covers employers with 4+ employees; complaints go to the Kansas Human Rights Commission.',
-    highlights: [
-      { label: 'KSA 44-1001', detail: 'The Kansas Act Against Discrimination covers employers with 4+ employees.' },
-      { label: '6 Months', detail: 'Complaints must be filed within six months of the discrimination.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability insurance program.' },
+    'Lower threshold than the ADA, but no state leave or disability benefits.',
+    [['Iowa Office of Civil Rights', 'https://icrc.iowa.gov']]),
+
+  law('Kansas', 'KS', 'moderate', 'standard',
+    'State law covers employers with 4+ employees, with six months to file.',
+    [
+      ['KAAD', 'The Kansas Act Against Discrimination covers employers with 4+ employees.'],
+      ['6 Months', 'File with the Kansas Human Rights Commission within six months of the last discriminatory act.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Coverage from 4 employees, but no state leave or pay.',
-    resources: [{ name: 'Kansas Human Rights Commission', url: 'https://www.khrc.net' }]
-  },
-  {
-    state: 'Kentucky',
-    abbr: 'KY',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State civil rights act covers employers with 8+ employees, and paid leave can be bought privately.',
-    highlights: [
-      { label: 'KCRA', detail: 'The Kentucky Civil Rights Act covers employers with 8+ employees and bans disability discrimination.' },
-      { label: '180 Days', detail: 'File with the Kentucky Commission on Human Rights within 180 days.' },
-      { label: 'Voluntary Paid Leave', detail: 'Insurers may sell paid family and medical leave in Kentucky, but employers are not required to offer it.' },
+    'Lower threshold than the ADA, but a short filing window and no state leave.',
+    [['Kansas Human Rights Commission', 'http://www.khrc.net/complaint.html']]),
+
+  law('Kentucky', 'KY', 'basic', 'standard',
+    'For disability claims, state law starts at 15 employees, the same as the ADA.',
+    [
+      ['KCRA', 'The Kentucky Civil Rights Act covers most claims at employers with 8+ employees, but disability claims need 15+.'],
+      ['180 Days', 'File with the Kentucky Commission on Human Rights within 180 days.'],
+      ['Optional Paid Leave Insurance', 'Insurers may sell paid family leave insurance in Kentucky, but employers do not have to offer it.'],
     ],
-    keyDifferences: 'Lower threshold than the ADA; paid leave is optional for employers.',
-    resources: [{ name: 'KY Commission on Human Rights', url: 'https://kchr.ky.gov' }]
-  },
-  {
-    state: 'Louisiana',
-    abbr: 'LA',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'State law only covers employers with 20+ employees — less protection than the ADA.',
-    highlights: [
-      { label: 'LED', detail: 'The Louisiana Employment Discrimination Law covers employers with 20+ employees, so the federal ADA (15+) often reaches further.' },
-      { label: '180 Days', detail: 'File with the Louisiana Commission on Human Rights, generally within 180 days.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability program.' },
+    'Same threshold as the ADA for disability, and no required paid leave.',
+    [['KY Commission on Human Rights', 'https://kchr.ky.gov/Pages/File-a-Complaint.aspx']]),
+
+  law('Louisiana', 'LA', 'basic', 'standard',
+    'State law covers employers with 20+ employees, so the federal ADA often reaches further.',
+    [
+      ['State Employment Law', 'The Louisiana Employment Discrimination Law covers employers with 20+ employees. At 15 to 19 employees, rely on the ADA.'],
+      ['1 Year for Court', 'State court claims have a one-year limit, which can pause for up to six months during an agency investigation. Agency deadlines are shorter, so contact the commission or EEOC within 180 days.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Higher threshold than federal law, and no state leave.',
-    resources: [{ name: 'Louisiana Commission on Human Rights', url: 'https://gov.louisiana.gov' }]
-  },
-  {
-    state: 'Maine',
-    abbr: 'ME',
-    rating: 'strong',
-    detail: 'standard',
-    summary: 'Every employer is covered, and paid family and medical leave began paying benefits in 2026.',
-    highlights: [
-      { label: 'MHRA', detail: 'The Maine Human Rights Act covers employers with 1+ employees.' },
-      { label: 'ME PFML', detail: 'Benefits began in May 2026: up to 12 weeks a year for your own serious health condition, with job protection after 120 days.' },
-      { label: 'Earned Paid Leave', detail: 'Every employer must let you accrue paid leave you can use for illness or caregiving.' },
+    'Higher employer threshold than federal law, and no state leave.',
+    [['Louisiana Commission on Human Rights', 'https://gov.louisiana.gov/page/lchr']]),
+
+  law('Maine', 'ME', 'strong', 'standard',
+    'Covers employers of every size, and paid family and medical leave began in May 2026.',
+    [
+      ['MHRA', 'The Maine Human Rights Act covers employers with any number of employees.'],
+      ['300 Days', 'File with the Maine Human Rights Commission within 300 days.'],
+      ['Maine Paid Leave', 'Up to 12 weeks of paid leave a year, including medical leave. Your job is protected after 120 consecutive days with your employer.'],
+      ['Earned Paid Leave', 'Employers with more than 10 employees must let you earn up to 40 hours of paid leave a year for any reason.'],
     ],
-    keyDifferences: 'Universal coverage, new paid medical leave, and paid sick time.',
-    resources: [{ name: 'Maine Human Rights Commission', url: 'https://mainehumanrights.gov' }]
-  },
-  {
-    state: 'Maryland',
-    abbr: 'MD',
-    rating: 'strong',
-    detail: 'standard',
-    summary: 'State sick leave now; paid family and medical leave does not start until January 2028.',
-    highlights: [
-      { label: 'FAMLI', detail: "Not available yet. From January 2028, Maryland FAMLI will pay for up to 12 weeks a year for your own or a family member's serious health condition." },
-      { label: 'MCCR', detail: 'The Maryland Fair Employment Practices Act covers employers with 15+ employees and is enforced by the Commission on Civil Rights.' },
-      { label: 'Paid Sick Time', detail: 'The Healthy Working Families Act requires paid sick leave at every employer, usable for your own illness.' },
+    'Covers small employers and pays for medical leave.',
+    [
+      ['Maine Human Rights Commission', 'https://www.maine.gov/mhrc/file'],
+      ['Maine Paid Leave', 'https://www.maine.gov/paidleave/'],
+    ]),
+
+  law('Maryland', 'MD', 'moderate', 'standard',
+    'State law starts at 15 employees, with sick leave now and paid medical leave from January 2028.',
+    [
+      ['State Discrimination Law', 'Covers employers with 15+ employees for most claims. Harassment claims can reach smaller employers.'],
+      ['300 Days', 'File with the Maryland Commission on Civil Rights within 300 days, or within two years for harassment.'],
+      ['Sick and Safe Leave', 'Earned sick leave is paid at employers with 15+ employees and can be unpaid at smaller ones.'],
+      ['FAMLI: Not Yet Available', 'From January 2028, eligible workers can take up to 12 weeks of paid, job-protected leave a year.'],
     ],
-    keyDifferences: 'State sick leave rules now, with paid medical leave coming in January 2028.',
-    resources: [{ name: 'MD Commission on Civil Rights', url: 'https://mccr.maryland.gov' }]
-  },
-  {
-    state: 'Massachusetts',
-    abbr: 'MA',
-    rating: 'strong',
-    detail: 'full',
-    summary: 'One of the most generous paid leave programs, with a 6-employee threshold.',
-    highlights: [
-      { label: 'PFML', detail: 'Up to 20 weeks paid medical leave plus 12 weeks family leave, at 80% of wages.' },
-      { label: 'Chapter 151B', detail: 'Covers employers with 6+ employees; cancer is explicitly protected.' },
-      { label: 'MFLA', detail: '24 weeks of leave over 24 months — double the federal FMLA allowance.' },
+    'State sick leave now, with paid medical leave coming in January 2028.',
+    [
+      ['MD Commission on Civil Rights', 'https://mccr.maryland.gov'],
+      ['Maryland FAMLI', 'https://paidleave.maryland.gov'],
+    ]),
+
+  law('Massachusetts', 'MA', 'strong', 'full',
+    'Coverage from 6 employees and up to 20 weeks of paid, job-protected medical leave.',
+    [
+      ['Chapter 151B', 'Covers employers with 6+ employees and bans disability discrimination.'],
+      ['300 Days', 'File with the Massachusetts Commission Against Discrimination within 300 days of the last discriminatory act.'],
+      ['PFML', 'Up to 20 weeks of paid medical leave for your own serious health condition, and up to 26 weeks of medical and family leave combined in a year.'],
+      ['Earned Sick Time', 'Earned sick time is paid at employers with 11+ employees and can be unpaid at smaller ones.'],
     ],
-    keyDifferences: '20 weeks of paid medical leave, 24 weeks of job protection, 6-employee threshold.',
-    resources: [{ name: 'MA PFML', url: 'https://www.mass.gov/pfml' }]
-  },
-  {
-    state: 'Michigan',
-    abbr: 'MI',
-    rating: 'moderate',
-    detail: 'full',
-    summary: 'Moderate: 72 hours of paid sick time from 2025, but no family leave insurance.',
-    highlights: [
-      { label: 'ELCRA', detail: 'Bans disability discrimination, though cancer must limit a major life activity.' },
-      { label: 'ESTA 2025', detail: 'Up to 72 hours of paid sick time a year at employers with 10+ staff.' },
-      { label: 'No PFML', detail: 'No state paid family or medical leave for longer absences.' },
+    'Lower threshold than the ADA and one of the longer paid medical leave programs.',
+    [
+      ['MA Commission Against Discrimination', 'https://www.mass.gov/orgs/massachusetts-commission-against-discrimination'],
+      ['MA PFML', 'https://www.mass.gov/pfml'],
+    ]),
+
+  law('Michigan', 'MI', 'moderate', 'full',
+    'Covers employers with even one employee, but you must ask for accommodation in writing within 182 days.',
+    [
+      ['PWDCRA', 'The Persons with Disabilities Civil Rights Act covers employers with 1 or more employees.'],
+      ['182-Day Written Notice', 'To protect a state accommodation claim, tell your employer in writing within 182 days of when you knew, or should have known, you needed the accommodation.'],
+      ['180 Days', 'File with the Michigan Department of Civil Rights within 180 days of the discrimination.'],
+      ['Earned Sick Time', 'Up to 72 hours of paid sick time a year, or 40 hours at small businesses with 10 or fewer employees.'],
+      ['No Longer Paid Leave', 'No state paid medical leave or disability insurance for longer absences.'],
     ],
-    keyDifferences: 'Paid sick time from 2025; no state family or medical leave insurance.',
-    resources: [{ name: 'MDCR', url: 'https://www.michigan.gov/mdcr' }]
-  },
-  {
-    state: 'Minnesota',
-    abbr: 'MN',
-    rating: 'strong',
-    detail: 'standard',
-    summary: 'Every employer is covered, with paid family and medical leave and earned sick time from 2026.',
-    highlights: [
-      { label: 'MHRA', detail: 'The Minnesota Human Rights Act covers employers with 1+ employees.' },
-      { label: 'MN PFML', detail: 'From January 2026: up to 12 weeks of medical leave plus 12 weeks of family leave a year, capped at 20 combined.' },
-      { label: 'Earned Sick and Safe Time', detail: 'Every employer must provide paid sick time that can be used for your own illness.' },
+    'Covers small employers, with a written-notice rule that federal law does not have.',
+    [['MI Department of Civil Rights', 'https://www.michigan.gov/mdcr']]),
+
+  law('Minnesota', 'MN', 'strong', 'standard',
+    'Discrimination law covers every employer, and paid family and medical leave began in January 2026.',
+    [
+      ['MHRA', 'Covers employers with 1 or more employees. The duty to provide reasonable accommodation starts at 15.'],
+      ['1 Year', 'File with the Department of Human Rights within one year.'],
+      ['File Separately With EEOC', 'Since October 1, 2025, a state filing does not protect your federal rights. File your own charge with the EEOC by its earlier deadline.'],
+      ['Minnesota Paid Leave', 'Up to 12 weeks of medical leave and 12 weeks of family leave, with a 20-week combined limit a year. It pays up to 90% of wages.'],
+      ['Earned Sick and Safe Time', 'Employees also earn paid sick time for their own illness.'],
     ],
-    keyDifferences: 'Universal coverage plus the most generous paid leave package in the country.',
-    resources: [{ name: 'MN Department of Human Rights', url: 'https://mn.gov/mdhr' }]
-  },
-  {
-    state: 'Mississippi',
-    abbr: 'MS',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'No state anti-discrimination law for private employers — federal law only.',
-    highlights: [
-      { label: 'No State FEP Law', detail: 'Mississippi has no fair-employment statute covering private employers.' },
-      { label: 'EEOC', detail: 'File a federal charge with the EEOC, generally within 180 days.' },
-      { label: 'No State Leave', detail: 'No state family, medical or paid leave program.' },
+    'Broader discrimination coverage and paid medical leave, but separate state and federal filings.',
+    [
+      ['MN Department of Human Rights', 'https://mn.gov/mdhr'],
+      ['Minnesota Paid Leave', 'https://pl.mn.gov'],
+    ]),
+
+  law('Mississippi', 'MS', 'basic', 'standard',
+    'No general state disability discrimination law for private employers, so federal rules apply.',
+    [
+      ['No State Agency', 'Mississippi has no state agency handling private-sector disability discrimination claims.'],
+      EEOC_180,
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Nothing beyond federal law at the state level.',
-    resources: [{ name: 'EEOC', url: 'https://www.eeoc.gov' }]
-  },
-  {
-    state: 'Missouri',
-    abbr: 'MO',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State human rights act covers employers with 6+ employees; the paid sick leave law was repealed.',
-    highlights: [
-      { label: 'MHRA', detail: 'The Missouri Human Rights Act covers employers with 6+ employees.' },
-      { label: '180 Days', detail: 'File with the Missouri Commission on Human Rights within 180 days.' },
-      { label: 'No Paid Sick Leave', detail: 'The voter-approved paid sick leave law was repealed on August 28, 2025, so employers no longer have to provide it.' },
+    'Nothing beyond federal law for most private employees.'),
+
+  law('Missouri', 'MO', 'moderate', 'standard',
+    'State human rights law covers employers with 6+ employees; the paid sick leave law was repealed.',
+    [
+      ['MHRA', 'The Missouri Human Rights Act covers employers with 6+ employees.'],
+      ['180 Days', 'File with the Missouri Commission on Human Rights within 180 days.'],
+      ['No Required Sick Leave', 'The voter-approved paid sick leave law was repealed on August 28, 2025, so employers no longer have to provide it.'],
     ],
-    keyDifferences: 'Lower threshold than the ADA, but no state-required paid sick leave.',
-    resources: [{ name: 'MO Commission on Human Rights', url: 'https://labor.mo.gov/mchr' }]
-  },
-  {
-    state: 'Montana',
-    abbr: 'MT',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'Every employer is covered by the state Human Rights Act.',
-    highlights: [
-      { label: 'MHRA', detail: 'Covers employers with 1+ employees and bans disability discrimination.' },
-      { label: '180 Days', detail: 'File with the Montana Human Rights Bureau within 180 days.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability program; federal FMLA applies at 50+ employees.' },
+    'Lower threshold than the ADA, but no required paid sick or medical leave.',
+    [['MO Commission on Human Rights', 'https://labor.mo.gov/mohumanrights']]),
+
+  law('Montana', 'MT', 'moderate', 'standard',
+    'Covers employers of every size, with 180 days to file.',
+    [
+      ['Montana Human Rights Act', 'Covers employers with 1 or more employees and bans disability discrimination.'],
+      ['180 Days', 'File with the Montana Human Rights Bureau within 180 days.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Every employer covered for discrimination, but no leave benefits.',
-    resources: [{ name: 'Montana Human Rights Bureau', url: 'https://erd.dli.mt.gov/human-rights' }]
-  },
-  {
-    state: 'Nebraska',
-    abbr: 'NE',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'State law uses the same 15-employee threshold as the ADA.',
-    highlights: [
-      { label: 'FEPA', detail: 'The Nebraska Fair Employment Practice Act covers employers with 15+ employees.' },
-      { label: 'NEOC', detail: 'File with the Nebraska Equal Opportunity Commission within 300 days.' },
-      { label: 'No State Leave', detail: 'No state family or medical leave program.' },
+    'Covers small employers, but adds no leave benefits.',
+    [['Montana Human Rights Bureau', 'https://erd.dli.mt.gov/human-rights/filing-a-complaint/']]),
+
+  law('Nebraska', 'NE', 'moderate', 'standard',
+    'State law starts at 15 employees like the ADA, plus paid sick time at employers with 11+.',
+    [
+      ['FEPA', 'The Nebraska Fair Employment Practice Act covers employers with 15+ employees.'],
+      ['300 Days', 'File with the Nebraska Equal Opportunity Commission within 300 days.'],
+      ['Paid Sick Time', 'Since October 1, 2025, eligible employees at employers with 11+ employees earn paid sick time for their own or family health needs.'],
+      ['No Longer Paid Leave', 'No state paid medical leave or disability insurance for longer absences.'],
     ],
-    keyDifferences: 'Same threshold as federal law, and no state leave.',
-    resources: [{ name: 'Nebraska Equal Opportunity Commission', url: 'https://neoc.nebraska.gov' }]
-  },
-  {
-    state: 'Nevada',
-    abbr: 'NV',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State law matches the ADA threshold, with paid leave at employers of 50 or more.',
-    highlights: [
-      { label: 'NRS 613', detail: 'Covers employers with 15+ employees, the same as the ADA.' },
-      { label: 'Leave Law', detail: "Employers with 50+ staff must give up to 160 hours of paid leave a year for your own or a family member's serious health condition." },
-      { label: '300 Days', detail: 'File with the Nevada Equal Rights Commission within 300 days.' },
+    'Same threshold as federal law, plus paid sick time.',
+    [['Nebraska Equal Opportunity Commission', 'https://neoc.nebraska.gov/complaint-process']]),
+
+  law('Nevada', 'NV', 'moderate', 'standard',
+    'State law starts at 15 employees like the ADA, with about 40 hours of paid leave a year at larger employers.',
+    [
+      ['NRS 613', 'Covers employers with 15+ employees.'],
+      ['300 Days', 'File with the Nevada Equal Rights Commission within 300 days.'],
+      ['Paid Leave', 'Private employers with 50+ employees must let you earn paid leave: about 40 hours a year for a full-time worker.'],
+      ['No Longer Paid Leave', 'A bill to require paid family leave at private employers was vetoed in June 2025.'],
     ],
-    keyDifferences: 'No lower threshold, but a state paid leave law at larger employers.',
-    resources: [{ name: 'Nevada Equal Rights Commission', url: 'https://detr.nv.gov/NERC' }]
-  },
-  {
-    state: 'New Hampshire',
-    abbr: 'NH',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State law covers employers with 6+ employees, and a voluntary paid leave plan exists.',
-    highlights: [
-      { label: 'NH Law Against Discrimination', detail: 'Covers employers with 6+ employees.' },
-      { label: '180 Days', detail: 'File with the New Hampshire Commission for Human Rights within 180 days.' },
-      { label: 'Voluntary Paid Leave', detail: 'New Hampshire runs a voluntary paid family and medical leave insurance program that employers and individuals can buy into.' },
+    'Same threshold as federal law, plus some paid leave at larger employers.',
+    [['Nevada Equal Rights Commission', 'https://detr.nv.gov/Page/Nevada_Equal_Rights_Commission_(NERC)']]),
+
+  law('New Hampshire', 'NH', 'moderate', 'standard',
+    'State law covers employers with 6+ employees, and paid leave insurance is voluntary.',
+    [
+      ['Law Against Discrimination', 'Covers employers with 6+ employees.'],
+      ['180 Days', 'File with the New Hampshire Commission for Human Rights within 180 days.'],
+      ['Voluntary Paid Leave', 'A voluntary insurance plan replaces 60% of wages, up to a cap. You are covered only if your employer or you signed up.'],
     ],
-    keyDifferences: 'Lower threshold than the ADA; paid leave is opt-in, not required.',
-    resources: [{ name: 'NH Commission for Human Rights', url: 'https://www.nh.gov/hrc' }]
-  },
-  {
-    state: 'New Jersey',
-    abbr: 'NJ',
-    rating: 'strong',
-    detail: 'full',
-    summary: 'Paid temporary disability for up to 26 weeks, and discrimination law covering every employer.',
-    highlights: [
-      { label: 'TDI', detail: 'Up to 26 weeks of wage replacement (up to 85%) for your own illness.' },
-      { label: 'NJFLA', detail: 'Covers employers with 30+ employees; 12 weeks, separate from FMLA.' },
-      { label: 'LAD', detail: 'Applies to employers with 1+ employees — near-universal coverage.' },
+    'Lower threshold than the ADA; paid leave is optional.',
+    [
+      ['NH Commission for Human Rights', 'https://www.humanrights.nh.gov'],
+      ['NH Paid Leave', 'https://www.paidfamilymedicalleave.nh.gov/'],
+    ]),
+
+  law('New Jersey', 'NJ', 'strong', 'full',
+    'Discrimination law covers employers of every size, with up to 26 weeks of temporary disability pay.',
+    [
+      ['LAD', 'The Law Against Discrimination has no minimum employer size.'],
+      ['180 Days or 2 Years', 'File with the Division on Civil Rights within 180 days, or sue in Superior Court within two years.'],
+      ['TDI', 'Temporary Disability Insurance pays part of your wages for up to 26 weeks for your own illness.'],
+      ['Family Leave Act', 'Since July 17, 2026, covers employers with 15+ employees, down from 30. It protects leave to care for family, not leave for your own illness.'],
     ],
-    keyDifferences: 'Paid disability leave, and every employer covered for discrimination.',
-    resources: [{ name: 'NJ DOL', url: 'https://www.nj.gov/labor' }]
-  },
-  {
-    state: 'New Mexico',
-    abbr: 'NM',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State human rights act covers employers with 4+ employees, plus paid sick leave for everyone.',
-    highlights: [
-      { label: 'NMHRA', detail: 'The New Mexico Human Rights Act covers employers with 4+ employees.' },
-      { label: 'Healthy Workplaces Act', detail: 'Every employer must provide paid sick leave usable for your own illness or recovery.' },
-      { label: '300 Days', detail: 'File with the Human Rights Bureau within 300 days.' },
+    'Covers small employers and pays disability benefits.',
+    [
+      ['NJ Division on Civil Rights', 'https://www.njoag.gov/about/divisions-and-offices/division-on-civil-rights-home/'],
+      ['NJ Leave Benefits and Job Protection', 'https://www.nj.gov/labor/myleavebenefits/worker/job-protection-information/more-protections.shtml'],
+    ]),
+
+  law('New Mexico', 'NM', 'moderate', 'standard',
+    'State law covers employers with 4+ employees, plus paid sick leave at all private employers.',
+    [
+      ['NMHRA', 'The New Mexico Human Rights Act covers employers with 4+ employees.'],
+      ['300 Days', 'File with the Human Rights Bureau within 300 days.'],
+      ['Healthy Workplaces Act', 'Private employers of every size must provide earned sick leave, up to 64 hours a year.'],
+      ['No Longer Paid Leave', 'No state paid medical leave or disability insurance for longer absences.'],
     ],
-    keyDifferences: 'Coverage from 4 employees plus universal paid sick time.',
-    resources: [{ name: 'NM Human Rights Bureau', url: 'https://www.dws.state.nm.us/Human-Rights' }]
-  },
-  {
-    state: 'New York',
-    abbr: 'NY',
-    rating: 'strong',
-    detail: 'full',
-    summary: 'No minimum headcount: statewide disability and paid family leave, strongest in NYC.',
-    highlights: [
-      { label: 'NYSHRL', detail: 'Covers every employer in the state, regardless of size; cancer is a disability needing accommodation.' },
-      { label: 'NYCHRL', detail: 'NYC workers: a broader definition of disability and stronger remedies than the state law.' },
-      { label: 'NY PFL', detail: '12 weeks at 67% of average weekly wage for caregiving or bonding — not your own illness.' },
-      { label: 'DBL', detail: 'Disability Benefits Law pays short-term benefits up to 26 weeks for the off-the-job illness.' },
+    'Lower threshold than the ADA, plus paid sick leave.',
+    [['NM Human Rights Bureau', 'https://www.dws.nm.gov/Filing-a-Charge-of-Discrimination']]),
+
+  law('New York', 'NY', 'strong', 'full',
+    'Covers employers of every size, with three years to file and modest disability pay.',
+    [
+      ['NYSHRL', 'The State Human Rights Law covers every employer, regardless of size.'],
+      ['3 Years', 'File with the State Division of Human Rights within three years, for discrimination on or after February 15, 2024. The federal EEOC deadline is much shorter.'],
+      ['Disability Benefits', 'Pays 50% of average weekly wages, up to only $170 a week, for up to 26 weeks for your own off-the-job illness.'],
+      ['Paid Family Leave', 'Covers caring for family or bonding with a child, not your own illness.'],
+      ['New York City', 'Workers in the city may have added rights under the separate NYC Human Rights Law.'],
     ],
-    keyDifferences: 'No minimum headcount, state disability benefits, and the broadest cover in NYC.',
-    resources: [{ name: 'NYSDHR', url: 'https://dhr.ny.gov' }]
-  },
-  {
-    state: 'North Carolina',
-    abbr: 'NC',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'No state enforcement agency for private employers — federal ADA and FMLA only.',
-    highlights: [
-      { label: 'EEPA', detail: 'The state Equal Employment Practices Act states a policy against discrimination but creates no enforcement agency for private employers.' },
-      { label: 'EEOC', detail: 'File with the EEOC, generally within 180 days; state employees use the Office of Administrative Hearings.' },
-      { label: 'No State Leave', detail: 'No state paid family or medical leave program.' },
+    'Covers small employers and gives more time to file, but disability pay is low.',
+    [
+      ['NY Division of Human Rights', 'https://dhr.ny.gov'],
+      ['NY Disability Benefits', 'https://www.wcb.ny.gov/content/main/DisabilityBenefits/employee-disability-benefits.jsp'],
+    ]),
+
+  law('North Carolina', 'NC', 'basic', 'standard',
+    'No state agency for private-sector disability claims, so most people file with the EEOC.',
+    [
+      ['State Policy Only', 'State law declares a policy against employment discrimination but sets up no agency to handle private-sector claims.'],
+      EEOC_180,
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'No practical state route for private-sector claims.',
-    resources: [{ name: 'EEOC', url: 'https://www.eeoc.gov' }]
-  },
-  {
-    state: 'North Dakota',
-    abbr: 'ND',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'State human rights act uses the same 15-employee threshold as the ADA.',
-    highlights: [
-      { label: 'ND Human Rights Act', detail: 'Covers employers with 15+ employees.' },
-      { label: 'Where to File', detail: 'File with the Department of Labor and Human Rights, and ask them to confirm your deadline.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability program.' },
+    'Little practical protection beyond federal law for private employees.'),
+
+  law('North Dakota', 'ND', 'moderate', 'standard',
+    'State human rights law covers employers with even one employee, with 300 days to file.',
+    [
+      ['ND Human Rights Act', 'Covers employers with 1 or more employees for more than one quarter of the year.'],
+      ['300 Days', 'File with the Department of Labor and Human Rights within 300 days of the last date of harm.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Same threshold as federal law, and no state leave.',
-    resources: [{ name: 'ND Labor and Human Rights', url: 'https://www.nd.gov/labor' }]
-  },
-  {
-    state: 'Ohio',
-    abbr: 'OH',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State civil rights act covers employers with 4+ employees.',
-    highlights: [
-      { label: 'ORC 4112', detail: 'The Ohio Civil Rights Act covers employers with 4+ employees.' },
-      { label: '2 Years', detail: 'File an employment charge with the Ohio Civil Rights Commission within two years.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability program.' },
+    'Covers small employers the ADA does not reach, but adds no leave.',
+    [['ND Labor and Human Rights', 'https://www.nd.gov/labor/human-rights/employment-discrimination']]),
+
+  law('Ohio', 'OH', 'moderate', 'standard',
+    'State civil rights law covers employers with 4+ employees, with two years to file.',
+    [
+      ['ORC 4112', 'Covers employers with 4+ employees.'],
+      ['2 Years', 'File an employment charge with the Ohio Civil Rights Commission within two years. The federal EEOC deadline is shorter.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Coverage from 4 employees, but no state leave benefits.',
-    resources: [{ name: 'Ohio Civil Rights Commission', url: 'https://civ.ohio.gov' }]
-  },
-  {
-    state: 'Oklahoma',
-    abbr: 'OK',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'State anti-discrimination act uses the 15-employee ADA threshold.',
-    highlights: [
-      { label: 'OADA', detail: 'The Oklahoma Anti-Discrimination Act covers employers with 15+ employees.' },
-      { label: 'AG Enforcement', detail: "Complaints go to the Attorney General's Office of Civil Rights Enforcement, generally within 180 days." },
-      { label: 'No State Leave', detail: 'No state paid family or medical leave program.' },
+    'Lower threshold and more time to file, but no state leave benefits.',
+    [['Ohio Civil Rights Commission', 'https://civ.ohio.gov']]),
+
+  law('Oklahoma', 'OK', 'moderate', 'standard',
+    'State law can cover employers smaller than the ADA does, with 180 days to file.',
+    [
+      ['OADA', 'The Oklahoma Anti-Discrimination Act reaches employers with 1 or more employees. Confirm coverage with the state office.'],
+      ['180 Days', "File with the Attorney General's Office of Civil Rights Enforcement or the EEOC within 180 days."],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Same threshold as federal law, and no state leave.',
-    resources: [{ name: 'OK Civil Rights Enforcement', url: 'https://oklahoma.gov/oag' }]
-  },
-  {
-    state: 'Oregon',
-    abbr: 'OR',
-    rating: 'strong',
-    detail: 'full',
-    summary: 'Paid Leave Oregon, plus anti-discrimination law covering every employer.',
-    highlights: [
-      { label: 'Paid Leave Oregon', detail: 'Up to 12 weeks paid (14 for pregnancy), replacing 60–100% of wages.' },
-      { label: 'ORS 659A', detail: 'Covers employers with 1+ employees; cancer is a protected disability.' },
-      { label: 'OFLA', detail: 'Covers employers with 10+ employees and stacks on top of FMLA.' },
+    'Covers small employers, but adds no leave benefits.',
+    [['OK Civil Rights Enforcement', 'https://oklahoma.gov/oag/about/divisions/civil-rights-enforcement/faqs.html']]),
+
+  law('Oregon', 'OR', 'strong', 'full',
+    'Disability law starts at 6 employees, with five years to file and paid medical leave.',
+    [
+      ['ORS 659A', 'Disability discrimination and accommodation rules cover employers with 6+ employees.'],
+      ['5 Years', 'File a disability employment complaint with BOLI within five years. The federal EEOC deadline is much shorter.'],
+      ['Paid Leave Oregon', 'Up to 12 weeks of paid leave a year, including for your own serious health condition, with up to 2 more for pregnancy-related needs.'],
+      ['OFLA', 'Covers employers with 25+ employees for sick child, bereavement and pregnancy disability leave. It no longer covers most leave for your own illness.'],
     ],
-    keyDifferences: 'Paid leave since 2023, and every employer covered for discrimination.',
-    resources: [{ name: 'OR Paid Leave', url: 'https://paidleave.oregon.gov' }]
-  },
-  {
-    state: 'Pennsylvania',
-    abbr: 'PA',
-    rating: 'basic',
-    detail: 'full',
-    summary: 'Federal law statewide, though Philadelphia and Pittsburgh require paid sick leave.',
-    highlights: [
-      { label: 'PHRA', detail: 'Covers employers with 4+ employees and bans disability discrimination.' },
-      { label: 'No State Paid Leave', detail: 'No state paid family or medical leave; federal FMLA only.' },
-      { label: 'Local Ordinances', detail: 'Philadelphia and Pittsburgh require paid sick leave at larger employers.' },
+    'Lower threshold than the ADA, a long filing window, and paid medical leave.',
+    [
+      ['OR Bureau of Labor and Industries', 'https://www.oregon.gov/boli/civil-rights'],
+      ['Paid Leave Oregon', 'https://paidleave.oregon.gov'],
+    ]),
+
+  law('Pennsylvania', 'PA', 'moderate', 'full',
+    'State law covers employers with 4+ employees, but there is no statewide paid leave.',
+    [
+      ['PHRA', 'The Pennsylvania Human Relations Act covers employers with 4+ employees and bans disability discrimination.'],
+      ['180 Days', 'File with the Pennsylvania Human Relations Commission within 180 days.'],
+      ['Local Sick Leave', 'Philadelphia, Pittsburgh and Allegheny County have their own paid sick leave laws, with rules that depend on employer size.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'A 4-employee threshold, but no state paid leave outside two cities.',
-    resources: [{ name: 'PHRC', url: 'https://www.phrc.pa.gov' }]
-  },
-  {
-    state: 'Rhode Island',
-    abbr: 'RI',
-    rating: 'strong',
-    detail: 'standard',
-    summary: 'Discrimination law starts at 4 employees, with state disability and paid family leave.',
-    highlights: [
-      { label: 'FEPA', detail: 'The Rhode Island Fair Employment Practices Act covers employers with 4+ employees.' },
-      { label: 'TDI', detail: 'Temporary Disability Insurance pays up to 26 weeks for your own illness.' },
-      { label: 'RI PFML', detail: 'Paid family leave adds weeks for bonding and family care, on top of temporary disability.' },
+    'Lower threshold than the ADA, but paid sick leave only in some places.',
+    [['PA Human Relations Commission', 'https://www.pa.gov/services/phrc/file-an-employment-discrimination-complaint']]),
+
+  law('Rhode Island', 'RI', 'strong', 'standard',
+    'Discrimination law starts at 4 employees, with state disability pay and caregiver leave.',
+    [
+      ['FEPA', 'The Fair Employment Practices Act covers employers with 4+ employees.'],
+      ['1 Year', 'File with the Commission for Human Rights within one year. The federal EEOC deadline is shorter.'],
+      ['TDI', 'Temporary Disability Insurance pays part of your wages, usually for up to 30 weeks, for your own illness. The rate is about 60% of wages for claims starting in 2026 and about 70% from January 1, 2027, up to a cap.'],
+      ['Caregiver Insurance', 'Pays up to 8 weeks to care for a seriously ill loved one or bond with a child. Those weeks reduce your TDI weeks.'],
     ],
-    keyDifferences: 'Low threshold, 26 weeks of disability pay, and paid family leave.',
-    resources: [{ name: 'RI Commission for Human Rights', url: 'https://richr.ri.gov' }]
-  },
-  {
-    state: 'South Carolina',
-    abbr: 'SC',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'State human affairs law uses the 15-employee threshold, with no state leave program.',
-    highlights: [
-      { label: 'SCHAL', detail: 'The South Carolina Human Affairs Law covers employers with 15+ employees.' },
-      { label: '180 Days', detail: 'File with the South Carolina Human Affairs Commission within 180 days. Between 180 and 300 days, the complaint is transferred to the EEOC.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability program.' },
+    'Lower threshold than the ADA, and disability pay that rises in 2027.',
+    [
+      ['RI Commission for Human Rights', 'https://richr.ri.gov'],
+      ['RI TDI and Caregiver Insurance', 'https://dlt.ri.gov/individuals/temporary-disability-caregiver-insurance'],
+    ]),
+
+  law('South Carolina', 'SC', 'basic', 'standard',
+    'State law starts at 15 employees like the ADA, with 180 days to file.',
+    [
+      ['Human Affairs Law', 'Covers employers with 15+ employees.'],
+      ['180 Days', 'File with the South Carolina Human Affairs Commission within 180 days. Between 180 and 300 days, the complaint is transferred to the EEOC.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Same threshold as federal law, and no state leave.',
-    resources: [{ name: 'SC Human Affairs Commission', url: 'https://schac.sc.gov' }]
-  },
-  {
-    state: 'South Dakota',
-    abbr: 'SD',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'State human relations act uses the 15-employee threshold.',
-    highlights: [
-      { label: 'SD Human Relations Act', detail: 'Covers employers with 15+ employees.' },
-      { label: '180 Days', detail: 'File with the Division of Human Rights within 180 days.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability program.' },
+    'Same threshold as federal law, and no state leave.',
+    [['SC Human Affairs Commission', 'https://schac.sc.gov/employment-discrimination/how-file-employment-complaints']]),
+
+  law('South Dakota', 'SD', 'moderate', 'standard',
+    'State law covers employers of every size, with 180 days to file.',
+    [
+      ['Human Relations Act', 'Covers anyone in the state who employs any employee.'],
+      ['180 Days', 'File with the Division of Human Rights within 180 days. Between 180 and 300 days, the charge is transferred to the EEOC.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Same threshold as federal law, and no state leave.',
-    resources: [{ name: 'SD Division of Human Rights', url: 'https://dlr.sd.gov/human_rights' }]
-  },
-  {
-    state: 'Tennessee',
-    abbr: 'TN',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State human rights act covers employers with 8+ employees.',
-    highlights: [
-      { label: 'THRA', detail: 'The Tennessee Human Rights Act covers employers with 8+ employees.' },
-      { label: '180 Days', detail: 'File with the Civil Rights Enforcement Division of the Attorney General, which replaced the Human Rights Commission in July 2025. Aim to file within 180 days and confirm the deadline with them.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability program; paid leave exists only for state employees.' },
+    'Covers small employers the ADA does not reach, but adds no leave.',
+    [['SD Division of Human Rights', 'https://dlr.sd.gov/human_rights']]),
+
+  law('Tennessee', 'TN', 'moderate', 'standard',
+    'State disability law covers employers with 8+ employees, with 180 days to file.',
+    [
+      ['Tennessee Disability Act', 'Covers employers with 8+ employees and bans disability discrimination in hiring, firing and other terms of employment.'],
+      ['180 Days', "File with the Attorney General's Civil Rights Enforcement Division within 180 days. It replaced the Human Rights Commission in July 2025."],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Lower threshold than the ADA, but no state leave benefits.',
-    resources: [{ name: 'TN Civil Rights Enforcement Division', url: 'https://www.tn.gov/attorneygeneral/cred.html' }]
-  },
-  {
-    state: 'Texas',
-    abbr: 'TX',
-    rating: 'basic',
-    detail: 'full',
-    summary: 'Federal law only: no state leave or disability program.',
-    highlights: [
-      { label: 'TCHRA', detail: 'Mirrors the ADA and starts at 15+ employees.' },
-      { label: 'No State Leave', detail: 'No state paid leave; federal FMLA gives 12 unpaid weeks.' },
-      { label: 'TWC', detail: 'The Workforce Commission handles discrimination complaints as an EEOC alternative.' },
+    'Lower threshold than the ADA, but no state leave benefits.',
+    [['TN Civil Rights Enforcement Division', 'https://www.tn.gov/attorneygeneral/cred.html']]),
+
+  law('Texas', 'TX', 'basic', 'full',
+    'State law starts at 15 employees like the ADA, with a strict 180-day deadline.',
+    [
+      ['Chapter 21', 'The Texas Labor Code covers employers with 15+ employees for disability discrimination.'],
+      ['180 Days', 'File with the Texas Workforce Commission Civil Rights Division within 180 days.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'No state leave or disability pay; employers under 15 have no state cover.',
-    resources: [{ name: 'TWC Civil Rights', url: 'https://www.twc.texas.gov/civilrights' }]
-  },
-  {
-    state: 'Utah',
-    abbr: 'UT',
-    rating: 'basic',
-    detail: 'standard',
-    summary: 'State law mirrors the ADA at 15+ employees.',
-    highlights: [
-      { label: 'Utah Antidiscrimination Act', detail: 'Covers employers with 15+ employees.' },
-      { label: '180 Days', detail: 'File with the Labor Commission within 180 days.' },
-      { label: 'No State Leave', detail: 'No state paid family or medical leave program.' },
+    'Same threshold as federal law, a short state deadline, and no added leave.',
+    [['TWC Civil Rights', 'https://www.twc.texas.gov/programs/civil-rights/employment-discrimination']]),
+
+  law('Utah', 'UT', 'basic', 'standard',
+    'State law starts at 15 employees like the ADA, with 180 days to file.',
+    [
+      ['Utah Antidiscrimination Act', 'Covers employers with 15+ employees.'],
+      ['180 Days', 'File with the Antidiscrimination and Labor Division within 180 days.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Same threshold as federal law, and no state leave.',
-    resources: [{ name: 'Utah Antidiscrimination & Labor', url: 'https://laborcommission.utah.gov' }]
-  },
-  {
-    state: 'Vermont',
-    abbr: 'VT',
-    rating: 'strong',
-    detail: 'standard',
-    summary: 'Every employer is covered by the state Fair Employment Practices Act.',
-    highlights: [
-      { label: 'FEPA', detail: 'Covers employers with 1+ employees and bans disability discrimination.' },
-      { label: 'Parental & Family Leave', detail: 'Unpaid parental and family leave applies at employers with 15+ staff.' },
-      { label: 'No State Leave Pay', detail: 'No paid family or medical leave program yet, so longer absences are usually unpaid.' },
+    'Same threshold as federal law, and no state leave.',
+    [['Utah Antidiscrimination and Labor', 'https://laborcommission.utah.gov/divisions/utah-antidiscrimination-and-labor-uald/employment-discrimination/']]),
+
+  law('Vermont', 'VT', 'strong', 'standard',
+    'Covers employers of every size, with unpaid job-protected leave at employers with 15+ employees.',
+    [
+      ['FEPA', 'The Fair Employment Practices Act covers employers with 1 or more employees.'],
+      ['300 Days', "Private employees file with the Attorney General's Civil Rights Unit, generally within 300 days. State employees file with the Human Rights Commission."],
+      ['Family and Medical Leave', 'Up to 12 weeks of unpaid leave a year for your own serious health condition, at employers with 15+ employees who average 30 or more hours a week.'],
+      ['Earned Sick Time', 'Employees earn 1 hour of paid sick time for every 52 hours worked, with some exceptions.'],
     ],
-    keyDifferences: 'Universal coverage for discrimination, but no paid leave.',
-    resources: [{ name: 'Vermont Human Rights Commission', url: 'https://hrc.vermont.gov' }]
-  },
-  {
-    state: 'Virginia',
-    abbr: 'VA',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'Coverage widens to employers with 5+ employees from July 2026, with a two-year filing window.',
-    highlights: [
-      { label: 'VHRA', detail: 'From July 1, 2026, the Virginia Human Rights Act covers employers with 5+ employees, down from 15.' },
-      { label: '2-Year Window', detail: 'You can file with the Office of Civil Rights at the Virginia Attorney General up to two years after the discrimination.' },
-      { label: 'No Paid Leave', detail: 'Virginia has no paid family or medical leave program; federal FMLA applies at 50+ employees.' },
+    'Covers small employers for both discrimination and medical leave.',
+    [['VT Attorney General Civil Rights Unit', 'https://ago.vermont.gov/attorney-generals-office-divisions-and-units/civil-rights']]),
+
+  law('Virginia', 'VA', 'moderate', 'standard',
+    'Since July 2026, covers smaller employers with two years to file. Paid medical leave starts in December 2028.',
+    [
+      ['VHRA', 'Since July 1, 2026, covers employers with 5+ employees, down from 15. The disability accommodation section applies at more than 5.'],
+      ['2 Years', "File with the Attorney General's Office of Civil Rights within two years. This was 300 days before July 1, 2026, and the federal EEOC deadline is shorter."],
+      ['Paid Leave: Not Yet Available', 'From December 1, 2028, a new state program will pay up to 12 weeks a year at 80% of average weekly wages, up to a cap.'],
     ],
-    keyDifferences: 'New 5-employee threshold and a long filing window, but no paid leave.',
-    resources: [{ name: 'Virginia Office of Civil Rights', url: 'https://www.oag.state.va.us/citizen-resources/civil-rights' }]
-  },
-  {
-    state: 'Washington',
-    abbr: 'WA',
-    rating: 'strong',
-    detail: 'full',
-    summary: '8-employee threshold and a state paid leave program for your own illness.',
-    highlights: [
-      { label: 'WLAD', detail: 'Covers employers with 8+ employees; cancer counts as a disability.' },
-      { label: 'PFML', detail: 'Up to 12 weeks paid (18 for pregnancy), replacing up to 90% of low wages.' },
-      { label: 'WFLA', detail: 'Mirrors FMLA but applies from 8 employees instead of 50.' },
+    'Lower threshold and more time to file, with paid medical leave on the way.',
+    [['Virginia Office of Civil Rights', 'https://www.oag.state.va.us/citizen-resources/civil-rights']]),
+
+  law('Washington', 'WA', 'strong', 'full',
+    'Discrimination law starts at 8 employees, with paid medical leave but only six months to file.',
+    [
+      ['WLAD', 'The Washington Law Against Discrimination covers employers with 8+ employees.'],
+      ['6 Months', 'File with the State Human Rights Commission within six months.'],
+      ['Paid Leave', 'Up to 12 weeks for your own serious health condition, 16 weeks when combined with family leave, or 18 with pregnancy or birth complications.'],
+      ['Job Protection', 'State paid leave protects your job after 180 days at employers with 25+ employees in 2026, 15+ in 2027, and 8+ from 2028.'],
     ],
-    keyDifferences: 'Paid medical leave, and coverage from 8 employees rather than 50.',
-    resources: [{ name: 'WA PFML', url: 'https://paidleave.wa.gov' }]
-  },
-  {
-    state: 'West Virginia',
-    abbr: 'WV',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State human rights act covers employers with 12+ employees.',
-    highlights: [
-      { label: 'WVHRA', detail: 'The West Virginia Human Rights Act covers employers with 12+ employees.' },
-      { label: '365 Days', detail: 'File with the West Virginia Human Rights Commission within 365 days.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability program.' },
+    'Lower threshold and paid medical leave, but a short state filing window.',
+    [
+      ['WA Human Rights Commission', 'https://www.hum.wa.gov/employment'],
+      ['WA Paid Leave', 'https://paidleave.wa.gov'],
+    ]),
+
+  law('West Virginia', 'WV', 'moderate', 'standard',
+    'State human rights law covers employers with 12+ employees, with 365 days to file.',
+    [
+      ['WVHRA', 'The West Virginia Human Rights Act covers employers with 12+ employees.'],
+      ['365 Days', 'File with the West Virginia Human Rights Commission within 365 days. The federal EEOC deadline is shorter.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Slightly lower threshold than the ADA, and no state leave.',
-    resources: [{ name: 'WV Human Rights Commission', url: 'https://oig.wv.gov/HRC' }]
-  },
-  {
-    state: 'Wisconsin',
-    abbr: 'WI',
-    rating: 'strong',
-    detail: 'standard',
-    summary: 'Every employer is covered by the state Fair Employment Act.',
-    highlights: [
-      { label: 'WFEA', detail: 'The Wisconsin Fair Employment Act covers employers with 1+ employees.' },
-      { label: 'State FMLA', detail: 'Wisconsin FMLA gives 6 weeks for your own serious health condition at employers with 50+ staff.' },
-      { label: '300 Days', detail: 'File with the Equal Rights Division within 300 days.' },
+    'Slightly lower threshold than the ADA and more time to file.',
+    [['WV Human Rights Commission', 'https://oig.wv.gov/HRC']]),
+
+  law('Wisconsin', 'WI', 'strong', 'standard',
+    'Covers employers with even one employee, with 300 days to file.',
+    [
+      ['WFEA', 'The Wisconsin Fair Employment Act covers employers with 1 or more employees and requires accommodation.'],
+      ['300 Days', 'File with the Equal Rights Division within 300 days of the action or learning about it.'],
+      ['Wisconsin FMLA', 'Up to 2 weeks of leave a year for your own serious health condition at employers with 50+ employees. Federal FMLA gives up to 12.'],
     ],
-    keyDifferences: 'Universal discrimination coverage and a state medical leave law.',
-    resources: [{ name: 'Wisconsin Equal Rights Division', url: 'https://dwd.wisconsin.gov/er' }]
-  },
-  {
-    state: 'Wyoming',
-    abbr: 'WY',
-    rating: 'moderate',
-    detail: 'standard',
-    summary: 'State fair employment act covers employers with 2+ employees, with a six-month deadline.',
-    highlights: [
-      { label: 'WFEPA', detail: 'The Wyoming Fair Employment Practices Act covers employers with 2+ employees.' },
-      { label: '6 Months', detail: 'File with Labor Standards within six months of the violation.' },
-      { label: 'No State Leave', detail: 'No state paid leave or disability program.' },
+    'Covers small employers, with a short state medical leave.',
+    [['Wisconsin Equal Rights Division', 'https://dwd.wisconsin.gov/er/civil-rights/discrimination-employment']]),
+
+  law('Wyoming', 'WY', 'moderate', 'standard',
+    'State fair employment law covers employers with 2+ employees, with six months to file.',
+    [
+      ['Fair Employment Practices Act', 'Covers employers with 2+ employees.'],
+      ['6 Months', 'File with the Wyoming Fair Employment Program within six months.'],
+      NO_STATE_LEAVE,
     ],
-    keyDifferences: 'Near-universal coverage, with a six-month filing deadline.',
-    resources: [{ name: 'Wyoming Labor Standards', url: 'https://wyomingworkforce.org' }]
-  },
-  {
-    state: 'Washington, DC',
-    abbr: 'DC',
-    rating: 'strongest',
-    detail: 'full',
-    summary: '1-employee threshold, 32 weeks of job-protected leave, and a city-funded paid leave program.',
-    highlights: [
-      { label: 'DCHRA', detail: 'The DC Human Rights Act covers employers with 1+ employees — nearly every workplace in the city — and treats cancer as a disability needing accommodation.' },
-      { label: 'DCFMLA', detail: '16 weeks of family leave plus 16 weeks of medical leave in a 24-month period, at employers with 20+ employees.' },
-      { label: 'DC Paid Leave', detail: 'Universal Paid Leave pays up to 12 weeks of medical leave a year, funded by a payroll tax on private employers regardless of size.' },
-      { label: '1 Year', detail: 'File with the DC Office of Human Rights within one year of the discrimination or discovering it.' },
+    'Covers most small employers, but with a short filing window.',
+    [['Wyoming Fair Employment Program', 'https://dws.wyo.gov/dws-division/labor-standards/workers-and-job-seekers/']]),
+
+  law('Washington, DC', 'DC', 'strongest', 'full',
+    'Covers small employers, with up to 16 weeks of job-protected medical leave and 12 weeks of paid medical leave.',
+    [
+      ['DCHRA', 'The DC Human Rights Act covers employers with 1 or more employees and bans disability discrimination.'],
+      ['1 Year', 'File with the DC Office of Human Rights within one year of the discrimination or discovering it. DC government employees must first see an EEO counselor.'],
+      ['DC FMLA', 'Up to 16 weeks of unpaid medical leave plus 16 weeks of unpaid family leave in 24 months, at employers with 20+ employees.'],
+      ['DC Paid Family Leave', 'Up to 12 weeks of paid medical leave a year. It replaces 90% of lower wages and 50% of wages above that level, up to a cap.'],
     ],
-    keyDifferences: 'Almost universal coverage, the longest job-protected leave in the country, and paid medical leave at every employer.',
-    resources: [
-      { name: 'DC Office of Human Rights', url: 'https://ohr.dc.gov' },
-      { name: 'DC Paid Family Leave', url: 'https://dcpaidfamilyleave.dc.gov' },
-    ]
-  },
+    'Covers small employers, with longer job-protected leave than FMLA and paid medical leave.',
+    [
+      ['DC Office of Human Rights', 'https://ohr.dc.gov/service/file-discrimination-complaint'],
+      ['DC Paid Family Leave', 'https://dcpaidfamilyleave.dc.gov'],
+    ]),
 ];
 
 export const DETAILED_STATE_COUNT = stateLaws.filter((s) => s.detail === 'full').length;

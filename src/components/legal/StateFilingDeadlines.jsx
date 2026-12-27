@@ -2,27 +2,36 @@ import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Clock, FileWarning } from 'lucide-react';
 
-// Only deadlines checked against a state statute, state agency, EEOC or US
-// Department of Labor page belong here.
+// Keep in step with the deadlines on each card in stateLawsData.js.
+const FEDERAL_NOTE = 'The federal EEOC deadline is shorter and runs separately, so do not wait.';
 const GROUPS = [
   {
     window: '180 days, federal EEOC charge',
     places: ['Alabama', 'Arkansas', 'Georgia', 'Mississippi', 'North Carolina'],
-    note: 'These states have no state agency handling private-sector disability claims, so the longer 300-day federal deadline generally does not apply.',
+    note: 'These states have no state agency handling private-sector disability claims. Arkansas and Georgia also allow some claims in state court.',
   },
   {
     window: '180 days or 6 months, state agency',
-    places: ['Arizona', 'South Carolina', 'Texas', 'Wyoming'],
-    note: 'Easy to miss while you are still in treatment.',
+    places: ['Arizona', 'Hawaii', 'Indiana', 'Kansas', 'Kentucky', 'Michigan', 'Missouri', 'Montana', 'New Hampshire', 'New Jersey', 'Oklahoma', 'Pennsylvania', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Washington', 'Wyoming'],
+    note: 'Easy to miss while you are still in treatment. Michigan also requires a written accommodation request within 182 days.',
   },
-  { window: '300 days, state agency', places: ['Alaska', 'Connecticut'], note: 'Counted from the discriminatory act.' },
-  { window: '1 year, state agency', places: ['Idaho', 'Washington, DC', 'West Virginia'], note: 'The federal EEOC deadline is shorter and runs separately.' },
-  { window: '2 years, state agency', places: ['Illinois', 'Ohio', 'Virginia'], note: 'The federal EEOC deadline is shorter and runs separately.' },
-  { window: '3 years, state agency', places: ['California'], note: 'The federal EEOC deadline is shorter and runs separately.' },
   {
-    window: 'All other states',
-    places: ['Ask your state agency or the EEOC'],
-    note: 'Deadlines vary and change. Contact them as soon as you can, ideally well within 180 days.',
+    window: '300 days, state agency',
+    places: ['Alaska', 'Colorado', 'Connecticut', 'Delaware', 'Iowa', 'Maine', 'Maryland', 'Massachusetts', 'Nebraska', 'Nevada', 'New Mexico', 'North Dakota', 'Vermont', 'Wisconsin'],
+    note: 'Usually counted from the discriminatory act.',
+  },
+  {
+    window: '1 year, state agency',
+    places: ['Florida', 'Idaho', 'Minnesota', 'Rhode Island', 'Washington, DC', 'West Virginia'],
+    note: `${FEDERAL_NOTE} In Minnesota you must file with the EEOC yourself to protect federal rights.`,
+  },
+  { window: '2 years, state agency', places: ['Illinois', 'Ohio', 'Virginia'], note: FEDERAL_NOTE },
+  { window: '3 years, state agency', places: ['California', 'New York'], note: FEDERAL_NOTE },
+  { window: '5 years, state agency', places: ['Oregon'], note: FEDERAL_NOTE },
+  {
+    window: 'Confirm with the agency',
+    places: ['Louisiana'],
+    note: 'State court claims have a one-year limit, but agency deadlines are shorter. Contact the state commission or the EEOC within 180 days.',
   },
 ];
 
@@ -62,6 +71,14 @@ export default function StateFilingDeadlines() {
             federal ADA claim with the EEOC, but ask them to confirm. If your state has no agency, file with the EEOC
             directly, generally within 180 days.
           </p>
+          <a
+            href="https://www.eeoc.gov/how-file-charge-employment-discrimination"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block py-1 text-sm font-semibold text-primary underline underline-offset-2 hover:text-foreground"
+          >
+            How to file a charge with the EEOC
+          </a>
         </div>
       </div>
     </section>

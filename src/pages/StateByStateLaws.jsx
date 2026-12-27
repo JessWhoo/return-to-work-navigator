@@ -15,8 +15,10 @@ const ratingConfig = {
   strongest: { label: 'Strongest Protections', color: 'bg-brand-secondary text-brand-text', border: 'border-brand-secondary', icon: Star },
   strong: { label: 'Strong Protections', color: 'bg-primary text-white', border: 'border-primary', icon: CheckCircle2 },
   moderate: { label: 'Moderate Protections', color: 'bg-brand-accent text-foreground', border: 'border-brand-accent', icon: Info },
-  basic: { label: 'Basic (Federal Only)', color: 'bg-muted text-muted-foreground', border: 'border-border', icon: AlertTriangle },
+  basic: { label: 'Basic (Close to Federal)', color: 'bg-muted text-muted-foreground', border: 'border-border', icon: AlertTriangle },
 };
+
+const EEOC_RESOURCE = { name: 'EEOC (federal rights)', url: 'https://www.eeoc.gov/employees-job-applicants' };
 
 function StateCard({ data, defaultOpen = false }) {
   const [expanded, setExpanded] = useState(defaultOpen);
@@ -75,21 +77,19 @@ function StateCard({ data, defaultOpen = false }) {
             ))}
           </div>
 
-          {data.resources?.length > 0 && (
-            <div className="flex flex-wrap gap-x-4 gap-y-2">
-              {data.resources.map(r => (
-                <a
-                  key={r.name}
-                  href={r.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-primary underline underline-offset-2 hover:text-foreground"
-                >
-                  → {r.name}
-                </a>
-              ))}
-            </div>
-          )}
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
+            {[...data.resources, EEOC_RESOURCE].map(r => (
+              <a
+                key={r.name}
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-primary underline underline-offset-2 hover:text-foreground"
+              >
+                → {r.name}
+              </a>
+            ))}
+          </div>
         </CardContent>
       )}
     </Card>

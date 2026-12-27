@@ -5,21 +5,22 @@ import { Info } from 'lucide-react';
 // Mandatory statewide programs only. Percentages are of usual wages, up to each
 // program's cap; "disability" rows are the ones that cover your own illness.
 const PROGRAMS = [
-  { place: 'California', program: 'SDI + Paid Family Leave', weeks: 'Up to 52 (disability)', pay: '60–70%' },
+  { place: 'California', program: 'SDI + Paid Family Leave', weeks: 'Up to 52 (disability)', pay: '70–90%' },
   { place: 'Colorado', program: 'FAMLI', weeks: '12 weeks', pay: 'Up to 90%' },
   { place: 'Connecticut', program: 'CT Paid Leave', weeks: '12 weeks', pay: 'Up to 95%' },
-  { place: 'Delaware', program: 'Delaware Paid Leave', weeks: 'Up to 12 weeks', pay: 'Up to 80%' },
+  { place: 'Delaware', program: 'Delaware Paid Leave', weeks: '6 in 24 months (own illness)', pay: 'Up to 80%' },
   { place: 'District of Columbia', program: 'Universal Paid Leave', weeks: 'Up to 12 weeks', pay: 'Up to 90%' },
   { place: 'Hawaii', program: 'Temporary Disability Insurance', weeks: 'Up to 26 (disability)', pay: '58%' },
   { place: 'Maryland', program: 'Maryland FAMLI (starts January 2028)', weeks: 'Up to 12 weeks', pay: 'Up to 90%' },
-  { place: 'Massachusetts', program: 'MA PFML', weeks: '20 medical + 12 family', pay: 'Up to 80%' },
+  { place: 'Massachusetts', program: 'MA PFML', weeks: '20 medical, 12 family (26 max)', pay: 'Up to 80%' },
   { place: 'Maine', program: 'Maine PFML', weeks: 'Up to 12 weeks', pay: 'Up to 90%' },
   { place: 'Minnesota', program: 'MN PFML', weeks: '12 medical + 12 family (20 max)', pay: 'Up to 90%' },
   { place: 'New Jersey', program: 'TDI + Family Leave Insurance', weeks: 'Up to 26 (disability)', pay: 'Up to 85%' },
-  { place: 'New York', program: 'DBL + Paid Family Leave', weeks: 'Up to 26 (disability)', pay: '67% (family)' },
+  { place: 'New York', program: 'DBL + Paid Family Leave', weeks: 'Up to 26 (disability)', pay: '50%, max $170/week (own illness)' },
   { place: 'Oregon', program: 'Paid Leave Oregon', weeks: 'Up to 12 (14 pregnancy)', pay: '60–100%' },
-  { place: 'Rhode Island', program: 'TDI + PFML', weeks: 'Up to 30 (disability)', pay: 'About 60%' },
-  { place: 'Washington', program: 'WA PFML', weeks: 'Up to 12 (18 pregnancy)', pay: 'Up to 90%' },
+  { place: 'Rhode Island', program: 'TDI + Caregiver Insurance', weeks: 'Up to 30 (disability)', pay: 'About 60%; 70% from 2027' },
+  { place: 'Virginia', program: 'Virginia paid leave (starts December 2028)', weeks: 'Up to 12 weeks', pay: '80%' },
+  { place: 'Washington', program: 'WA PFML', weeks: '12 (16 combined, 18 pregnancy)', pay: 'Up to 90%' },
 ];
 
 export default function StatePaidLeavePrograms() {
@@ -29,7 +30,7 @@ export default function StatePaidLeavePrograms() {
         <p className="nv-eyebrow nv-eyebrow--primary">Money while you are out</p>
         <h2 className="font-heading text-2xl font-bold text-brand-text">Paid Leave and Disability Programs</h2>
         <p className="text-sm leading-relaxed text-brand-muted-foreground">
-          {PROGRAMS.length} jurisdictions have a program that replaces part of your wages; Maryland's is not paying yet. Federal FMLA does not
+          {PROGRAMS.length} jurisdictions have a program that replaces part of your wages; Maryland and Virginia are not paying yet. Federal FMLA does not
           pay anything, so this is the piece most survivors miss.
         </p>
       </div>

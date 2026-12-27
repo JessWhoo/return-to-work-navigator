@@ -2,6 +2,11 @@ import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Shield } from 'lucide-react';
 
+const EEOC_LINKS = [
+  { name: 'EEOC website: your federal employment rights', url: 'https://www.eeoc.gov/employees-job-applicants' },
+  { name: 'EEOC guide: cancer in the workplace and the ADA', url: 'https://www.eeoc.gov/laws/guidance/cancer-workplace-and-ada' },
+];
+
 export default function FederalBaselineCard() {
   return (
     <Card className="nv-card--muted">
@@ -18,6 +23,19 @@ export default function FederalBaselineCard() {
               <li><strong>EEOC deadline:</strong> 180 days to file a charge, extended to 300 days where a state or local agency enforces a similar law.</li>
             </ul>
             <p className="text-xs text-muted-foreground">State law can add to these rights, never reduce them. The more generous rule applies.</p>
+            <div className="flex flex-col items-start gap-1 pt-1">
+              {EEOC_LINKS.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-1 text-sm font-semibold text-primary underline underline-offset-2 hover:text-foreground"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </CardContent>

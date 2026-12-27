@@ -93,7 +93,7 @@ export const directoryEntries = [
     topic: 'state',
     title: 'State paid family and medical leave programs',
     summary: 'A growing number of states offer paid medical leave — unlike the unpaid federal FMLA.',
-    details: 'States with paid family/medical leave programs include California, New York, New Jersey, Washington, Massachusetts, Connecticut, Oregon, Colorado, Maryland, Delaware, Minnesota, and Rhode Island (list continues to grow). Benefits typically replace 60–90% of wages for 6–12 weeks. These often run concurrently with FMLA but provide income while you recover.',
+    details: 'States with paid family/medical leave programs include California, New York, New Jersey, Washington, Massachusetts, Connecticut, Oregon, Colorado, Delaware, Maine, Minnesota, Rhode Island, and Washington, DC. Maryland starts in January 2028 and Virginia in December 2028. Benefits typically replace 60–90% of wages for 6–12 weeks. These often run concurrently with FMLA but provide income while you recover.',
     tags: ['paid leave', 'wage replacement', 'PFML', 'state programs'],
   },
   {
