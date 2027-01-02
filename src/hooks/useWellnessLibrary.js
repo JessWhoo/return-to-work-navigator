@@ -57,6 +57,7 @@ export function useRateResource() {
   const { user } = useAuth();
   const key = ['wellness-library', user?.id || 'anonymous'];
   return useMutation({
+    meta: { handlesError: true }, // the rating editor shows its own error
     scope: { id: `wellness-ratings-${user?.id}` },
     mutationFn: async (/** @type {{ resourceId: string, value: number, note: string }} */ { resourceId, value, note }) => {
       if (!user?.id) throw new Error('Please sign in to save a rating.');

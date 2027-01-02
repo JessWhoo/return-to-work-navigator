@@ -9,36 +9,12 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
 
-    // Hard requirement: automations run without a user session. If a session
-    // is attached, this is not the automation runner and must be rejected.
-    let hasSession = false;
-    try {
-      const caller = await base44.auth.me();
-      hasSession = !!caller;
-    } catch {
-      hasSession = false;
-    }
-    if (hasSession) {
-      return Response.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    // Workflow steps call this function as the workflow's creator, an app admin.
+    const caller = await base44.auth.me().catch(() => null);
+    if (!caller) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (caller.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
 
     const body = await req.json().catch(() => ({}));
-
-    // Shared-secret gate. The entity automation passes this via function_args;
-    // an anonymous external caller cannot know it. If the env var is missing or
-    // too short, this path is disabled entirely.
-    const automationSecret = Deno.env.get('COACH_CALENDAR_AUTOMATION_SECRET') || '';
-    const providedSecret =
-      req.headers.get('x-automation-secret') ||
-      (typeof body?.automation_secret === 'string' ? body.automation_secret : '') ||
-      '';
-    const hasValidAutomationSecret =
-      automationSecret.length >= 16 &&
-      providedSecret.length >= 16 &&
-      providedSecret === automationSecret;
-    if (!hasValidAutomationSecret) {
-      return Response.json({ error: 'Forbidden' }, { status: 403 });
-    }
 
     // Require the entity-automation payload shape.
     const isAutomationPayload =
