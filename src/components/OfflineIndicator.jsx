@@ -31,8 +31,8 @@ export default function OfflineIndicator() {
     try {
       const result = await fullSync((stage) => setSyncState(stage));
       setSyncResult(result);
-      setSyncState('done');
-      setPendingCount(0);
+      setSyncState(result.failed > 0 ? 'error' : 'done');
+      setPendingCount(result.failed);
       setTimeout(() => setSyncState(null), 4000);
     } catch {
       setSyncState('error');

@@ -22,10 +22,14 @@ export async function syncOutbox() {
   if (!items.length) return { synced: 0, failed: 0 };
 
   let synced = 0, failed = 0;
+  // Records created offline get their real id here, so later queued edits and
+  // deletes reach the saved record instead of the temporary one.
+  const realIds = {};
 
   for (const item of items) {
     try {
-      const { entity, operation, data, targetId } = item;
+      const { entity, operation, data } = item;
+      const targetId = realIds[item.targetId] || item.targetId;
       const entityAPI = base44.entities[entity];
 
       if (operation === 'create') {
@@ -33,7 +37,8 @@ export async function syncOutbox() {
         delete payload._offline;
         delete payload._pending;
         delete payload.id; // let server assign real id
-        await entityAPI.create(payload);
+        const created = await entityAPI.create(payload);
+        realIds[data.id] = created.id;
 
       } else if (operation === 'update') {
         const payload = { ...data };

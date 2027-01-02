@@ -32,6 +32,7 @@ export default function DailyAffirmation({ progress }) {
   const savedAffirmations = affirmations.filter(a => a.is_saved);
 
   const createMutation = useMutation({
+    meta: { handlesError: true },
     mutationFn: (/** @type {any} */ data) => base44.entities.DailyAffirmation.create(data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['dailyAffirmations'] }),
   });

@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.78';
 import { loadAllUsers, loadProgressByUser } from '../../shared/notificationPrefs.ts';
 
 const STAGE_LABELS: Record<string, string> = {
@@ -43,7 +43,7 @@ function buildEmailBody(name: string, stageLabel: string, daysSinceLog: number |
       </div>
 
       <p style="margin: 22px 0;">
-        <a href="https://app.base44.com" style="background: linear-gradient(90deg, #e11d48, #7c3aed); color: white; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
+        <a href="https://return-to-work-navigator.org" style="background: linear-gradient(90deg, #e11d48, #7c3aed); color: white; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
           Open Navigator
         </a>
       </p>
@@ -53,7 +53,7 @@ function buildEmailBody(name: string, stageLabel: string, daysSinceLog: number |
   `;
 }
 
-Deno.serve(async (req) => {
+export default async function(req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
 
@@ -101,12 +101,14 @@ Deno.serve(async (req) => {
 
         const body = buildEmailBody(u.full_name || "", stageLabel, daysSinceLog);
 
-        await base44.asServiceRole.integrations.Core.SendEmail({
+        const result = await base44.asServiceRole.integrations.Core.SendEmail({
           from_name: "Navigator",
           to: u.email,
           subject: "Your weekly check-in reminder",
           body,
         });
+        // Unsubscribed or bounced addresses come back as success: false.
+        if (result?.success === false) { skipped++; continue; }
         sent++;
       } catch (err) {
         // Do not leak user emails/IDs in the response.
@@ -118,4 +120,4 @@ Deno.serve(async (req) => {
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }
-});
+}

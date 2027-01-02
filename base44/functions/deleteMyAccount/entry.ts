@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.78';
 
 // Deletes all data owned by the CURRENTLY AUTHENTICATED user.
 //
@@ -56,25 +56,21 @@ Deno.serve(async (req) => {
     for (const [name, entities] of entityClients) {
       try {
         if (!entities) continue;
-        const items = await entities.filter({ created_by_id: userId }).catch(() => []);
-        let deleted = 0;
-        for (const item of (items || [])) {
-          // Belt-and-suspenders: verify ownership before deleting each row.
-          if (item?.created_by_id !== userId) continue;
-          try {
-            await entities.delete(item.id);
-            deleted++;
-          } catch (err) {
-            errors.push(`${name}:${item.id}:${(err as Error).message}`);
-          }
-        }
-        results[name] = deleted;
+        // One call removes every match; reading a page first left later records behind.
+        const result = await entities.deleteMany({ created_by_id: userId });
+        results[name] = result?.deleted ?? 0;
       } catch (err) {
         errors.push(`${name}:${(err as Error).message}`);
       }
     }
 
-    return Response.json({ success: true, userId, results, errors });
+    // Never report a partial deletion as complete.
+    if (errors.length > 0) {
+      console.error('deleteMyAccount: incomplete', errors);
+      return Response.json({ error: 'Some of your data could not be deleted. Please try again.' }, { status: 500 });
+    }
+
+    return Response.json({ success: true, userId, results });
   } catch (error) {
     return Response.json({ error: (error as Error).message }, { status: 500 });
   }

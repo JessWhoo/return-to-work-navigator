@@ -28,11 +28,12 @@ Deno.serve(async (req) => {
 
     const { accessToken } = await base44.asServiceRole.connectors.getConnection('googlecalendar');
 
-    // Day boundaries in the caller's timezone → converted to UTC ISO strings.
-    // Using Date parsing on 'YYYY-MM-DDTHH:mm:ss' + toLocaleString is unreliable,
-    // so we ask Google to interpret timeMin/timeMax with the timeZone param.
-    const timeMin = new Date(`${date}T00:00:00`).toISOString();
-    const timeMax = new Date(`${date}T23:59:59`).toISOString();
+    // The server runs in UTC, so the caller's local day can start up to 14h
+    // before or end up to 12h after the UTC day. Look up the whole span; each
+    // slot is compared with exact times below.
+    const dayStartUtc = Date.parse(`${date}T00:00:00Z`);
+    const timeMin = new Date(dayStartUtc - 14 * 3600 * 1000).toISOString();
+    const timeMax = new Date(dayStartUtc + 37 * 3600 * 1000).toISOString();
 
     const fbRes = await fetch('https://www.googleapis.com/calendar/v3/freeBusy', {
       method: 'POST',

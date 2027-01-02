@@ -2,20 +2,9 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 // Entity automation handler for CoachBooking.create.
 //
-// This function is invoked ONLY by the "New coach booking → calendar event"
-// entity automation configured in Base44. It intentionally does not expose
-// any client-usable authorization path:
-//
-//   - It performs NO shared-secret check against a request body.
-//   - It refuses any request that arrives with an authenticated user session
-//     attached — real entity automations run with no user context.
-//   - It requires the entity-automation-shaped payload (event.type,
-//     event.entity_name === 'CoachBooking', event.entity_id, data).
-//   - It reloads the booking from the database and enforces the same
-//     freshness + entity_id + rate-limit gates as before.
-//
-// End users and admins do NOT call this function — admins wanting to add
-// a calendar event manually should use createCoachCalendarEvent (admin-gated).
+// Invoked by the "New coach booking → calendar event" workflow, which runs as
+// an app admin. Every other caller is rejected. It reloads the booking from the
+// database and enforces freshness, duplicate and rate-limit checks.
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);

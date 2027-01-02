@@ -83,13 +83,7 @@ export default function ForumTab() {
   });
 
   const likePost = useMutation({
-    mutationFn: async (/** @type {any} */ post) => {
-      const liked = post.liked_by?.includes(currentUser?.email);
-      const liked_by = liked
-        ? post.liked_by.filter(e => e !== currentUser?.email)
-        : [...(post.liked_by || []), currentUser?.email];
-      return base44.entities.ForumPost.update(post.id, { liked_by, likes: liked_by.length });
-    },
+    mutationFn: (/** @type {any} */ post) => base44.functions.invoke('likeForumPost', { postId: post.id }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['forumPosts'] })
   });
 
@@ -153,7 +147,7 @@ export default function ForumTab() {
       {posts.map(post => {
         const tc = topicConfig[post.topic];
         const isExpanded = expandedPost === post.id;
-        const liked = post.liked_by?.includes(currentUser?.email);
+        const liked = post.liked_by?.some(v => v === currentUser?.id || v === currentUser?.email);
         return (
           <Card key={post.id}>
             <CardContent className="pt-5">
@@ -169,7 +163,7 @@ export default function ForumTab() {
                 </div>
               </div>
               <div className="flex items-center gap-3 mt-3 pt-3 border-t border-brand-border">
-                <button aria-label="Like post" aria-pressed={!!liked} onClick={() => likePost.mutate(post)}
+                <button aria-label="Like post" aria-pressed={!!liked} disabled={likePost.isPending} onClick={() => likePost.mutate(post)}
                   className={`nv-btn nv-btn--text nv-btn--sm ${liked ? 'text-brand-primary' : ''}`}>
                   <Heart className={`h-4 w-4 ${liked ? 'fill-brand-primary' : ''}`} />
                   {post.likes || 0}
