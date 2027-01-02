@@ -9,6 +9,7 @@ import { Plus, Sparkles } from 'lucide-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { toast } from 'sonner';
+import { hasSessionToken, isUnauthorizedError } from '@/lib/sessionGuard';
 import BottomSheetSelect from '@/components/ui/bottom-sheet-select';
 
 export default function SuggestResourceDialog() {
@@ -33,7 +34,12 @@ export default function SuggestResourceDialog() {
       toast.success('Thank you! Your suggestion has been submitted for review.');
       setOpen(false);
       resetForm();
-    }
+    },
+    onError: (error) => toast.error(
+      isUnauthorizedError(error) || !hasSessionToken()
+        ? 'Please sign in to suggest a resource.'
+        : "Your suggestion couldn't be sent. Please try again."
+    ),
   });
 
   const resetForm = () => {

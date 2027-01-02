@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.78';
 import { loadAllUsers, loadProgressByUser } from '../../shared/notificationPrefs.ts';
 
 /**
@@ -14,6 +14,12 @@ const CATEGORY_LABELS: Record<string, string> = {
   career_advice: "Career advice",
   legal_rights: "Legal rights",
   workplace_policies: "Workplace policies",
+  // WellnessResource topics
+  fatigue_management: "Fatigue management",
+  emotional_wellbeing: "Emotional well-being",
+  workplace_accommodations: "Workplace accommodations",
+  nutrition_movement: "Nutrition & movement",
+  sleep_rest: "Sleep & rest",
 };
 
 const TYPE_LABELS: Record<string, string> = {
@@ -23,6 +29,7 @@ const TYPE_LABELS: Record<string, string> = {
   checklist: "Checklist",
   template: "Template",
   website: "Website",
+  tool: "Tool",
   policy_document: "Policy document",
   other: "Resource",
 };
@@ -50,7 +57,7 @@ function safeHref(val: unknown): string | null {
 
 function buildEmailBody(name: string, resource: any) {
   const greeting = name ? `Hi ${escapeHtml(name)},` : "Hi there,";
-  const categoryLabel = escapeHtml(CATEGORY_LABELS[resource.category] || "New resource");
+  const categoryLabel = escapeHtml(CATEGORY_LABELS[resource.category || resource.topic] || "New resource");
   const typeLabel = escapeHtml(TYPE_LABELS[resource.type] || "Resource");
   const title = escapeHtml(resource.title);
   const summary = escapeHtml(resource.summary || "A new resource has been added to your library.");
@@ -78,7 +85,7 @@ function buildEmailBody(name: string, resource: any) {
       </div>
 
       <p style="margin: 22px 0;">
-        <a href="https://app.base44.com/ResourceLibrary" style="background: linear-gradient(90deg, #7c3aed, #059669); color: white; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
+        <a href="https://return-to-work-navigator.org/WellbeingHub?tab=resources" style="background: linear-gradient(90deg, #7c3aed, #059669); color: white; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
           Browse the library
         </a>
       </p>
@@ -88,7 +95,7 @@ function buildEmailBody(name: string, resource: any) {
   `;
 }
 
-Deno.serve(async (req) => {
+export default async function(req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
 
@@ -133,7 +140,7 @@ Deno.serve(async (req) => {
 
     const hasAutomationPayload =
       event?.type === 'create' &&
-      event?.entity_name === 'Resource' &&
+      (event?.entity_name === 'Resource' || event?.entity_name === 'WellnessResource') &&
       typeof event?.entity_id === 'string';
     const isAutomation = hasValidAutomationSecret && hasAutomationPayload;
 
@@ -148,7 +155,10 @@ Deno.serve(async (req) => {
     if (!entityId) {
       return Response.json({ error: 'Missing resource id' }, { status: 400 });
     }
-    const resource = await base44.asServiceRole.entities.Resource.get(entityId).catch(() => null);
+    const library = event?.entity_name === 'WellnessResource'
+      ? base44.asServiceRole.entities.WellnessResource
+      : base44.asServiceRole.entities.Resource;
+    const resource = await library.get(entityId).catch((e) => (e.status === 404 ? null : Promise.reject(e)));
     if (!resource || !resource.title) {
       return Response.json({ error: 'Resource not found' }, { status: 404 });
     }
@@ -191,12 +201,14 @@ Deno.serve(async (req) => {
 
         const body = buildEmailBody(u.full_name || "", resource);
 
-        await base44.asServiceRole.integrations.Core.SendEmail({
+        const result = await base44.asServiceRole.integrations.Core.SendEmail({
           from_name: "Navigator",
           to: u.email,
           subject: `New in your library: ${String(resource.title).replace(/[\r\n]+/g, ' ').slice(0, 200)}`,
           body,
         });
+        // Unsubscribed or bounced addresses come back as success: false.
+        if (result?.success === false) { skipped++; continue; }
         sent++;
       } catch (err) {
         errors.push((err as Error).message);
@@ -207,4 +219,4 @@ Deno.serve(async (req) => {
   } catch (error) {
     return Response.json({ error: (error as Error).message }, { status: 500 });
   }
-});
+}

@@ -1,16 +1,4 @@
 {
-  "name": "Notify users of new library resources",
-  "description": "Emails all users when a new article or legal resource is added to the Resource library, respecting their new_resources notification preference.",
-  "trigger": {
-    "condition": null,
-    "config": {
-      "trigger_type": "entity",
-      "events": [
-        "create"
-      ],
-      "entity_name": "Resource"
-    }
-  },
   "definition": {
     "document": {
       "dsl": "1.0.0",
@@ -33,6 +21,18 @@
       }
     ]
   },
+  "name": "Notify users of new library resources",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "WellnessResource"
+    }
+  },
+  "description": "Emails all users when a new resource is added to the Wellness Library, respecting their new_resources notification preference.",
   "x-base44-migrated-from-automation": {
     "legacy_payload_function": "notifyNewResource"
   }
